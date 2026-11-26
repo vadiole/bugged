@@ -94,12 +94,12 @@ class MainActivity : Activity(), Host {
     override fun onStop() {
         if (setup.onCount === counted) setup.onCount = null
         contentResolver.unregisterContentObserver(settingsObserver)
+        browsers.invalidate()
         super.onStop()
     }
 
     override fun onResume() {
         super.onResume()
-        browsers.invalidate()
         sync()
     }
 

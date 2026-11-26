@@ -21,7 +21,13 @@ class Browsers(private val context: Context) {
     private fun load(): List<Browser> {
         val manager = context.packageManager
         return packages()
-            .mapTo(ArrayList()) { Browser(it, manager.getApplicationLabel(manager.getApplicationInfo(it, 0)).toString()) }
+            .mapNotNullTo(ArrayList()) {
+                try {
+                    Browser(it, manager.getApplicationLabel(manager.getApplicationInfo(it, 0)).toString())
+                } catch (_: PackageManager.NameNotFoundException) {
+                    null
+                }
+            }
             .apply { sortBy { it.label.lowercase() } }
     }
 
@@ -47,7 +53,9 @@ class Browsers(private val context: Context) {
     fun target(): String? {
         val saved = preferences.getString(KEY, null)
         if (saved != null && context.packageManager.resolveActivity(probe().setPackage(saved), 0) != null) return saved
-        return default()?.takeIf { it in packages() } ?: selected()?.packageName
+        val browser = selected(load())?.packageName ?: return null
+        preferences.edit().putString(KEY, browser).apply()
+        return browser
     }
 
     private fun packages(): List<String> {
