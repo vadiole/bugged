@@ -5,8 +5,12 @@ import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
 import android.os.SystemClock
 import android.view.textclassifier.TextClassifier
+import android.widget.Toast
 import java.io.InputStreamReader
 
 class App : Application() {
@@ -18,6 +22,9 @@ class App : Application() {
 
     @Volatile
     private var setupOrNull: Setup? = null
+
+    @Volatile
+    private var watchdogOrNull: Watchdog? = null
 
     val cleaner: Cleaner
         get() = cleanerOrNull ?: synchronized(this) {
@@ -34,12 +41,38 @@ class App : Application() {
             setupOrNull ?: Setup(this).also { setupOrNull = it }
         }
 
+    val watchdog: Watchdog
+        get() = watchdogOrNull ?: synchronized(this) {
+            watchdogOrNull ?: Watchdog(this).also { watchdogOrNull = it }
+        }
+
+    var shown = false
+
     private var lastCleaned = 0
     private var lastCleanedAt = 0L
 
     override fun onCreate() {
         super.onCreate()
         instance = this
+    }
+
+    fun starting() = (SETTLE - (SystemClock.uptimeMillis() - Process.getStartUptimeMillis())).coerceAtLeast(0L)
+
+    fun copyRunning() = ClipboardService.instance != null || starting() > 0L
+
+    fun judge() {
+        if (ClipboardService.instance == null) watchdog.missing(setup.copyOn())
+    }
+
+    fun watch() {
+        if (ClipboardService.instance != null) return
+        Handler(Looper.getMainLooper()).postDelayed({
+            judge()
+            if (ClipboardService.instance == null && watchdog.untold && !shown) {
+                watchdog.told()
+                Toast.makeText(this, R.string.copy_stopped_toast, Toast.LENGTH_LONG).show()
+            }
+        }, starting())
     }
 
     fun warm() {
@@ -103,6 +136,7 @@ class App : Application() {
 
     companion object {
         private const val SAME_COPY = 5000L
+        private const val SETTLE = 2000L
 
         lateinit var instance: App
             private set

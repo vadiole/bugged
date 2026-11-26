@@ -43,6 +43,74 @@
     <string name="open_sheet_browser">Links limpos abrem no %1$s</string>
     <string name="open_sheet_action">Definir como padrão</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">Parado</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">Seu celular parou o Bugged</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">Corrigir</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">O Bugged não está em execução. Em Acessibilidade, desative e ative o app de novo.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">Os links que você copia não estão sendo limpos. Abra o Bugged para corrigir.</string>
+
+    <string name="fix_title">Manter o Bugged em execução</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">Celulares %1$s param apps executados em segundo plano. Enquanto o Bugged estiver parado, os links que você copia não serão limpos.</string>
+    <string name="fix_generic">Seu celular parou o Bugged em segundo plano. Enquanto o Bugged estiver parado, os links que você copia não serão limpos.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">Mais etapas em dontkillmyapp.com</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">Abrir Informações do app</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">Em Informações do app, toque em <b>Uso da bateria pelo app</b>, depois em <b>Permitir o uso em segundo plano</b> e escolha <b>Sem restrições</b></string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">Em Informações do app, toque em <b>Uso da bateria pelo app</b> e escolha <b>Sem restrições</b></string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">Em Informações do app, toque em <b>Bateria</b> e escolha <b>Sem restrições</b></string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">Em Informações do app, toque em <b>Avançado</b>, depois em <b>Bateria</b> e depois em <b>Otimização de bateria</b>. Em <b>Todos os apps</b>, toque no Bugged e escolha <b>Não otimizar</b></string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">Em Informações do app, ative <b>Inicialização automática</b></string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">Em Informações do app, abra a configuração de bateria e escolha <b>Sem restrições</b></string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">Em Informações do app, toque em <b>Bateria</b> e escolha <b>Sem restrições</b></string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">Em Configurações, toque em <b>Bateria</b>, depois em <b>Limites de uso em segundo plano</b> e adicione o Bugged a <b>Apps nunca suspensos automáticos</b></string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">Em Configurações, pesquise <b>Limites de uso em segundo plano</b> e adicione o Bugged a <b>Aplicativos nunca suspensos</b></string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">Em Configurações, pesquise <b>Inicialização de aplicativos</b>. Desative <b>Gerenciar automaticamente</b> para o Bugged e depois ative <b>Início automático</b>, <b>Início secundário</b> e <b>Executar em segundo plano</b></string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">Em Informações do app, toque em <b>Uso da bateria</b> e ative <b>Permitir atividade em segundo plano</b> e <b>Permitir inicialização automática</b></string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">Em Configurações, pesquise <b>Inicialização automática</b> e ative para o Bugged</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">Em Configurações, toque em <b>Bateria</b> e depois em <b>Gerenciamento de consumo de energia em segundo plano</b>. Toque no Bugged e escolha <b>Sem restrições</b></string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">Se <b>Bateria</b> nas configurações tiver <b>Gerenciamento de apps em segundo plano</b>, abra essa opção e defina o Bugged como <b>Sempre permitir</b></string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">Em Configurações, toque em <b>Bateria</b>, depois em <b>Gerenciador de inicialização automática</b> e permita o Bugged</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Abra o app Phone Master, encontre <b>Gerenciamento de inicialização automática</b> e permita o Bugged</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">Abra o app System Manager, toque em <b>Gerenciamento de apps</b>, depois em <b>Gerenciamento de inicialização automática</b> e permita o Bugged</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">Em Configurações, pesquise <b>DuraSpeed</b> e permita o Bugged</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">Em Configurações, pesquise <b>Bloqueador de apps</b>. Toque no Bugged e desative as 4 chaves</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">Em apps recentes, toque e mantenha pressionado o Bugged e toque no cadeado</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">Em apps recentes, deslize o Bugged para baixo para bloquear</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">Em apps recentes, toque nos 3 pontos acima do Bugged e depois em <b>Bloquear</b></string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">Em apps recentes, toque na seta ao lado do Bugged e depois em <b>Bloquear</b></string>
+
     <string name="about">Sobre</string>
     <string name="about_version">Versão do app</string>
     <string name="about_feedback">Feedback e ideias</string>

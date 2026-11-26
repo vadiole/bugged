@@ -14,11 +14,14 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.TextView
+import vadiole.bugged.Guide
 import vadiole.bugged.R
 
-private fun Sheet.header(colors: Colors, into: LinearLayout, icon: Int, title: Int, vararg paragraphs: Int) {
+private fun Sheet.header(colors: Colors, into: LinearLayout, icon: Int, title: Int, vararg paragraphs: Int, alert: Boolean = false) {
     into.setPadding(dp(24), 0, dp(24), dp(16))
-    into.addView(Badge(context, icon, colors.primaryContainer, colors.onPrimaryContainer), linear(dp(64), dp(64)))
+    val container = if (alert) colors.errorContainer else colors.primaryContainer
+    val glyph = if (alert) colors.onErrorContainer else colors.onPrimaryContainer
+    into.addView(Badge(context, icon, container, glyph), linear(dp(64), dp(64)))
     val heading = text(context, Type.headlineMedium.emphasized(), colors.onSurface, title)
     heading.isAccessibilityHeading = true
     into.addView(heading, linear(top = dp(16)))
@@ -36,16 +39,37 @@ private fun Sheet.actions(colors: Colors, into: LinearLayout, label: Int, onClic
     into.addView(later, linear(top = dp(4)))
 }
 
+private fun Sheet.step(colors: Colors, number: Int, label: CharSequence) = LinearLayout(context).apply {
+    orientation = LinearLayout.HORIZONTAL
+    val index = text(context, Type.bodySmall.emphasized(), colors.onPrimary).apply {
+        text = String.format(resources.configuration.locales[0], "%d", number)
+        gravity = Gravity.CENTER
+        textAlignment = View.TEXT_ALIGNMENT_CENTER
+        setPadding(0, 0, 0, 0)
+        background = RoundDrawable(colors.primary, dp(10f))
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+    val size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 20f, resources.displayMetrics).toInt()
+    (index.background as RoundDrawable).radius = size / 2f
+    addView(index, linear(size, size, end = dp(12)))
+    val line: TextView = text(context, Type.bodyMedium, colors.onSurface)
+    line.text = label
+    addView(line, linear(0, WRAP_CONTENT, weight = 1f))
+}
+
+private fun Sheet.steps(colors: Colors) = LinearLayout(context).apply {
+    orientation = LinearLayout.VERTICAL
+    background = RoundDrawable(colors.surfaceContainerHigh, dp(20f))
+    setPadding(dp(16), dp(14), dp(16), dp(14))
+}
+
 class CopySheet(context: Context, host: Host) : Sheet(context, host.colors, R.string.copy_sheet_title) {
     init {
         header(colors, content, R.drawable.ic_content_copy, R.string.copy_sheet_title, R.string.copy_sheet_what, R.string.copy_sheet_access)
         val name = context.getString(R.string.app_name)
-        val steps = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            background = RoundDrawable(colors.surfaceContainerHigh, dp(20f))
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            addView(step(1, context.withBold(R.string.copy_sheet_step_1, name)), linear())
-            addView(step(2, context.withBold(R.string.copy_sheet_step_2, context.getString(R.string.copy_sheet_switch, name))), linear(top = dp(8)))
+        val steps = steps(colors).apply {
+            addView(step(colors, 1, context.withBold(R.string.copy_sheet_step_1, name)), linear())
+            addView(step(colors, 2, context.withBold(R.string.copy_sheet_step_2, context.getString(R.string.copy_sheet_switch, name))), linear(top = dp(8)))
         }
         content.addView(steps, linear(top = dp(16)))
         if (host.setup.restricted()) {
@@ -54,24 +78,6 @@ class CopySheet(context: Context, host: Host) : Sheet(context, host.colors, R.st
             content.addView(note, linear(top = dp(12)))
         }
         actions(colors, content, R.string.copy_sheet_action) { host.openAccessibility() }
-    }
-
-    private fun step(number: Int, label: CharSequence) = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        val index = text(context, Type.bodySmall.emphasized(), colors.onPrimary).apply {
-            text = String.format(resources.configuration.locales[0], "%d", number)
-            gravity = Gravity.CENTER
-            textAlignment = View.TEXT_ALIGNMENT_CENTER
-            setPadding(0, 0, 0, 0)
-            background = RoundDrawable(colors.primary, dp(10f))
-            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        val size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 20f, resources.displayMetrics).toInt()
-        (index.background as RoundDrawable).radius = size / 2f
-        addView(index, linear(size, size, end = dp(12)))
-        val line: TextView = text(context, Type.bodyMedium, colors.onSurface)
-        line.text = label
-        addView(line, linear(0, WRAP_CONTENT, weight = 1f))
     }
 }
 
@@ -142,6 +148,31 @@ class BrowserSheet(context: Context, host: Host) : Sheet(context, host.colors, R
                 }
             }
             content.addView(option, linear())
+        }
+    }
+}
+
+class FixSheet(context: Context, private val host: Host) : Sheet(context, host.colors, R.string.fix_title) {
+    init {
+        val guide = Guide.pick()
+        header(colors, content, R.drawable.ic_warning, R.string.fix_title, alert = true)
+        val why = text(context, Type.bodyMedium, colors.onSurfaceVariant)
+        why.text = if (guide.name == null) context.getString(R.string.fix_generic) else context.getString(R.string.fix_vendor, guide.name)
+        content.addView(why, linear(top = dp(12)))
+        val steps = steps(colors)
+        for (index in guide.steps.indices) {
+            steps.addView(step(colors, index + 1, context.getText(guide.steps[index])), linear(top = if (index == 0) 0 else dp(8)))
+        }
+        content.addView(steps, linear(top = dp(16)))
+        val source = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.fix_source)
+        source.setOnClickListener { host.visit(guide.url) }
+        source.maxLines = 2
+        source.gravity = Gravity.START or Gravity.CENTER_VERTICAL
+        source.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+        content.addView(source, linear(top = dp(4), start = -dp(16), end = -dp(16)))
+        actions(colors, content, R.string.fix_action) {
+            host.watchdog.resolved()
+            host.openAppInfo()
         }
     }
 }

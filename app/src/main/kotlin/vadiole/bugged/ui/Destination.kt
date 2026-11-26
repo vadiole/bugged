@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.MotionEvent
 import android.widget.FrameLayout
 
-enum class Route { Welcome, Home, About, Copy, Open, Browser }
+enum class Route { Welcome, Home, About, Copy, Open, Browser, Fix }
 
 abstract class Destination(context: Context) : FrameLayout(context) {
     lateinit var route: Route

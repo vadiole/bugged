@@ -74,6 +74,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">ბრაუზერის არჩევა</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">შეჩერებული</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">თქვენმა ტელეფონმა Bugged შეაჩერა</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">გასწორება</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged არ მუშაობს. „მარტივ წვდომაში“ გამორთეთ და ხელახლა ჩართეთ.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">კოპირებული ბმულები არ სუფთავდება. გასასწორებლად გახსენით Bugged.</string>
+
+    <string name="fix_title">Bugged-ის მუშაობის შენარჩუნება</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">%1$s ტელეფონები აჩერებს ფონურ რეჟიმში მომუშავე აპებს. სანამ Bugged შეჩერებულია, კოპირებული ბმულები არ სუფთავდება.</string>
+    <string name="fix_generic">თქვენმა ტელეფონმა Bugged ფონურ რეჟიმში შეაჩერა. სანამ Bugged შეჩერებულია, კოპირებული ბმულები არ სუფთავდება.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">მეტი ნაბიჯი საიტზე dontkillmyapp.com</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">აპის მონაცემების გახსნა</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">„აპის მონაცემებში“ აირჩიეთ <b>აპლიკაციის ბატარეის გამოყენება</b>, შემდეგ <b>დაუშვით ფონური გამოყენება</b> და ბოლოს <b>შეუზღუდავი</b></string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">„აპის მონაცემებში“ აირჩიეთ <b>აპლიკაციის ბატარეის გამოყენება</b> და შემდეგ <b>შეუზღუდავი</b></string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">„აპის მონაცემებში“ აირჩიეთ <b>ბატარეა</b> და შემდეგ <b>შეუზღუდავი</b></string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">„აპის მონაცემებში“ აირჩიეთ <b>გაფართოებული</b>, შემდეგ <b>ბატარეა</b> და <b>ბატარეის ოპტიმიზაცია</b>. სიაში <b>ყველა აპი</b> აირჩიეთ Bugged და შემდეგ <b>არ გააკეთო ოპტიმიზაცია</b></string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">„აპის მონაცემებში“ ჩართეთ <b>ავტომატური გაშვება</b></string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">„აპის მონაცემებში“ გახსენით ბატარეის პარამეტრი და აირჩიეთ <b>შეზღუდვების გარეშე</b></string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">„აპის მონაცემებში“ აირჩიეთ <b>ბატარეა</b> და შემდეგ <b>შეუზღუდავი</b></string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">პარამეტრებში აირჩიეთ <b>ბატარეა</b>, შემდეგ <b>ფონური გამოყენების ლიმიტები</b> და დაამატეთ Bugged სიაში <b>აპები, რომლებიც ავტომატურად არასდროს იძინებენ</b></string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">პარამეტრებში მოძებნეთ <b>ფონური გამოყენების ლიმიტები</b> და დაამატეთ Bugged სიაში <b>აპები, რომლებიც არასდროს იძინებენ</b></string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">პარამეტრებში მოძებნეთ <b>აპის გაშვება</b>. Bugged-ისთვის გამორთეთ <b>ავტომატური მართვა</b>, შემდეგ ჩართეთ <b>ავტოგაშვება</b>, <b>მეორადი გაშვება</b> და <b>ფონურ რეჟიმში გაშვება</b></string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">„აპის მონაცემებში“ აირჩიეთ <b>ბატარეის გამოყენება</b>, შემდეგ ჩართეთ <b>ფონური აქტივობის დაშვება</b> და <b>ავტომატური გაშვების დაშვება</b></string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">პარამეტრებში მოძებნეთ <b>ავტომატური გაშვება</b> და ჩართეთ Bugged-ისთვის</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">პარამეტრებში აირჩიეთ <b>ბატარეა</b>, შემდეგ <b>ფონური ენერგომოხმარების მართვა</b>. აირჩიეთ Bugged და შემდეგ <b>შეზღუდვის გარეშე</b></string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">თუ პარამეტრების განყოფილებაში <b>ბატარეა</b> არის <b>ფონური აპების მართვა</b>, გახსენით ის და Bugged-ისთვის აირჩიეთ <b>ყოველთვის დაშვება</b></string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">პარამეტრებში აირჩიეთ <b>ბატარეა</b>, შემდეგ <b>Auto-start Manager</b> და მიეცით ნებართვა Bugged-ს</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">გახსენით აპი Phone Master, იპოვეთ <b>Auto-start management</b> და მიეცით ნებართვა Bugged-ს</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">გახსენით აპი System Manager, აირჩიეთ <b>App Management</b>, შემდეგ <b>Auto Start Management</b> და მიეცით ნებართვა Bugged-ს</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">პარამეტრებში მოძებნეთ <b>DuraSpeed</b> და მიეცით ნებართვა Bugged-ს</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">პარამეტრებში მოძებნეთ <b>App blocker</b>. აირჩიეთ Bugged და გამორთეთ ოთხივე გადამრთველი</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">ბოლოდროინდელ აპებში ხანგრძლივად შეეხეთ Bugged-ს და შემდეგ ბოქლომს</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">ბოლოდროინდელ აპებში გადაფურცლეთ Bugged ქვემოთ, რომ ჩაკეტოთ</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">ბოლოდროინდელ აპებში შეეხეთ 3 წერტილს Bugged-ის ზემოთ და აირჩიეთ <b>ჩაკეტვა</b></string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">ბოლოდროინდელ აპებში შეეხეთ ისარს Bugged-ის გვერდით და აირჩიეთ <b>Lock</b></string>
+
     <string name="about">აპის შესახებ</string>
     <string name="about_version">აპის ვერსია</string>
     <string name="about_rate">შეაფასეთ Google Play-ზე</string>

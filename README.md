@@ -20,6 +20,11 @@ An Android app that removes tracking tags from links you copy and open. Many lin
 - Unwraps redirect links such as `google.com/url?q=…` to their destination.
 - Bugged removes a tag only when several maintained lists agree on it, because a broken link is worse than a missed tag. The lists are AdGuard, Brave, ClearURLs, Firefox, uBlock Origin, Neat URL and Actually Legitimate URL Shortener Tool.
 
+#### Stays running
+
+- Some phones stop apps that run in the background. Bugged notices when that happens and shows the settings that keep it running on your phone.
+- The steps are based on [dontkillmyapp.com](https://dontkillmyapp.com) by Urbandroid Team, licensed under CC BY 4.0.
+
 #### Offline and private
 
 - Works offline. Bugged has no internet access, so nothing leaves your phone.

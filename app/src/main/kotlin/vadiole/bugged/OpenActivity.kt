@@ -16,6 +16,7 @@ class OpenActivity : Activity() {
             if (link != null) Toast.makeText(applicationContext, R.string.browser_none, Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
+        App.instance.watch()
         finish()
     }
 

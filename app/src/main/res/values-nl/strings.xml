@@ -74,6 +74,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">Browser kiezen</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">Gestopt</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">Je telefoon heeft Bugged gestopt</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">Oplossen</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged is niet actief. Zet Bugged uit en weer aan in Toegankelijkheid.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">Links die je kopieert worden niet opgeschoond. Open Bugged om dit op te lossen.</string>
+
+    <string name="fix_title">Houd Bugged actief</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">Telefoons van %1$s stoppen apps die op de achtergrond draaien. Zolang Bugged gestopt is, worden links die je kopieert niet opgeschoond.</string>
+    <string name="fix_generic">Je telefoon heeft Bugged op de achtergrond gestopt. Zolang Bugged gestopt is, worden links die je kopieert niet opgeschoond.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">Meer stappen op dontkillmyapp.com</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">App-info openen</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">Tik in App-info op <b>Batterijgebruik van app</b>, dan op <b>Achtergrondgebruik toestaan</b> en kies <b>Onbeperkt</b></string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">Tik in App-info op <b>Batterijgebruik voor app</b> en kies <b>Onbeperkt</b></string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">Tik in App-info op <b>Batterij</b> en kies <b>Onbeperkt</b></string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">Tik in App-info op <b>Geavanceerd</b>, dan op <b>Batterij</b> en dan op <b>Batterijoptimalisatie</b>. Tik onder <b>Alle apps</b> op Bugged en kies <b>Niet optimaliseren</b></string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">Zet in App-info <b>Autostart</b> aan</string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">Open in App-info de batterij-instelling en kies <b>Geen beperkingen</b></string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">Tik in App-info op <b>Batterij</b> en kies <b>Onbeperkt</b></string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">Tik in Instellingen op <b>Batterij</b>, dan op <b>Limieten achtergrondgebruik</b> en voeg Bugged toe aan <b>Nooit autom. sluimerende apps</b></string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">Zoek in Instellingen naar <b>Limieten achtergrondgebruik</b> en voeg Bugged toe aan <b>Apps die nooit sluimeren</b></string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">Zoek in Instellingen naar <b>App-opstartbeheer</b>. Zet <b>Automatisch beheren</b> uit voor Bugged en zet dan <b>Auto-opstarten</b>, <b>Secundaire opstart</b> en <b>Actief in de achtergrond</b> aan</string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">Tik in App-info op <b>Batterijgebruik</b> en zet dan <b>Achtergrondactiviteit toestaan</b> en <b>Automatisch starten toestaan</b> aan</string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">Zoek in Instellingen naar <b>Autostart</b> en zet het aan voor Bugged</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">Tik in Instellingen op <b>Batterij</b> en dan op <b>Beheer van stroomverbruik op de achtergrond</b>. Tik op Bugged en kies <b>Onbeperkt</b></string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">Als <b>Accu</b> in Instellingen <b>Apps op de achtergrond beheren</b> heeft, open je dat en zet je Bugged op <b>Altijd toestaan</b></string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">Tik in Instellingen op <b>Batterij</b>, dan op <b>Autostartbeheer</b> en sta Bugged toe</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Open de app Phone Master, zoek <b>Beheer automatisch starten</b> en sta Bugged toe</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">Open de app System Manager, tik op <b>Appbeheer</b>, dan op <b>Beheer automatisch starten</b> en sta Bugged toe</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">Zoek in Instellingen naar <b>DuraSpeed</b> en sta Bugged toe</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">Zoek in Instellingen naar <b>App-blokkering</b>. Tik op Bugged en zet alle 4 schakelaars uit</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">Houd in recente apps Bugged ingedrukt en tik op het slotje</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">Veeg in recente apps omlaag op Bugged om de app te vergrendelen</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">Tik in recente apps op de 3 puntjes boven Bugged en dan op <b>Vergrendelen</b></string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">Tik in recente apps op de pijl naast Bugged en dan op <b>Vergrendelen</b></string>
+
     <string name="about">Over</string>
     <string name="about_version">App-versie</string>
     <string name="about_rate">Beoordelen op Google Play</string>

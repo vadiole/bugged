@@ -76,6 +76,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">Виберіть браузер</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">Зупинено</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">Телефон зупинив Bugged</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">Виправити</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged не працює. У розділі «Доступність» вимкніть і знову ввімкніть його.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">Скопійовані посилання не очищаються. Відкрийте Bugged, щоб це виправити.</string>
+
+    <string name="fix_title">Не дайте Bugged зупинитися</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">Телефони %1$s зупиняють додатки, що працюють у фоновому режимі. Поки Bugged зупинено, скопійовані посилання не очищаються.</string>
+    <string name="fix_generic">Телефон зупинив Bugged у фоновому режимі. Поки Bugged зупинено, скопійовані посилання не очищаються.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">Інші інструкції на dontkillmyapp.com</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">Відкрити «Про додаток»</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">На екрані «Про додаток» натисніть <b>Використання заряду додатком</b>, потім <b>Дозволити використання у фоновому режимі</b> і виберіть <b>Без обмежень</b></string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">На екрані «Про додаток» натисніть <b>Використання заряду додатком</b> і виберіть <b>Без обмежень</b></string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">На екрані «Про додаток» натисніть <b>Акумулятор</b> і виберіть <b>Без обмежень</b></string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">На екрані «Про додаток» натисніть <b>Розширені</b>, потім <b>Акумулятор</b> і <b>Оптимізація акумулятора</b>. У списку <b>Усі додатки</b> натисніть Bugged і виберіть <b>Не оптимізувати</b></string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">На екрані «Про додаток» увімкніть <b>Автозапуск</b></string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">На екрані «Про додаток» відкрийте налаштування акумулятора й виберіть <b>Жодних обмежень</b></string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">На екрані «Про додаток» натисніть <b>Акумулятор</b> і виберіть <b>Не обмежено</b></string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">У налаштуваннях натисніть <b>Акумулятор</b>, потім <b>Обмеження фонового використання</b> і додайте Bugged до списку <b>Не переходять у сон автоматично</b></string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">У налаштуваннях знайдіть <b>Обмеження фонового використання</b> і додайте Bugged до списку <b>Програми, що не переходять у режим сну</b></string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">У налаштуваннях знайдіть <b>Запуск додатків</b>. Вимкніть <b>Управляти автоматично</b> для Bugged, а потім увімкніть <b>Автоматичний запуск</b>, <b>Вторинний запуск</b> і <b>Виконувати у фоновому режимі</b></string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">На екрані «Про додаток» натисніть <b>Споживання енергії акумулятора</b>, потім увімкніть <b>Дозволити дії у фоновому режимі</b> і <b>Дозволити автозапуск</b></string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">У налаштуваннях знайдіть <b>Автозапуск</b> і ввімкніть його для Bugged</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">У налаштуваннях натисніть <b>Акумулятор</b>, потім <b>Керування споживанням енергії у фоновому режимі</b>. Натисніть Bugged і виберіть <b>Без обмежень</b></string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">Якщо в налаштуваннях у розділі <b>Батарея</b> є пункт <b>Керування фоновими додатками</b>, відкрийте його та виберіть для Bugged <b>Дозволяти завжди</b></string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">У налаштуваннях натисніть <b>Акумулятор</b>, потім <b>Диспетчер автозапуску</b> і дозвольте автозапуск Bugged</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Відкрийте додаток Phone Master, знайдіть <b>Керування автозапуском</b> і дозвольте автозапуск Bugged</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">Відкрийте додаток «Системний менеджер», натисніть <b>Управління застосунками</b>, потім <b>Управління автоматичним запуском</b> і дозвольте автозапуск Bugged</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">У налаштуваннях знайдіть <b>DuraSpeed</b> і дозвольте роботу Bugged</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">У налаштуваннях знайдіть <b>межі застосування</b>. Натисніть Bugged і вимкніть усі 4 перемикачі</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">На екрані недавніх додатків натисніть і утримуйте Bugged, а потім натисніть замок</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">На екрані недавніх додатків проведіть по Bugged униз, щоб закріпити його</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">На екрані недавніх додатків натисніть три крапки над Bugged, а потім <b>Блокувати</b></string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">На екрані недавніх додатків натисніть стрілку поруч із Bugged, а потім <b>Заблокувати</b></string>
+
     <string name="about">Про додаток</string>
     <string name="about_version">Версія додатка</string>
     <string name="about_rate">Оцінити в Google Play</string>

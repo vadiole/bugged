@@ -13,6 +13,7 @@ import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import vadiole.bugged.ui.Notice
 
 class ClipboardService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
@@ -32,6 +33,7 @@ class ClipboardService : AccessibilityService() {
     private var previewSeen = previews && App.instance.setup.previews
     private var wroteAt = 0L
     private var readAt = 0L
+    private var notice: Notice? = null
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val handled = when (event.eventType) {
@@ -57,17 +59,23 @@ class ClipboardService : AccessibilityService() {
                 eventTypes = AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
             }
         }
-        Thread { App.instance.warm() }.start()
+        Thread {
+            App.instance.warm()
+            App.instance.watchdog.connected()
+        }.start()
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
         if (instance === this) instance = null
+        App.instance.watchdog.released()
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
         dropFocus()
+        notice?.dismiss()
+        if (instance === this) instance = null
         super.onDestroy()
     }
 
@@ -136,6 +144,7 @@ class ClipboardService : AccessibilityService() {
         preview = cleaned
         wroteAt = SystemClock.uptimeMillis()
         App.instance.writeClipboard(cleaned)
+        tell()
         return true
     }
 
@@ -200,6 +209,7 @@ class ClipboardService : AccessibilityService() {
         preview = cleaned
         wroteAt = SystemClock.uptimeMillis()
         App.instance.writeClipboard(cleaned)
+        tell()
         if (BuildConfig.DEBUG) Log.d(TAG, "wrote ahead")
     }
 
@@ -254,6 +264,7 @@ class ClipboardService : AccessibilityService() {
             if (cleaned != null) {
                 wroteAt = SystemClock.uptimeMillis()
                 preview = cleaned.substring(0, minOf(cleaned.length, PREVIEW_LIMIT))
+                tell()
             }
             if (BuildConfig.DEBUG) Log.d(TAG, "read cleaned=${cleaned != null}")
         } finally {
@@ -262,6 +273,14 @@ class ClipboardService : AccessibilityService() {
             handler.removeCallbacks(release)
             handler.post(release)
         }
+    }
+
+    fun tell() {
+        val watchdog = App.instance.watchdog
+        if (!watchdog.untold || notice != null) return
+        val created = Notice(this) { notice = null }
+        notice = created
+        if (created.show()) watchdog.told()
     }
 
     private fun dropFocus() {

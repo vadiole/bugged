@@ -73,6 +73,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">ブラウザを選択</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">停止中</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">スマホが Bugged を停止しました</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">解決</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged が動作していません。ユーザー補助で、いったんオフにしてから再度オンにしてください。</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">コピーしたリンクがきれいになっていません。Bugged を開いて解決してください。</string>
+
+    <string name="fix_title">Bugged を常に動作させる</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">%1$s のスマホは、バックグラウンドで動作するアプリを停止します。Bugged が停止している間は、コピーしたリンクはきれいになりません。</string>
+    <string name="fix_generic">スマホがバックグラウンドで Bugged を停止しました。Bugged が停止している間は、コピーしたリンクはきれいになりません。</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">dontkillmyapp.com でその他の手順を見る</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">アプリ情報を開く</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">アプリ情報で「<b>アプリのバッテリー使用量</b>」、「<b>バックグラウンドでの使用を許可</b>」の順にタップし、「<b>制限なし</b>」を選択します</string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">アプリ情報で「<b>アプリのバッテリー使用量</b>」をタップし、「<b>制限なし</b>」を選択します</string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">アプリ情報で「<b>バッテリー</b>」をタップし、「<b>制限なし</b>」を選択します</string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">アプリ情報で「<b>詳細設定</b>」、「<b>電池</b>」、「<b>電池の最適化</b>」の順にタップします。「<b>すべてのアプリ</b>」で Bugged をタップし、「<b>最適化しない</b>」を選択します</string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">アプリ情報で「<b>自動起動</b>」をオンにします</string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">アプリ情報でバッテリーの設定を開き、「<b>制限なし</b>」を選択します</string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">アプリ情報で「<b>バッテリー</b>」をタップし、「<b>制限なし</b>」を選択します</string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">設定で「<b>バッテリー</b>」、「<b>バックグラウンドでの使用を制限</b>」の順にタップし、Bugged を「<b>自動的にスリープ状態にしないアプリ</b>」に追加します</string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">設定で「<b>バックグラウンドでの使用を制限</b>」を検索し、Bugged を「<b>自動的にスリープにしないアプリ</b>」に追加します</string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">設定で「<b>アプリ起動</b>」を検索します。Bugged の「<b>自動的に管理</b>」をオフにしてから、「<b>自動起動</b>」、「<b>他のアプリによる起動</b>」、「<b>バックグラウンドで実行</b>」をオンにします</string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">アプリ情報で「<b>バッテリー使用量</b>」をタップし、「<b>バックグラウンドアクティビティを許可</b>」と「<b>自動起動を許可</b>」をオンにします</string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">設定で「<b>自動起動</b>」を検索し、Bugged をオンにします</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">設定で「<b>バッテリー</b>」、「<b>バックグラウンドの電力消費管理</b>」の順にタップします。Bugged をタップし、「<b>制限なし</b>」を選択します</string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">設定の「<b>バッテリー</b>」に「<b>バックグラウンドアプリを管理する</b>」がある場合は、それを開いて Bugged を「<b>常に許可する</b>」に設定します</string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">設定で「<b>バッテリー</b>」、「<b>自動起動マネージャー</b>」の順にタップし、Bugged を許可します</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Phone Master アプリを開き、「<b>アプリの起動</b>」で Bugged を許可します</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">System Manager アプリを開き、「<b>アプリ管理</b>」、「<b>自動起動管理</b>」の順にタップして、Bugged を許可します</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">設定で「<b>DuraSpeed</b>」を検索し、Bugged を許可します</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">設定で「<b>アプリブロッカー</b>」を検索します。Bugged をタップし、4つのスイッチをすべてオフにします</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">最近使ったアプリで Bugged を長押しし、鍵アイコンをタップします</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">最近使ったアプリで Bugged を下にスワイプしてロックします</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">最近使ったアプリで Bugged の上にある3つの点をタップし、「<b>ロック</b>」をタップします</string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">最近使ったアプリで Bugged の横にある矢印をタップし、「<b>Lock</b>」をタップします</string>
+
     <string name="about">このアプリについて</string>
     <string name="about_version">アプリのバージョン</string>
     <string name="about_rate">Google Play で評価</string>

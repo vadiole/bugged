@@ -74,6 +74,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">Επιλογή προγράμματος περιήγησης</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">Διακόπηκε</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">Το τηλέφωνό σας σταμάτησε το Bugged</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">Διόρθωση</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Το Bugged δεν εκτελείται. Στην Προσβασιμότητα, απενεργοποιήστε το και ενεργοποιήστε το ξανά.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">Οι σύνδεσμοι που αντιγράφετε δεν καθαρίζονται. Ανοίξτε το Bugged για να το διορθώσετε.</string>
+
+    <string name="fix_title">Διατηρήστε το Bugged σε λειτουργία</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">Τα τηλέφωνα %1$s σταματούν τις εφαρμογές που εκτελούνται στο παρασκήνιο. Όσο το Bugged είναι σταματημένο, οι σύνδεσμοι που αντιγράφετε δεν καθαρίζονται.</string>
+    <string name="fix_generic">Το τηλέφωνό σας σταμάτησε το Bugged στο παρασκήνιο. Όσο το Bugged είναι σταματημένο, οι σύνδεσμοι που αντιγράφετε δεν καθαρίζονται.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">Περισσότερα βήματα στο dontkillmyapp.com</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">Άνοιγμα Πληροφοριών εφαρμογής</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">Στις Πληροφορίες εφαρμογής, πατήστε <b>Χρήση μπαταρίας εφαρμογής</b>, μετά <b>Επιτρέψτε τη χρήση στο παρασκήνιο</b> και επιλέξτε <b>Απεριόριστη</b></string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">Στις Πληροφορίες εφαρμογής, πατήστε <b>Χρήση μπαταρίας εφαρμογής</b> και επιλέξτε <b>Απεριόριστη</b></string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">Στις Πληροφορίες εφαρμογής, πατήστε <b>Μπαταρία</b> και επιλέξτε <b>Απεριόριστη</b></string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">Στις Πληροφορίες εφαρμογής, πατήστε <b>Σύνθετες</b>, μετά <b>Μπαταρία</b> και μετά <b>Βελτ/ποίηση μπαταρίας</b>. Στη λίστα <b>Όλες οι εφαρμογές</b>, πατήστε το Bugged και επιλέξτε <b>Να μη γίνει βελτιστοποίηση</b></string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">Στις Πληροφορίες εφαρμογής, ενεργοποιήστε την επιλογή <b>Αυτόματη έναρξη</b></string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">Στις Πληροφορίες εφαρμογής, ανοίξτε τη ρύθμιση μπαταρίας και επιλέξτε <b>Χωρίς περιορισμούς</b></string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">Στις Πληροφορίες εφαρμογής, πατήστε <b>Μπαταρία</b> και επιλέξτε <b>Απεριόριστη</b></string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">Στις Ρυθμίσεις, πατήστε <b>Μπαταρία</b>, μετά <b>Όριο χρήσης στο παρασκήνιο</b> και προσθέστε το Bugged στις <b>Εφ. που δεν αδραν. ποτέ αυτόμ.</b></string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">Στις Ρυθμίσεις, αναζητήστε <b>Όριο χρήσης στο παρασκήνιο</b> και προσθέστε το Bugged στις <b>Εφαρμογές που δεν αδρανοποιούνται ποτέ</b></string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">Στις Ρυθμίσεις, αναζητήστε <b>Εκκίνηση εφαρμογών</b>. Απενεργοποιήστε την <b>Αυτόματη διαχείριση</b> για το Bugged και μετά ενεργοποιήστε τις επιλογές <b>Αυτόματη εκκίνηση</b>, <b>Δευτερεύουσα εκκίνηση</b> και <b>Εκτέλεση στο παρασκήνιο</b></string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">Στις Πληροφορίες εφαρμογής, πατήστε <b>Χρήση μπαταρίας</b> και μετά ενεργοποιήστε τις επιλογές <b>Να επιτρέπεται η δραστηριότητα στο παρασκήνιο</b> και <b>Να επιτρέπεται η αυτόματη εκκίνηση</b></string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">Στις Ρυθμίσεις, αναζητήστε <b>Αυτόματη εκκίνηση</b> και ενεργοποιήστε την για το Bugged</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">Στις Ρυθμίσεις, πατήστε <b>Μπαταρία</b> και μετά <b>Διαχείριση κατανάλωσης ενέργειας στο παρασκήνιο</b>. Πατήστε το Bugged και επιλέξτε <b>Χωρίς περιορισμούς</b></string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">Αν η ενότητα <b>Μπαταρία</b> στις Ρυθμίσεις έχει την επιλογή <b>Διαχείριση εφαρμογών στο παρασκήνιο</b>, ανοίξτε την και ορίστε το Bugged σε <b>Να επιτρέπεται πάντα</b></string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">Στις Ρυθμίσεις, πατήστε <b>Μπαταρία</b>, μετά <b>Διαχειριστής αυτόματης έναρξης</b> και επιτρέψτε το Bugged</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Ανοίξτε την εφαρμογή Phone Master, βρείτε τη <b>Διαχείριση αυτόματης εκκίνησης</b> και επιτρέψτε το Bugged</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">Ανοίξτε την εφαρμογή System Manager, πατήστε <b>Διαχείριση εφαρμογών</b>, μετά <b>Διαχείριση αυτόματης εκκίνησης</b> και επιτρέψτε το Bugged</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">Στις Ρυθμίσεις, αναζητήστε <b>DuraSpeed</b> και επιτρέψτε το Bugged</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">Στις Ρυθμίσεις, αναζητήστε <b>Αποκλεισμός εφαρμογών</b>. Πατήστε το Bugged και απενεργοποιήστε και τους 4 διακόπτες</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">Στις πρόσφατες εφαρμογές, πατήστε παρατεταμένα το Bugged και πατήστε το λουκέτο</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">Στις πρόσφατες εφαρμογές, σύρετε προς τα κάτω το Bugged για να το κλειδώσετε</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">Στις πρόσφατες εφαρμογές, πατήστε τις 3 τελείες πάνω από το Bugged και μετά <b>Κλείδωμα</b></string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">Στις πρόσφατες εφαρμογές, πατήστε το βέλος δίπλα στο Bugged και μετά <b>Κλείδωμα</b></string>
+
     <string name="about">Σχετικά</string>
     <string name="about_version">Έκδοση εφαρμογής</string>
     <string name="about_rate">Βαθμολογήστε στο Google Play</string>

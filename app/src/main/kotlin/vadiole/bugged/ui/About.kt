@@ -5,7 +5,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.view.Gravity
@@ -32,10 +31,10 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
                 Toast.makeText(context, R.string.about_copied, Toast.LENGTH_SHORT).show()
             }
         }
-        app.row(R.string.privacy_policy) { visit(PRIVACY_URL) }
+        app.row(R.string.privacy_policy) { host.visit(PRIVACY_URL) }
         column.addView(app, linear(start = dp(16), end = dp(16)))
         val contact = ListGroup(context, colors)
-        contact.row(R.string.about_rate) { visit(PLAY_URL) }
+        contact.row(R.string.about_rate) { host.visit(PLAY_URL) }
         contact.row(R.string.about_feedback) { write() }
         column.addView(contact, linear(start = dp(16), end = dp(16), top = dp(16)))
         column.addView(
@@ -43,7 +42,7 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
             linear(start = dp(32), end = dp(32), top = dp(8)),
         )
         val author = ListGroup(context, colors)
-        author.row(R.string.about_author) { visit(AUTHOR_URL) }
+        author.row(R.string.about_author) { host.visit(AUTHOR_URL) }
         column.addView(author, linear(start = dp(16), end = dp(16), top = dp(16), bottom = dp(16)))
         val scroll = Scroller(context, column)
         scroll.setOnScrollChangeListener { _, _, y, _, _ -> bar.lift(y > 0) }
@@ -62,25 +61,6 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
 
     private fun copy(text: String) {
         context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), text))
-    }
-
-    private fun visit(url: String) {
-        val view = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-        val handler = context.packageManager.resolveActivity(view, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
-        if (handler == context.packageName && host.browsers.target() == null) {
-            missing(url)
-            return
-        }
-        try {
-            context.startActivity(view)
-        } catch (_: ActivityNotFoundException) {
-            missing(url)
-        }
-    }
-
-    private fun missing(url: String) {
-        copy(url)
-        Toast.makeText(context, R.string.browser_none, Toast.LENGTH_SHORT).show()
     }
 
     private fun write() {

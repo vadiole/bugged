@@ -74,6 +74,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">Tarayıcı seçin</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">Durduruldu</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">Telefonunuz Bugged’ı durdurdu</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">Düzelt</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged çalışmıyor. Erişilebilirlik’te kapatıp yeniden açın.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">Kopyaladığınız bağlantılar temizlenmiyor. Düzeltmek için Bugged’ı açın.</string>
+
+    <string name="fix_title">Bugged’ı çalışır durumda tutun</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">%1$s telefonları arka planda çalışan uygulamaları durdurur. Bugged durdurulduğu sürece kopyaladığınız bağlantılar temizlenmez.</string>
+    <string name="fix_generic">Telefonunuz Bugged’ı arka planda durdurdu. Bugged durdurulduğu sürece kopyaladığınız bağlantılar temizlenmez.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">dontkillmyapp.com’da daha fazla adım</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">Uygulama bilgilerini aç</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">Uygulama bilgileri ekranında <b>Uygulamaların pil kullanımı</b> seçeneğine, ardından <b>Arka planda kullanıma izin ver</b> seçeneğine dokunun ve <b>Kısıtlanmamış</b> seçeneğini belirleyin</string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">Uygulama bilgileri ekranında <b>Uygulamaların pil kullanımı</b> seçeneğine dokunun ve <b>Kısıtlanmamış</b> seçeneğini belirleyin</string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">Uygulama bilgileri ekranında <b>Pil</b> seçeneğine dokunun ve <b>Kısıtlanmamış</b> seçeneğini belirleyin</string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">Uygulama bilgileri ekranında sırayla <b>Gelişmiş</b>, <b>Pil</b> ve <b>Pil optimizasyonu</b> seçeneklerine dokunun. <b>Tüm uygulamalar</b> listesinde Bugged’a dokunun ve <b>Optimize etme</b> seçeneğini belirleyin</string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">Uygulama bilgileri ekranında <b>Otomatik başlatma</b> seçeneğini açın</string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">Uygulama bilgileri ekranında pil ayarını açın ve <b>Kısıtlama yok</b> seçeneğini belirleyin</string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">Uygulama bilgileri ekranında <b>Pil</b> seçeneğine dokunun ve <b>Kısıtlanmamış</b> seçeneğini belirleyin</string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">Ayarlar’da <b>Pil</b> seçeneğine, ardından <b>Arka plan kullanım sınırları</b> seçeneğine dokunun ve Bugged’ı <b>Hiç oto. uykuya geçirilmeyen uygulamalar</b> listesine ekleyin</string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">Ayarlar’da <b>Arka plan kullanım sınırları</b> araması yapın ve Bugged’ı <b>Hiç uykuya geçirilmeyen uygulamalar</b> listesine ekleyin</string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">Ayarlar’da <b>Uygulama başlatma</b> araması yapın. Bugged için <b>Otomatik olarak yönetiliyor</b> seçeneğini kapatın, ardından <b>Oto-başlatma</b>, <b>İkincil başlatma</b> ve <b>Arka planda çalışma</b> seçeneklerini açın</string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">Uygulama bilgileri ekranında <b>Pil kullanımı</b> seçeneğine dokunun, ardından <b>Arka plan etkinliğine izin ver</b> ve <b>Otomatik başlatmaya izin ver</b> seçeneklerini açın</string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">Ayarlar’da <b>Otomatik başlatma</b> araması yapın ve Bugged için açın</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">Ayarlar’da <b>Pil</b> seçeneğine, ardından <b>Arka plan güç tüketimi yönetimi</b> seçeneğine dokunun. Bugged’a dokunun ve <b>Kısıtlanmamış</b> seçeneğini belirleyin</string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">Ayarlar’daki <b>Pil</b> bölümünde <b>Arka plan uygulamalarını yönet</b> seçeneği varsa açın ve Bugged için <b>Her zaman izin ver</b> seçeneğini belirleyin</string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">Ayarlar’da <b>Pil</b> seçeneğine, ardından <b>Otomatik Başlama Yöneticisi</b> seçeneğine dokunun ve Bugged’a izin verin</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Phone Master uygulamasını açın, <b>Otomatik başlangıç yönetimi</b> seçeneğini bulun ve Bugged’a izin verin</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">System Manager uygulamasını açın, <b>Uygulama Yönetimi</b> seçeneğine, ardından <b>Otomatik Başlatma Yönetimi</b> seçeneğine dokunun ve Bugged’a izin verin</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">Ayarlar’da <b>DuraSpeed</b> araması yapın ve Bugged’a izin verin</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">Ayarlar’da <b>Uygulama engelleyici</b> araması yapın. Bugged’a dokunun ve 4 anahtarın hepsini kapatın</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">Son uygulamalar ekranında Bugged’a dokunup basılı tutun ve kilide dokunun</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">Son uygulamalar ekranında Bugged’ı kilitlemek için aşağı kaydırın</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">Son uygulamalar ekranında Bugged’ın üstündeki 3 noktaya, ardından <b>Kilitle</b> seçeneğine dokunun</string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">Son uygulamalar ekranında Bugged’ın yanındaki oka, ardından <b>Kilitle</b> seçeneğine dokunun</string>
+
     <string name="about">Hakkında</string>
     <string name="about_version">Uygulama sürümü</string>
     <string name="about_rate">Google Play’de puan ver</string>

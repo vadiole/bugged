@@ -76,6 +76,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">Vyberte prohlížeč</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">Zastaveno</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">Telefon zastavil aplikaci Bugged</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">Opravit</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged neběží. V Přístupnosti ho vypněte a znovu zapněte.</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">Kopírované odkazy se nečistí. Opravíte to otevřením aplikace Bugged.</string>
+
+    <string name="fix_title">Udržte Bugged v chodu</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">Telefony %1$s zastavují aplikace, které běží na pozadí. Dokud je Bugged zastavený, kopírované odkazy se nečistí.</string>
+    <string name="fix_generic">Telefon zastavil aplikaci Bugged na pozadí. Dokud je Bugged zastavený, kopírované odkazy se nečistí.</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">Další postupy na dontkillmyapp.com</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">Otevřít O aplikaci</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">Na stránce O aplikaci klepněte na <b>Využití baterie aplikací</b>, pak na <b>Povolit používání aplikace na pozadí</b> a vyberte <b>Neomezeno</b></string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">Na stránce O aplikaci klepněte na <b>Spotřeba baterie aplikací</b> a vyberte <b>Neomezeno</b></string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">Na stránce O aplikaci klepněte na <b>Baterie</b> a vyberte <b>Neomezeno</b></string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">Na stránce O aplikaci klepněte na <b>Pokročilé</b>, pak na <b>Baterie</b> a <b>Optimalizace baterie</b>. V seznamu <b>Všechny aplikace</b> klepněte na Bugged a vyberte <b>Neoptimalizovat</b></string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">Na stránce O aplikaci zapněte <b>Auto. spuštění</b></string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">Na stránce O aplikaci otevřete nastavení baterie a vyberte <b>Žádná omezení</b></string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">Na stránce O aplikaci klepněte na <b>Baterie</b> a vyberte <b>Neomezeno</b></string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">V Nastavení klepněte na <b>Baterie</b>, pak na <b>Limity využití na pozadí</b> a přidejte Bugged do seznamu <b>Nikdy automaticky nepřepnout do spánku</b></string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">V Nastavení vyhledejte <b>Limity využití na pozadí</b> a přidejte Bugged do seznamu <b>Aplikace, které nikdy nespí</b></string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">V Nastavení vyhledejte <b>Spouštění aplikací</b>. U aplikace Bugged vypněte <b>Spravovat automaticky</b> a pak zapněte <b>Automatické spuštění</b>, <b>Sekundární spuštění</b> a <b>Spustit na pozadí</b></string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">Na stránce O aplikaci klepněte na <b>Využití baterie</b> a pak zapněte <b>Povolit aktivitu na pozadí</b> a <b>Povolit automatické spuštění</b></string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">V Nastavení vyhledejte <b>AutoStart</b> a zapněte ho pro Bugged</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">V Nastavení klepněte na <b>Baterie</b>, pak na <b>Řízení spotřeby energie na pozadí</b>. Klepněte na Bugged a vyberte <b>Neomezeno</b></string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">Pokud je v Nastavení v sekci <b>Baterie</b> položka <b>Správa aplikací na pozadí</b>, otevřete ji a pro Bugged nastavte <b>Vždy povolit</b></string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">V Nastavení klepněte na <b>Baterie</b>, pak na <b>Správce autom. spuštění</b> a povolte aplikaci Bugged</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Otevřete aplikaci Phone Master, najděte <b>Správa automatického spouštění</b> a povolte aplikaci Bugged</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">Otevřete aplikaci Správce systému, klepněte na <b>Správa aplikací</b>, pak na <b>Správa automatického spuštění</b> a povolte aplikaci Bugged</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">V Nastavení vyhledejte <b>DuraSpeed</b> a povolte aplikaci Bugged</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">V Nastavení vyhledejte <b>Blokátor aplikací</b>. Klepněte na Bugged a vypněte všechny 4 přepínače</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">V nedávných aplikacích podržte aplikaci Bugged a klepněte na zámek</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">V nedávných aplikacích přejeďte po aplikaci Bugged dolů a zamkněte ji</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">V nedávných aplikacích klepněte na tři tečky nad aplikací Bugged a pak na <b>Zamknout</b></string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">V nedávných aplikacích klepněte na šipku vedle aplikace Bugged a pak na <b>Zamknout</b></string>
+
     <string name="about">O aplikaci</string>
     <string name="about_version">Verze aplikace</string>
     <string name="about_rate">Ohodnotit na Google Play</string>

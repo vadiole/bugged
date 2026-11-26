@@ -74,6 +74,74 @@
     <!-- Title of the list of installed browsers. -->
     <string name="browser_title">ब्राउज़र चुनें</string>
 
+    <!-- Status label on the "Links you copy" card: the feature is turned on, but the phone stopped the app. -->
+    <string name="stopped">रुका हुआ</string>
+    <!-- Shown on the "Links you copy" card and in a small banner over other apps, after the phone's battery saver stopped the app in the background. -->
+    <string name="copy_stopped">आपके फ़ोन ने Bugged को रोक दिया</string>
+    <!-- Button next to "Your phone stopped Bugged". Opens the steps that keep the app running. -->
+    <string name="fix">ठीक करें</string>
+    <!-- On the "Links you copy" card. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_idle">Bugged नहीं चल रहा है। सुलभता में जाकर इसे बंद करें और फिर से चालू करें।</string>
+    <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
+    <string name="copy_stopped_toast">कॉपी किए गए लिंक साफ़ नहीं हो रहे हैं। इसे ठीक करने के लिए Bugged खोलें।</string>
+
+    <string name="fix_title">Bugged को चालू रखें</string>
+    <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
+    <string name="fix_vendor">%1$s फ़ोन बैकग्राउंड में चल रहे ऐप को रोक देते हैं। जब तक Bugged रुका हुआ है, तब तक कॉपी किए गए लिंक साफ़ नहीं होते।</string>
+    <string name="fix_generic">आपके फ़ोन ने बैकग्राउंड में Bugged को रोक दिया। जब तक Bugged रुका हुआ है, तब तक कॉपी किए गए लिंक साफ़ नहीं होते।</string>
+    <!-- Link under the steps. Opens the website the steps are based on. Keep the address as is. -->
+    <string name="fix_source">dontkillmyapp.com पर और तरीके देखें</string>
+    <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
+    <string name="fix_action">ऐप्लिकेशन की जानकारी खोलें</string>
+
+    <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
+    <!-- Android 15 and later. Labels from Android's Settings app. -->
+    <string name="fix_battery_15">ऐप्लिकेशन की जानकारी में, <b>ऐप्लिकेशन के इस्तेमाल में हुआ बैटरी खर्च</b> पर टैप करें, फिर <b>बैकग्राउंड में ऐप्लिकेशन के चलने की सुविधा चालू करें</b> पर टैप करें और <b>बैटरी के इस्तेमाल पर कोई पाबंदी नहीं</b> चुनें</string>
+    <!-- Android 14. Labels from Android's Settings app. -->
+    <string name="fix_battery_14">ऐप्लिकेशन की जानकारी में, <b>ऐप्लिकेशन के लिए बैटरी खर्च</b> पर टैप करें और <b>कोई पाबंदी नहीं</b> चुनें</string>
+    <!-- Android 12 and 13. Labels from Android's Settings app. -->
+    <string name="fix_battery_12">ऐप्लिकेशन की जानकारी में, <b>बैटरी</b> पर टैप करें और <b>पाबंदी के बिना</b> चुनें</string>
+    <!-- Android 10 and 11. Labels from Android's Settings app. -->
+    <string name="fix_battery_10">ऐप्लिकेशन की जानकारी में, <b>ऐडवांस</b>, फिर <b>बैटरी</b>, फिर <b>बैटरी ऑप्‍टिमाइज़ेशन</b> पर टैप करें। <b>सभी ऐप</b> में, Bugged पर टैप करें और <b>ऑप्‍टिमाइज़ ना करें</b> चुनें</string>
+    <!-- Xiaomi, Redmi and POCO (MIUI, HyperOS). -->
+    <string name="fix_xiaomi_autostart">ऐप्लिकेशन की जानकारी में, <b>ऑटोस्टार्ट</b> चालू करें</string>
+    <!-- Xiaomi, Redmi and POCO. The battery row is called "Battery saver", "Battery" or "Power" depending on the version, so it is not named. -->
+    <string name="fix_xiaomi_battery">ऐप्लिकेशन की जानकारी में, बैटरी की सेटिंग खोलें और <b>कोई प्रतिबंध नहीं</b> चुनें</string>
+    <!-- Samsung One UI. Use Samsung's own labels, they can differ from stock Android. -->
+    <string name="fix_samsung_battery">ऐप्लिकेशन की जानकारी में, <b>बैटरी</b> पर टैप करें और <b>कोई पाबंदी नहीं</b> चुनें</string>
+    <!-- Samsung One UI 7 and later. -->
+    <string name="fix_samsung_sleep_15">सेटिंग में, <b>बैटरी</b> पर टैप करें, फिर <b>बैकग्राउंड उपयोग सीमाएं</b> पर टैप करें और Bugged को <b>कभी भी ऑटो स्लीप न होने वाले ऐप्स</b> में जोड़ें</string>
+    <!-- Samsung One UI 6 and earlier. -->
+    <string name="fix_samsung_sleep">सेटिंग में, <b>बैकग्राउंड उपयोग सीमाएं</b> खोजें और Bugged को <b>कभी स्लीप न होने वाले ऐप्स</b> में जोड़ें</string>
+    <!-- Huawei (EMUI, HarmonyOS) and Honor (MagicOS). Huawei's support site lists these labels in every language. -->
+    <string name="fix_huawei_launch">सेटिंग में, <b>ऐप लॉन्च</b> खोजें। Bugged के लिए <b>स्वचालित रूप से प्रबंधित करें</b> बंद करें, फिर <b>स्वतः लॉन्च</b>, <b>द्वितीयक लॉन्च</b> और <b>बैकग्राउंड में चलाएँ</b> चालू करें</string>
+    <!-- OPPO (ColorOS), realme (realme UI) and OnePlus (OxygenOS). -->
+    <string name="fix_oppo_battery">ऐप्लिकेशन की जानकारी में, <b>बैटरी उपयोग</b> पर टैप करें, फिर <b>बैकग्राउंड गतिविधि की अनुमति दें</b> और <b>ऑटो लॉन्च की अनुमति दें</b> चालू करें</string>
+    <!-- vivo and iQOO (Funtouch OS, OriginOS). -->
+    <string name="fix_vivo_autostart">सेटिंग में, <b>ऑटो-स्टार्ट</b> खोजें और Bugged के लिए इसे चालू करें</string>
+    <!-- vivo and iQOO. -->
+    <string name="fix_vivo_battery">सेटिंग में, <b>बैटरी</b> पर टैप करें, फिर <b>बैकग्राउंड पावर खपत प्रबंधन</b> पर टैप करें। Bugged पर टैप करें और <b>अप्रतिबंधित</b> चुनें</string>
+    <!-- Motorola phones from 2025 on. Older models don't have this setting. -->
+    <string name="fix_motorola_background">अगर सेटिंग में <b>बैटरी</b> के अंदर <b>बैकग्राउंड वाले ऐप्स मैनेज करें</b> है, तो उसे खोलें और Bugged के लिए <b>हमेशा अनुमति दें</b> चुनें</string>
+    <!-- ASUS (ZenUI, ROG UI). -->
+    <string name="fix_asus_autostart">सेटिंग में, <b>बैटरी</b> पर टैप करें, फिर <b>स्वतः-प्रारंभ प्रबंधक</b> पर टैप करें और Bugged को अनुमति दें</string>
+    <!-- TECNO and Infinix. "Phone Master" is an app that comes with the phone. -->
+    <string name="fix_tecno_autostart">Phone Master ऐप खोलें, <b>ऑटो-स्टार्ट प्रबंधन</b> ढूंढें और Bugged को अनुमति दें</string>
+    <!-- Blackview. "System Manager" is an app that comes with the phone. -->
+    <string name="fix_blackview_autostart">System Manager ऐप खोलें, <b>ऐप प्रबंधन</b> पर टैप करें, फिर <b>ऑटो स्टार्ट प्रबंधन</b> पर टैप करें और Bugged को अनुमति दें</string>
+    <!-- Ulefone and Unihertz. DuraSpeed is the name of a feature, keep it as is. -->
+    <string name="fix_duraspeed">सेटिंग में, <b>DuraSpeed</b> खोजें और Bugged को अनुमति दें</string>
+    <!-- Unihertz. The screen has 4 switches that block the app in different ways. -->
+    <string name="fix_unihertz_blocker">सेटिंग में, <b>ऐप ब्लॉकर</b> खोजें। Bugged पर टैप करें और चारों स्विच बंद करें</string>
+    <!-- Xiaomi, Redmi and POCO. A locked app stays open when the phone clears recent apps. -->
+    <string name="fix_lock_hold">हाल ही के ऐप्लिकेशन में, Bugged को दबाकर रखें और लॉक पर टैप करें</string>
+    <!-- Huawei, Honor, vivo and iQOO. -->
+    <string name="fix_lock_swipe">हाल ही के ऐप्लिकेशन में, Bugged को लॉक करने के लिए उसे नीचे की ओर स्वाइप करें</string>
+    <!-- OPPO, realme and OnePlus. -->
+    <string name="fix_lock_menu">हाल ही के ऐप्लिकेशन में, Bugged के ऊपर तीन बिंदुओं पर टैप करें, फिर <b>लॉक करें</b> पर टैप करें</string>
+    <!-- TECNO and Infinix. -->
+    <string name="fix_lock_arrow">हाल ही के ऐप्लिकेशन में, Bugged के बगल में तीर पर टैप करें, फिर <b>लॉक</b> पर टैप करें</string>
+
     <string name="about">ऐप के बारे में</string>
     <string name="about_version">ऐप वर्शन</string>
     <string name="about_rate">Google Play पर रेटिंग दें</string>

@@ -55,7 +55,8 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
     }
 
     override fun refresh() {
-        val copying = host.setup.copyOn()
+        val enabled = host.setup.copyOn()
+        val copying = enabled && host.copyRunning()
         val opening = host.setup.openOn()
         val state = when {
             copying && opening -> R.string.home_both
@@ -64,16 +65,21 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
             else -> R.string.home_choose
         }
         val cleaned = host.setup.cleaned
-        if (cleaned > 0L && (copying || opening)) {
+        if (cleaned > 0L && (enabled || opening)) {
             val quantity = cleaned.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
             headline.text = resources.getQuantityString(R.plurals.home_cleaned, quantity, NumberFormat.getIntegerInstance().format(cleaned))
             status.setText(state)
-            status.visibility = View.VISIBLE
+            status.visibility = if (copying || opening) View.VISIBLE else View.GONE
         } else {
             headline.setText(state)
             status.visibility = View.GONE
         }
-        copy.bind(copying)
+        copy.bind(enabled, enabled && !copying)
+        when {
+            host.watchdog.stopped -> copy.alert(R.string.copy_stopped, R.string.fix) { host.go(Route.Fix) }
+            enabled && !copying -> copy.alert(R.string.copy_idle, R.string.copy_sheet_action) { host.openAccessibility() }
+            else -> copy.alert(0, 0) {}
+        }
         open.bind(opening)
         val browsers = host.browsers.all()
         val selected = host.browsers.selected(browsers)
@@ -98,6 +104,14 @@ class FeatureCard(
     private val detail = text(context, Type.bodyMedium, colors.onSurfaceVariant, description)
     private val state = text(context, Type.labelLarge.emphasized(), colors.onSurfaceVariant)
     private val check = context.getDrawable(R.drawable.ic_check_circle)!!.mutate()
+    private val warning = context.getDrawable(R.drawable.ic_warning)!!.mutate()
+    private val alertLabel = text(context, Type.bodyMedium, colors.onErrorContainer)
+    private val alertAction = ActionButton(context, colors, ActionButton.Kind.Filled, false, R.string.fix)
+    private val alertRow = browserRow(alertLabel, alertAction, colors.errorContainer)
+    private val alert = Reveal(context, alertRow, dp(14))
+    private var alertClick: () -> Unit = {}
+    private var alertShown = 0
+    private var halted = false
     private val on = ActionButton(context, colors, ActionButton.Kind.Filled, false, R.string.turn_on)
     private val off = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.turn_off)
     private val browserLabel = text(context, Type.bodyMedium, colors.onPrimaryContainer)
@@ -129,6 +143,12 @@ class FeatureCard(
         change.setOnClickListener { onChange() }
         check.setTint(colors.onPrimaryContainer)
         check.setBounds(0, 0, dp(18), dp(18))
+        warning.setTint(colors.onPrimaryContainer)
+        warning.setBounds(0, 0, dp(18), dp(18))
+        alertAction.tint(colors.onErrorContainer, colors.errorContainer)
+        alertAction.setOnClickListener { alertClick() }
+        alertRow.setPaddingRelative(dp(16), dp(8), dp(6), dp(8))
+        alertLabel.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
         state.compoundDrawablePadding = dp(6)
         state.gravity = Gravity.CENTER_VERTICAL
 
@@ -142,6 +162,7 @@ class FeatureCard(
         addView(detail, linear(top = dp(10)))
 
         addView(browser, linear())
+        addView(alert, linear())
 
         val buttons = FrameLayout(context).apply {
             addView(on, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END))
@@ -150,13 +171,25 @@ class FeatureCard(
         addView(Split(context, state, buttons, dp(8)), linear(top = dp(12)))
     }
 
-    fun bind(value: Boolean) {
-        if (active == value) return
+    fun alert(label: Int, action: Int, onClick: () -> Unit) {
+        alertClick = onClick
+        if (alertShown == label) return
+        alertShown = label
+        if (label != 0) {
+            alertLabel.setText(label)
+            alertAction.setText(action)
+        }
+        alert.show(label != 0, isLaidOut && isShown)
+    }
+
+    fun bind(value: Boolean, stopped: Boolean = false) {
+        if (active == value && halted == stopped) return
         val animate = active != null && isLaidOut && isShown
         active = value
-        state.setText(if (value) R.string.on else R.string.off)
+        halted = stopped
+        state.setText(if (stopped) R.string.stopped else if (value) R.string.on else R.string.off)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) heading.stateDescription = state.text
-        state.setCompoundDrawablesRelative(if (value) check else null, null, null, null)
+        state.setCompoundDrawablesRelative(if (stopped) warning else if (value) check else null, null, null, null)
         browser.show(rowShown(), animate)
         if (animate) fade.animateTo(if (value) 1f else 0f) else {
             fade.snapTo(if (value) 1f else 0f)

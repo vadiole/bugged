@@ -4,11 +4,15 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -19,6 +23,7 @@ import android.provider.Settings
 import android.util.SparseArray
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.Toast
 import android.window.BackEvent
 import android.window.OnBackAnimationCallback
 import android.window.OnBackInvokedCallback
@@ -27,6 +32,7 @@ import vadiole.bugged.ui.AboutScreen
 import vadiole.bugged.ui.BrowserSheet
 import vadiole.bugged.ui.Colors
 import vadiole.bugged.ui.CopySheet
+import vadiole.bugged.ui.FixSheet
 import vadiole.bugged.ui.HomeScreen
 import vadiole.bugged.ui.Host
 import vadiole.bugged.ui.Nav
@@ -39,15 +45,25 @@ class MainActivity : Activity(), Host {
         private set
     override val setup get() = App.instance.setup
     override val browsers get() = App.instance.browsers
+    override val watchdog get() = App.instance.watchdog
 
     private lateinit var nav: Nav
     private var backCallback: Any? = null
     private var backRegistered = false
     private var roleAsked = 0L
+    private val handler = Handler(Looper.getMainLooper())
+    private val changed: () -> Unit = {
+        runOnUiThread {
+            nav.refresh()
+            seen()
+        }
+    }
+    private val settle = Runnable {
+        App.instance.judge()
+        nav.refresh()
+    }
 
-    private val counted: () -> Unit = { runOnUiThread { nav.refresh() } }
-
-    private val settingsObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+    private val settingsObserver = object : ContentObserver(handler) {
         override fun onChange(selfChange: Boolean) = sync()
     }
 
@@ -69,6 +85,7 @@ class MainActivity : Activity(), Host {
                 Route.Copy -> CopySheet(this, this)
                 Route.Open -> OpenSheet(this, this)
                 Route.Browser -> BrowserSheet(this, this)
+                Route.Fix -> FixSheet(this, this)
             }
         }
         nav.onChange = {
@@ -77,6 +94,17 @@ class MainActivity : Activity(), Host {
         }
         val restored = savedInstanceState?.getBundle(KEY_NAV)?.let(nav::restore) ?: false
         if (!restored) nav.setRoot(if (setup.welcomed) Route.Home else Route.Welcome)
+        if (savedInstanceState == null) fix(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        fix(intent)
+    }
+
+    private fun fix(intent: Intent) {
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (intent.getBooleanExtra(EXTRA_FIX, false) && setup.welcomed) nav.push(Route.Fix)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -88,11 +116,14 @@ class MainActivity : Activity(), Host {
         super.onStart()
         val setting = Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
         contentResolver.registerContentObserver(setting, false, settingsObserver)
-        setup.onCount = counted
+        setup.onCount = changed
+        watchdog.onChange = changed
     }
 
     override fun onStop() {
-        if (setup.onCount === counted) setup.onCount = null
+        if (setup.onCount === changed) setup.onCount = null
+        if (watchdog.onChange === changed) watchdog.onChange = null
+        handler.removeCallbacks(settle)
         contentResolver.unregisterContentObserver(settingsObserver)
         browsers.invalidate()
         super.onStop()
@@ -100,7 +131,25 @@ class MainActivity : Activity(), Host {
 
     override fun onResume() {
         super.onResume()
+        App.instance.shown = true
+        handler.removeCallbacks(settle)
+        handler.postDelayed(settle, App.instance.starting())
         sync()
+    }
+
+    override fun onPause() {
+        App.instance.shown = false
+        super.onPause()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) seen()
+    }
+
+    private fun seen() {
+        val route = nav.current()?.route
+        if (hasWindowFocus() && (route == Route.Home || route == Route.Fix)) watchdog.told()
     }
 
     private fun sync() {
@@ -139,6 +188,25 @@ class MainActivity : Activity(), Host {
     override fun turnOffCopy() {
         val service = ClipboardService.instance
         if (service != null) service.disableSelf() else openAccessibility()
+    }
+
+    override fun copyRunning() = App.instance.copyRunning()
+
+    override fun openAppInfo() = launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+
+    override fun visit(url: String) {
+        val view = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        val target = packageManager.resolveActivity(view, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+        val reachable = target != packageName || browsers.target() != null
+        try {
+            if (reachable) {
+                startActivity(view)
+                return
+            }
+        } catch (_: ActivityNotFoundException) {
+        }
+        getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), url))
+        Toast.makeText(this, R.string.browser_none, Toast.LENGTH_SHORT).show()
     }
 
     override fun requestBrowser() {
@@ -227,11 +295,12 @@ class MainActivity : Activity(), Host {
         if (!nav.pop()) super.onBackPressed()
     }
 
-    private companion object {
-        const val KEY_NAV = "nav"
-        const val REQUEST_ROLE = 1
-        const val DENIED_WITHOUT_ASKING = 400L
-        const val FRAGMENT_ARG_KEY = ":settings:fragment_args_key"
-        const val SHOW_FRAGMENT_ARGS = ":settings:show_fragment_args"
+    companion object {
+        const val EXTRA_FIX = "fix"
+        private const val KEY_NAV = "nav"
+        private const val REQUEST_ROLE = 1
+        private const val DENIED_WITHOUT_ASKING = 400L
+        private const val FRAGMENT_ARG_KEY = ":settings:fragment_args_key"
+        private const val SHOW_FRAGMENT_ARGS = ":settings:show_fragment_args"
     }
 }
