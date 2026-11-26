@@ -36,4 +36,73 @@ class CleanerTest {
     fun textWithoutLinks() {
         assertEquals("utm_source=x is not a link", cleaner.cleanText("utm_source=x is not a link"))
     }
+
+    @Test
+    fun textGluedToLink() {
+        val pairs = listOf(
+            "请看https://example.com/?utm_source=wechat。谢谢" to "请看https://example.com/。谢谢",
+            "见（https://example.com/a?fbclid=1）好" to "见（https://example.com/a）好",
+            "«https://example.com/?utm_source=tg» сегодня" to "«https://example.com/» сегодня",
+            "“https://example.com/?fbclid=1”" to "“https://example.com/”",
+            "‘https://example.com/?fbclid=1’" to "‘https://example.com/’",
+            "https://example.com/?fbclid=1… and" to "https://example.com/… and",
+            "**https://example.com/?utm_source=a**" to "**https://example.com/**",
+            "_https://example.com/?utm_source=a_" to "_https://example.com/_",
+            "`https://example.com/?utm_source=a`" to "`https://example.com/`",
+            "https://example.com/?utm_source=a\u00A0next" to "https://example.com/\u00A0next",
+            "https://example.com/?utm_source=a\u3000next" to "https://example.com/\u3000next",
+            "https://example.com/?utm_source=a\u200Bnext" to "https://example.com/\u200Bnext",
+            "https://ru.wikipedia.org/wiki/Москва?utm_source=a" to "https://ru.wikipedia.org/wiki/Москва",
+            "https://zh.wikipedia.org/wiki/中国?utm_source=a" to "https://zh.wikipedia.org/wiki/中国",
+            "https://example.com/a?x=1*2*&utm_source=a" to "https://example.com/a?x=1*2*",
+            "https://example.com/a_b_?utm_source=a" to "https://example.com/a_b_",
+            "https://ja.wikipedia.org/wiki/佐々木?utm_source=x" to "https://ja.wikipedia.org/wiki/佐々木",
+            "देखें https://example.com/?utm_source=x।" to "देखें https://example.com/।",
+            "https://example.com/?utm_source=x، ثم" to "https://example.com/، ثم",
+            "https://example.com/?utm_source=x\u200F next" to "https://example.com/\u200F next",
+            "https://example.com/?utm_source=x\u2069" to "https://example.com/\u2069",
+            "https://example.com/?utm_source=x🔥" to "https://example.com/🔥",
+            "https://example.com/?utm_source=x—see" to "https://example.com/—see",
+            "~~https://example.com/?utm_source=x~~" to "~~https://example.com/~~",
+            "**Link: https://example.com/?utm_source=x**" to "**Link: https://example.com/**",
+            "https://example.com/?fbclid=abc_ next" to "https://example.com/ next",
+        )
+        val failures = pairs.mapNotNull { (dirty, expected) ->
+            val actual = cleaner.cleanText(dirty)
+            if (actual == expected) null else "$dirty\n  expected $expected\n  actual   $actual"
+        }
+        assertEquals("", failures.joinToString("\n"))
+    }
+
+    @Test
+    fun html() {
+        val pairs = listOf(
+            "&lt;https://example.com/?utm_source=a&gt;" to "&lt;https://example.com/&gt;",
+            "&lt;https://example.com/page&gt;" to "&lt;https://example.com/page&gt;",
+            "https://example.com/?utm_source=a&nbsp;next" to "https://example.com/&nbsp;next",
+            "&quot;https://example.com/?fbclid=1&quot;" to "&quot;https://example.com/&quot;",
+            "https://example.com/?fbclid=1&#39; x" to "https://example.com/&#39; x",
+            "https://example.com/?fbclid=1&#x27; x" to "https://example.com/&#x27; x",
+            "<a href=\"https://example.com/a?id=1&amp;utm_source=x&amp;b=2\">a</a>" to "<a href=\"https://example.com/a?id=1&amp;b=2\">a</a>",
+            "<a href='https://example.com/a?utm_source=x'>a</a>" to "<a href='https://example.com/a'>a</a>",
+            "<a href=\"https://example.com/a?id=1&b=2\">a</a>" to "<a href=\"https://example.com/a?id=1&b=2\">a</a>",
+            "<a href=\"https://example.com/a?id=1&amp;b=2\">https://example.com/a?id=1&amp;b=2</a>." to "<a href=\"https://example.com/a?id=1&amp;b=2\">https://example.com/a?id=1&amp;b=2</a>.",
+            "<p>https://example.com/?utm_source=a.</p>" to "<p>https://example.com/.</p>",
+            "https://a.com/?utm_source=1&nbsp;https://b.com/?utm_source=2" to "https://a.com/&nbsp;https://b.com/",
+            "&lt;https://a.com/?utm_source=x&gt;,&lt;https://b.com/?utm_source=y&gt;" to "&lt;https://a.com/&gt;,&lt;https://b.com/&gt;",
+            "https://example.com/?a=1&amp;utm_source=x&amp;" to "https://example.com/?a=1",
+            "https://example.com/?a=1&amp; x" to "https://example.com/?a=1&amp; x",
+            "<a href=\"https://www.google.com/url?q=https://example.com/%22%3E%3Cb%3Ex&amp;sa=D\">x</a>" to "<a href=\"https://example.com/%22%3E%3Cb%3Ex\">x</a>",
+        )
+        val failures = pairs.mapNotNull { (dirty, expected) ->
+            val actual = cleaner.cleanHtml(dirty)
+            val again = cleaner.cleanHtml(actual)
+            when {
+                actual != expected -> "$dirty\n  expected $expected\n  actual   $actual"
+                again != actual -> "$dirty\n  not idempotent $again"
+                else -> null
+            }
+        }
+        assertEquals("", failures.joinToString("\n"))
+    }
 }

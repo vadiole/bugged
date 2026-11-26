@@ -46,20 +46,24 @@ class Cleaner(rules: String, redirects: String) {
     fun cleanLinks(text: String): Cleaned {
         if ("://" !in text) return Cleaned(text, 0)
         var links = 0
-        val cleaned = replaceLinks(text) {
-            val link = it.trimEnd(*TRAILING)
+        val cleaned = replaceLinks(text, html = false) { link ->
             val clean = clean(link)
             if (clean != link) links++
-            clean + it.substring(link.length)
+            clean
         }
         return Cleaned(cleaned, links)
     }
 
     fun cleanHtml(html: String): String {
         if ("://" !in html) return html
-        return replaceLinks(html) {
-            val link = it.trimEnd(*TRAILING)
-            clean(link.replace("&amp;", "&")).replace("&", "&amp;") + it.substring(link.length)
+        return replaceLinks(html, html = true) { link ->
+            val decoded = link.replace("&amp;", "&")
+            val clean = clean(decoded)
+            if (clean == decoded) {
+                link
+            } else {
+                clean.replace("&", "&amp;").replace("\"", "%22").replace("'", "%27").replace("<", "%3C").replace(">", "%3E")
+            }
         }
     }
 
@@ -119,11 +123,9 @@ class Cleaner(rules: String, redirects: String) {
         }
         if (tracked.isEmpty()) return url
         val kept = pairs.filter { it.isNotEmpty() && it !in tracked }
-        return buildString {
-            append(base)
-            if (kept.isNotEmpty()) append('?').append(kept.joinToString("&"))
-            append(fragment)
-        }
+        val result = StringBuilder(url.length).append(base)
+        for (index in kept.indices) result.append(if (index == 0) '?' else '&').append(kept[index])
+        return result.append(fragment).toString()
     }
 
     private fun bare(value: String?): String? = value?.takeIf { HOST.matcher(it).find() }
@@ -168,16 +170,54 @@ class Cleaner(rules: String, redirects: String) {
         }
     }
 
-    private inline fun replaceLinks(text: String, transform: (String) -> String): String {
+    private inline fun replaceLinks(text: String, html: Boolean, transform: (String) -> String): String {
         val matcher = LINK.matcher(text)
         if (!matcher.find()) return text
         val result = StringBuilder(text.length)
         var at = 0
         do {
-            result.append(text, at, matcher.start()).append(transform(matcher.group()))
-            at = matcher.end()
-        } while (matcher.find())
+            val start = matcher.start()
+            val end = linkEnd(text, start, matcher.end(), html)
+            result.append(text, at, start).append(transform(text.substring(start, end)))
+            at = end
+        } while (matcher.find(end))
         return result.append(text, at, text.length).toString()
+    }
+
+    private fun linkEnd(text: String, start: Int, matched: Int, html: Boolean): Int {
+        var end = start
+        while (end < matched) {
+            val char = text[end]
+            if (char.code >= 0x80 && isPunctuation(char)) break
+            if (html && char == '&' && !text.startsWith("&amp;", end) && isEntity(text, end, matched)) break
+            end++
+        }
+        val underscored = start > 0 && text[start - 1] == '_'
+        while (end > start) {
+            val trailing = when (text[end - 1]) {
+                '.', ',', ':', '!', '?', ')', ']', '}', '\'', '*', '~' -> true
+                ';' -> !html || !text.startsWith("&amp;", end - 5)
+                '_' -> underscored
+                else -> false
+            }
+            if (!trailing) break
+            end--
+        }
+        return end
+    }
+
+    private fun isEntity(text: String, at: Int, end: Int): Boolean {
+        var next = at + 1
+        if (next < end && text[next] == '#') next++
+        val name = next
+        while (next < end && text[next].isLetterOrDigit()) next++
+        return next > name && next < end && text[next] == ';'
+    }
+
+    private fun isPunctuation(char: Char): Boolean {
+        val type = Character.getType(char)
+        return type >= Character.DASH_PUNCTUATION && type <= Character.OTHER_PUNCTUATION ||
+            type == Character.INITIAL_QUOTE_PUNCTUATION.toInt() || type == Character.FINAL_QUOTE_PUNCTUATION.toInt()
     }
 
     private inline fun lines(text: String, block: (String) -> Unit) {
@@ -200,7 +240,6 @@ class Cleaner(rules: String, redirects: String) {
         const val REST_HTTPS = ":rest-https"
         const val IGNORE_CASE = Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE
         val HOST: Pattern = Pattern.compile("^[a-z0-9-]+(\\.[a-z0-9-]+)+(:\\d+)?([/?#]|$)", IGNORE_CASE)
-        val LINK: Pattern = Pattern.compile("""https?://[^\s<>"]+""", IGNORE_CASE)
-        val TRAILING = charArrayOf('.', ',', ';', ':', '!', '?', ')', ']', '}', '\'')
+        val LINK: Pattern = Pattern.compile("""https?://[^\s<>"`\p{Z}\p{Cf}\p{So}]+""", IGNORE_CASE)
     }
 }
