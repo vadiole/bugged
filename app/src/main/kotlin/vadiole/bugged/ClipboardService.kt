@@ -31,6 +31,7 @@ class ClipboardService : AccessibilityService() {
     private var watching = false
     private var previewSeen = previews && App.instance.setup.previews
     private var wroteAt = 0L
+    private var readAt = 0L
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val handled = when (event.eventType) {
@@ -78,9 +79,9 @@ class ClipboardService : AccessibilityService() {
     private fun onWindowChanged(event: AccessibilityEvent): Boolean {
         if (SystemClock.uptimeMillis() - wroteAt < ECHO) return false
         val source = event.source ?: return false
-        val id = source.viewIdResourceName
-        if (id?.startsWith(PREVIEW_PREFIX) != true) return false
+        val id = source.viewIdResourceName ?: return false
         if (id == PREVIEW_TEXT) return onOverlay(source, source, shown = false)
+        if (!id.startsWith(PREVIEW_PREFIX)) return false
         val root = source.window?.root ?: source
         return onOverlay(root, root.findAccessibilityNodeInfosByViewId(PREVIEW_TEXT).firstOrNull(), shown = false)
     }
@@ -93,9 +94,14 @@ class ClipboardService : AccessibilityService() {
             App.instance.setup.previews = true
         }
         handler.removeCallbacks(fallback)
+        val readable = text == null && isReadable(root)
         if (text != null) selection = null
+        if (!readable) {
+            hidden = null
+            handler.removeCallbacks(readStaying)
+        }
         val handled = when {
-            text == null -> SystemClock.uptimeMillis() - wroteAt > ECHO && readHidden(root, shown)
+            text == null -> readable && SystemClock.uptimeMillis() - maxOf(wroteAt, readAt) > ECHO && readHidden(root, shown)
             text == preview -> false
             else -> onPreview(text)
         }
@@ -115,8 +121,11 @@ class ClipboardService : AccessibilityService() {
     private fun readIfStaying() {
         val root = hidden ?: return
         hidden = null
-        if (root.refresh() && root.findAccessibilityNodeInfosByViewId(OVERLAY).isNotEmpty()) takeFocus()
+        if (root.refresh() && root.findAccessibilityNodeInfosByViewId(OVERLAY).isNotEmpty() && isReadable(root)) takeFocus()
     }
+
+    private fun isReadable(root: AccessibilityNodeInfo) = root.findAccessibilityNodeInfosByViewId(PREVIEW_IMAGE).isEmpty() &&
+        root.findAccessibilityNodeInfosByViewId(PREVIEW_HIDDEN).isEmpty()
 
     private fun onPreview(text: String): Boolean {
         preview = text
@@ -137,15 +146,21 @@ class ClipboardService : AccessibilityService() {
         watching = enabled
         serviceInfo = serviceInfo.apply {
             eventTypes = if (enabled) EVENTS or AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED else EVENTS
-            packageNames = if (enabled) arrayOf(SYSTEM_UI) else null
         }
     }
 
     private fun isCopyClick(event: AccessibilityEvent): Boolean {
         val copy = getString(android.R.string.copy)
-        return (event.text + event.contentDescription).any {
-            it != null && it.length <= LABEL_LIMIT && it.startsWith(copy, ignoreCase = true)
-        }
+        return isCopyLabel(event.contentDescription, copy) || event.text.any { isCopyLabel(it, copy) }
+    }
+
+    private fun isCopyLabel(label: CharSequence?, copy: String): Boolean {
+        if (label == null || label.length > LABEL_LIMIT || !label.startsWith(copy, ignoreCase = true)) return false
+        val last = label[label.length - 1]
+        if (last == '…' || last == '.') return false
+        if (label.length == copy.length) return true
+        val next = label[copy.length]
+        return next.code >= UNSPACED || !next.isLetter()
     }
 
     private fun onCopyClick(event: AccessibilityEvent): Boolean {
@@ -169,6 +184,7 @@ class ClipboardService : AccessibilityService() {
         val copy = getString(android.R.string.copy)
         if (event.text.none { copy.contentEquals(it, ignoreCase = true) }) return null
         val node = findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: return null
+        if (node.windowId == event.windowId) return null
         val text = node.text ?: return null
         val start = minOf(node.textSelectionStart, node.textSelectionEnd)
         val end = maxOf(node.textSelectionStart, node.textSelectionEnd)
@@ -187,8 +203,15 @@ class ClipboardService : AccessibilityService() {
         if (BuildConfig.DEBUG) Log.d(TAG, "wrote ahead")
     }
 
-    private fun isCopyToast(event: AccessibilityEvent) = !previews && event.packageName != SYSTEM &&
-        event.className?.contains("Toast") == true
+    private fun isCopyToast(event: AccessibilityEvent): Boolean {
+        if (previews || event.packageName == SYSTEM || event.className?.contains("Toast") != true) return false
+        val copy = getString(android.R.string.copy).lowercase()
+        val stem = copy.substring(0, minOf(copy.length, maxOf(2, minOf(copy.length - 1, 4))))
+        return event.text.any {
+            val text = it?.toString()?.lowercase()
+            text != null && (stem in text || COPY_STEM in text || CLIPBOARD in text)
+        }
+    }
 
     private fun readSoon(delay: Long): Boolean {
         handler.removeCallbacks(read)
@@ -223,14 +246,19 @@ class ClipboardService : AccessibilityService() {
 
     private fun readClipboard() {
         probed = true
+        readAt = SystemClock.uptimeMillis()
+        hidden = null
+        handler.removeCallbacks(readStaying)
         try {
             val cleaned = App.instance.cleanClipboard()
             if (cleaned != null) {
                 wroteAt = SystemClock.uptimeMillis()
-                preview = cleaned.take(PREVIEW_LIMIT)
+                preview = cleaned.substring(0, minOf(cleaned.length, PREVIEW_LIMIT))
             }
             if (BuildConfig.DEBUG) Log.d(TAG, "read cleaned=${cleaned != null}")
         } finally {
+            handler.removeCallbacks(read)
+            handler.removeCallbacks(fallback)
             handler.removeCallbacks(release)
             handler.post(release)
         }
@@ -251,7 +279,12 @@ class ClipboardService : AccessibilityService() {
         private const val SYSTEM_UI = "com.android.systemui"
         private const val PREVIEW_PREFIX = "com.android.systemui:id/clipboard"
         private const val PREVIEW_TEXT = "com.android.systemui:id/text_preview"
+        private const val PREVIEW_IMAGE = "com.android.systemui:id/image_preview"
+        private const val PREVIEW_HIDDEN = "com.android.systemui:id/hidden_preview"
         private const val OVERLAY = "com.android.systemui:id/clipboard_ui"
+        private const val COPY_STEM = "cop"
+        private const val CLIPBOARD = "clipboard"
+        private const val UNSPACED = 0x0530
         private const val PREVIEW_LIMIT = 500
         private const val LABEL_LIMIT = 24
         private const val WATCH = 10_000L

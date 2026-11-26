@@ -53,15 +53,16 @@ class App : Application() {
         if (!mayHoldLink(description)) return null
         val item = clipboard.primaryClip?.takeIf { it.itemCount == 1 }?.getItemAt(0) ?: return null
         val text = item.text?.toString() ?: return null
+        val html = item.htmlText
         val result = cleaner.cleanLinks(text)
         val cleaned = result.text
-        if (cleaned == text) return null
+        val cleanedHtml = html?.let(cleaner::cleanHtml)
+        if (cleaned == text && cleanedHtml == html) return null
         val label = getString(R.string.clip_label)
-        val html = item.htmlText
-        val clip = if (html == null) {
+        val clip = if (cleanedHtml == null) {
             ClipData.newPlainText(label, cleaned)
         } else {
-            ClipData.newHtmlText(label, cleaned, cleaner.cleanHtml(html))
+            ClipData.newHtmlText(label, cleaned, cleanedHtml)
         }
         description.extras?.let { clip.description.extras = it }
         clipboard.setPrimaryClip(clip)

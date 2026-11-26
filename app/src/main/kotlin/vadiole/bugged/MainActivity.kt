@@ -103,11 +103,6 @@ class MainActivity : Activity(), Host {
         sync()
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus && setup.copyOn()) App.instance.cleanClipboard()
-    }
-
     private fun sync() {
         if (!setup.openOn()) browsers.remember()
         closeFinished()
