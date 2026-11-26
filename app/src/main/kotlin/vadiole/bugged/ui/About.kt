@@ -56,11 +56,8 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
 
     private fun info(): String {
         val model = if (Build.MODEL.startsWith(Build.MANUFACTURER, ignoreCase = true)) Build.MODEL else "${Build.MANUFACTURER} ${Build.MODEL}"
-        return listOf(
-            "${context.getString(R.string.app_name)} $version",
-            "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
-            model,
-        ).joinToString("\n")
+        return "${context.getString(R.string.app_name)} $version\n" +
+            "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n$model"
     }
 
     private fun copy(text: String) {
