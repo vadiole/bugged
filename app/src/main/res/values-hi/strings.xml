@@ -48,7 +48,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">%1$s में खुलता है</string>
 
-    <string name="copy_sheet_title">कॉपी किए गए लिंक साफ़ करें</string>
+    <string name="copy_sheet_title">सुलभता में Bugged चालू करें</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged कॉपी किए गए लिंक पहचानने के लिए सुलभता का इस्तेमाल करता है, ताकि उनमें ट्रैकर होने पर वह उन्हें साफ़ कर सके।</string>
     <string name="copy_sheet_access">ऐप सिर्फ़ उन कॉपी बटन को देखता है जिन पर आप टैप करते हैं, और उस टेक्स्ट को जिसे आप कॉपी करते हैं। यह आपकी स्क्रीन पर और कुछ भी नहीं पढ़ता।</string>
@@ -64,8 +64,8 @@
     <string name="copy_sheet_allow">पाबंदी वाली सेटिंग को अनुमति दें</string>
     <string name="copy_sheet_action">सेटिंग खोलें</string>
 
-    <string name="open_sheet_title">खोले गए लिंक साफ़ करें</string>
-    <string name="open_sheet_what">Bugged को अपना डिफ़ॉल्ट ब्राउज़र ऐप्लिकेशन बनाएँ और वह ब्राउज़र चुनें जिसमें साफ़ लिंक खुलेंगे। Bugged आपके टैप किए हर लिंक को साफ़ करके आगे भेज देता है।</string>
+    <string name="open_sheet_title">Bugged को डिफ़ॉल्ट ब्राउज़र के रूप में सेट करें</string>
+    <string name="open_sheet_what">Bugged आपके टैप किए हर लिंक को साफ़ करके आपके चुने हुए ब्राउज़र को भेज देता है।</string>
     <string name="open_sheet_never">Bugged खुद कभी पेज लोड नहीं करता।</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">साफ़ लिंक %1$s में खुलते हैं</string>
@@ -93,6 +93,7 @@
     <string name="fix_source">dontkillmyapp.com पर और तरीके देखें</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">ऐप्लिकेशन की जानकारी खोलें</string>
+    <string name="fix_done">हो गया</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

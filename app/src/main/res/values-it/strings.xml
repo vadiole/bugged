@@ -49,7 +49,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">Si apre in %1$s</string>
 
-    <string name="copy_sheet_title">Pulisci i link che copi</string>
+    <string name="copy_sheet_title">Attiva Bugged in Accessibilità</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged usa Accessibilità per rilevare i link che copi, così può pulirli quando contengono un tracker.</string>
     <string name="copy_sheet_access">L’app guarda solo i pulsanti Copia che tocchi e il testo che copi. Non legge mai nient’altro sullo schermo.</string>
@@ -65,8 +65,8 @@
     <string name="copy_sheet_allow">Consenti impostazioni con limitazioni</string>
     <string name="copy_sheet_action">Apri Impostazioni</string>
 
-    <string name="open_sheet_title">Pulisci i link che apri</string>
-    <string name="open_sheet_what">Imposta Bugged come app browser predefinita e scegli il browser che apre i link puliti. Bugged pulisce ogni link che tocchi e lo inoltra.</string>
+    <string name="open_sheet_title">Imposta Bugged come browser predefinito</string>
+    <string name="open_sheet_what">Bugged pulisce ogni link che tocchi e lo inoltra al browser che scegli.</string>
     <string name="open_sheet_never">Bugged non carica mai la pagina direttamente.</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">I link puliti si aprono in %1$s</string>
@@ -94,6 +94,7 @@
     <string name="fix_source">Altri passaggi su dontkillmyapp.com</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">Apri Informazioni app</string>
+    <string name="fix_done">Fatto</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

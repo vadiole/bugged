@@ -47,7 +47,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">在 %1$s 中打开</string>
 
-    <string name="copy_sheet_title">清理复制的链接</string>
+    <string name="copy_sheet_title">在无障碍功能中开启 Bugged</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged 通过无障碍功能检测你复制的链接，在链接含有跟踪标记时将其清理。</string>
     <string name="copy_sheet_access">本应用只会查看你点按的“复制”按钮和你复制的文字，绝不会读取屏幕上的其他内容。</string>
@@ -63,8 +63,8 @@
     <string name="copy_sheet_allow">允许受限制的设置</string>
     <string name="copy_sheet_action">打开设置</string>
 
-    <string name="open_sheet_title">清理打开的链接</string>
-    <string name="open_sheet_what">将 Bugged 设为默认浏览器应用，并选择用来打开清理后链接的浏览器。Bugged 会清理你点按的每个链接，再将其转交给该浏览器。</string>
+    <string name="open_sheet_title">将 Bugged 设为默认浏览器</string>
+    <string name="open_sheet_what">Bugged 会清理你点按的每个链接，再将其转交给你选择的浏览器。</string>
     <string name="open_sheet_never">Bugged 自身从不加载网页。</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">清理后的链接将在 %1$s 中打开</string>
@@ -92,6 +92,7 @@
     <string name="fix_source">在 dontkillmyapp.com 查看更多步骤</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">打开应用信息</string>
+    <string name="fix_done">完成</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

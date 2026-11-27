@@ -3,6 +3,7 @@ package vadiole.bugged.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Insets
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.VelocityTracker
@@ -16,6 +17,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import vadiole.bugged.R
 import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 
 // https://m3.material.io/components/bottom-sheets/specs
@@ -28,7 +30,40 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
             scrim.setBackgroundColor(if (value) colors.scrim else Color.TRANSPARENT)
         }
 
-    protected val content = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    protected val intro = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    protected val detail = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        clipToPadding = false
+    }
+    protected var detailGap = 16
+
+    private val actions = object : LinearLayout(context) {
+        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+            if (short) {
+                val free = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+                var need = dp(ACTION_GAP) + paddingLeft + paddingRight
+                for (index in 0 until childCount) {
+                    val child = getChildAt(index)
+                    child.measure(free, free)
+                    need += child.measuredWidth
+                }
+                val stack = need > MeasureSpec.getSize(widthMeasureSpec)
+                if (stack != stacked) fill(stack)
+            }
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        }
+    }
+    private var stacked = true
+    private val content = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        clipChildren = false
+    }
+    private var badge: View? = null
+    private var heading: View? = null
+    private var primary: View? = null
+    private var secondary: View? = null
+    private var bars = Insets.NONE
+    private var short = false
 
     private val scrim = object : View(context) {
         override fun hasOverlappingRendering() = false
@@ -58,12 +93,8 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
 
     private val panel = object : LinearLayout(context) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-            val limit = dp(MAX_WIDTH)
-            val width = if (MeasureSpec.getSize(widthMeasureSpec) > limit) {
-                MeasureSpec.makeMeasureSpec(limit, MeasureSpec.EXACTLY)
-            } else {
-                widthMeasureSpec
-            }
+            val side = max(bars.left, bars.right)
+            val width = MeasureSpec.makeMeasureSpec(min(MeasureSpec.getSize(widthMeasureSpec) - 2 * side, dp(MAX_WIDTH)), MeasureSpec.EXACTLY)
             super.onMeasure(width, heightMeasureSpec)
         }
     }.apply {
@@ -75,7 +106,8 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
             extendBottom = dp(OVERSHOOT)
         }
         addView(handle, linear(dp(32), dp(4 + 2 * HANDLE_GAP), gravity = Gravity.CENTER_HORIZONTAL))
-        addView(scroll, linear())
+        addView(scroll, linear(height = 0, weight = 1f))
+        addView(actions, linear())
     }
 
     private val gestureCurve = PathInterpolator(0.1f, 0.1f, 0f, 1f)
@@ -102,12 +134,71 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
         isClickable = true
         addView(scrim, MATCH_PARENT, MATCH_PARENT)
         addView(panel, LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL))
-        onBars { bars ->
-            (panel.layoutParams as LayoutParams).topMargin = bars.top + dp(TOP_GAP)
-            panel.setPadding(bars.left, 0, bars.right, 0)
-            scroll.setPadding(0, 0, 0, bars.bottom)
-            panel.requestLayout()
+        onBars {
+            bars = it
+            pad()
         }
+    }
+
+    protected fun header(icon: Int, title: Int, vararg paragraphs: Int, alert: Boolean = false) {
+        val container = if (alert) colors.errorContainer else colors.primaryContainer
+        val glyph = if (alert) colors.onErrorContainer else colors.onPrimaryContainer
+        badge = Badge(context, icon, container, glyph)
+        intro.addView(badge, linear(dp(64), dp(64)))
+        heading = text(context, Type.headlineMedium.emphasized(), colors.onSurface, title).apply { isAccessibilityHeading = true }
+        intro.addView(heading, linear(top = dp(16)))
+        for (paragraph in paragraphs) {
+            intro.addView(text(context, Type.bodyMedium, colors.onSurfaceVariant, paragraph), linear(top = dp(12)))
+        }
+    }
+
+    protected fun actions(primary: View, secondary: View) {
+        this.primary = primary
+        this.secondary = secondary
+    }
+
+    protected fun actions(label: Int, onClick: () -> Unit) {
+        val primary = ActionButton(context, colors, ActionButton.Kind.Filled, true, label)
+        primary.setOnClickListener { onClick() }
+        val later = ActionButton(context, colors, ActionButton.Kind.Text, true, R.string.not_now)
+        later.setOnClickListener { dismiss() }
+        actions(primary, later)
+    }
+
+    init {
+        content.setPadding(dp(24), 0, dp(24), 0)
+        content.addView(intro, linear())
+        content.addView(detail, linear())
+    }
+
+    override fun arrange(short: Boolean) {
+        this.short = short
+        detail.setPadding(0, dp(detailGap), 0, 0)
+        badge?.visibility = if (short) GONE else VISIBLE
+        (heading?.layoutParams as? LinearLayout.LayoutParams)?.topMargin = if (short) 0 else dp(16)
+        fill(!short)
+        pad()
+    }
+
+    private fun fill(stack: Boolean) {
+        stacked = stack
+        val gap = if (short) 16 else 24
+        actions.removeAllViews()
+        if (stack) {
+            actions.orientation = LinearLayout.VERTICAL
+            primary?.let { actions.addView(it, linear(top = dp(gap))) }
+            secondary?.let { actions.addView(it, linear(top = dp(4))) }
+        } else {
+            actions.orientation = LinearLayout.HORIZONTAL
+            secondary?.let { actions.addView(it, linear(0, WRAP_CONTENT, weight = 1f, top = dp(gap))) }
+            primary?.let { actions.addView(it, linear(0, WRAP_CONTENT, weight = 1f, top = dp(gap), start = dp(ACTION_GAP))) }
+        }
+    }
+
+    private fun pad() {
+        (panel.layoutParams as LayoutParams).topMargin = bars.top + dp(if (short) SHORT_GAP else TOP_GAP)
+        actions.setPadding(dp(24), 0, dp(24), dp(16) + bars.bottom)
+        panel.requestLayout()
     }
 
     fun open() {
@@ -297,6 +388,8 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
     private companion object {
         const val MAX_WIDTH = 640
         const val TOP_GAP = 56
+        const val SHORT_GAP = 8
+        const val ACTION_GAP = 8
         const val HANDLE_GAP = 22
         const val OVERSHOOT = 160
         const val BACK_SHRINK_X = 48f

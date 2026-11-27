@@ -15,7 +15,11 @@ import java.text.NumberFormat
 class HomeScreen(context: Context, private val host: Host) : Screen(context, host.colors, R.string.app_name) {
     private val colors = host.colors
     private val headline = text(context, Type.displaySmall.emphasized(), colors.onSurface).apply { isAccessibilityHeading = true }
-    private val status = text(context, Type.bodyLarge, colors.onSurfaceVariant)
+    private val status = text(context, Type.titleMedium, colors.onSurfaceVariant)
+    private val bar: TopBar
+    private val column = Column(context)
+    private val cards = Row(context)
+    private val scroll = Scroller(context, column)
     private val copy = FeatureCard(
         context,
         colors,
@@ -38,20 +42,33 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
     init {
         val about = IconButton(context, colors, R.drawable.ic_info, R.string.about)
         about.setOnClickListener { host.go(Route.About) }
-        val bar = TopBar(context, colors, R.string.app_name, action = about)
-        val column = Column(context)
-        column.addView(headline, linear(start = dp(24), end = dp(24), top = dp(12)))
-        column.addView(status, linear(start = dp(24), end = dp(24), top = dp(8)))
-        column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(24)))
-        column.addView(open, linear(start = dp(16), end = dp(16), top = dp(8), bottom = dp(16)))
-        open.onChange = { host.go(Route.Browser) }
-        val scroll = Scroller(context, column)
-        scroll.setOnScrollChangeListener { _, _, y, _, _ -> bar.lift(y > 0) }
+        bar = TopBar(context, colors, R.string.app_name, action = about, large = true)
+        open.onChange = { browserMenu(it, host) { refresh() } }
+        scroll.setOnScrollChangeListener { _, _, y, _, _ ->
+            bar.lift(y > 0)
+            bar.collapse(y >= headline.bottom)
+        }
         val root = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         root.addView(bar, linear())
         root.addView(scroll, linear(height = 0, weight = 1f))
         addView(root, MATCH_PARENT, MATCH_PARENT)
-        scroll.onBars { bars -> scroll.setPadding(bars.left, 0, bars.right, bars.bottom) }
+        scroll.onBars { bars -> scroll.setPadding(0, 0, 0, bars.bottom) }
+    }
+
+    override fun arrange(short: Boolean) {
+        column.removeAllViews()
+        cards.removeAllViews()
+        column.limit = if (short) Column.WIDE_WIDTH else Column.MAX_WIDTH
+        column.addView(headline, linear(start = dp(16), end = dp(16)))
+        column.addView(status, linear(start = dp(16), end = dp(16)))
+        if (short) {
+            cards.addView(copy, linear(0, WRAP_CONTENT, weight = 1f))
+            cards.addView(open, linear(0, WRAP_CONTENT, weight = 1f, start = dp(8)))
+            column.addView(cards, linear(start = dp(16), end = dp(16), top = dp(24), bottom = dp(16)))
+        } else {
+            column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(24)))
+            column.addView(open, linear(start = dp(16), end = dp(16), top = dp(8), bottom = dp(16)))
+        }
     }
 
     override fun refresh() {
@@ -74,6 +91,7 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
             headline.setText(state)
             status.visibility = View.GONE
         }
+        bar.title = headline.text
         copy.bind(enabled, enabled && !copying)
         when {
             host.watchdog.stopped -> copy.alert(R.string.copy_stopped, R.string.fix) { host.go(Route.Fix) }
@@ -96,7 +114,7 @@ class FeatureCard(
     turnOn: () -> Unit,
     turnOff: () -> Unit,
 ) : LinearLayout(context) {
-    var onChange: () -> Unit = {}
+    var onChange: (View) -> Unit = {}
 
     private val shape = RoundDrawable(colors.surfaceContainer, dp(28f))
     private val badge = Badge(context, icon, colors.surfaceContainerHighest, colors.onSurfaceVariant)
@@ -106,7 +124,7 @@ class FeatureCard(
     private val check = context.getDrawable(R.drawable.ic_check_circle)!!.mutate()
     private val warning = context.getDrawable(R.drawable.ic_warning)!!.mutate()
     private val alertLabel = text(context, Type.bodyMedium, colors.onErrorContainer)
-    private val alertAction = ActionButton(context, colors, ActionButton.Kind.Filled, false, R.string.fix)
+    private val alertAction = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.fix)
     private val alertRow = browserRow(alertLabel, alertAction, colors.errorContainer)
     private val alert = Reveal(context, alertRow, dp(14))
     private var alertClick: () -> Unit = {}
@@ -115,7 +133,7 @@ class FeatureCard(
     private val on = ActionButton(context, colors, ActionButton.Kind.Filled, false, R.string.turn_on)
     private val off = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.turn_off)
     private val browserLabel = text(context, Type.bodyMedium, colors.onPrimaryContainer)
-    private val change = ActionButton(context, colors, ActionButton.Kind.Tonal, false, R.string.change)
+    private val change = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.change)
     private val browserRow = browserRow(
         browserLabel,
         change,
@@ -140,12 +158,13 @@ class FeatureCard(
         on.setOnClickListener { turnOn() }
         off.setOnClickListener { turnOff() }
         off.tint(Color.TRANSPARENT, colors.onPrimaryContainer)
-        change.setOnClickListener { onChange() }
+        change.tint(Color.TRANSPARENT, colors.onPrimaryContainer)
+        change.setOnClickListener { onChange(it) }
         check.setTint(colors.onPrimaryContainer)
         check.setBounds(0, 0, dp(18), dp(18))
         warning.setTint(colors.onPrimaryContainer)
         warning.setBounds(0, 0, dp(18), dp(18))
-        alertAction.tint(colors.onErrorContainer, colors.errorContainer)
+        alertAction.tint(Color.TRANSPARENT, colors.onErrorContainer)
         alertAction.setOnClickListener { alertClick() }
         alertRow.setPaddingRelative(dp(16), dp(8), dp(6), dp(8))
         alertLabel.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
@@ -168,6 +187,7 @@ class FeatureCard(
             addView(on, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END))
             addView(off, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END))
         }
+        addView(View(context), linear(height = 0, weight = 1f))
         addView(Split(context, state, buttons, dp(8)), linear(top = dp(12)))
     }
 

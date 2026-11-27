@@ -48,7 +48,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">Åpnes i %1$s</string>
 
-    <string name="copy_sheet_title">Rens lenker du kopierer</string>
+    <string name="copy_sheet_title">Slå på Bugged i Tilgjengelighet</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged bruker Tilgjengelighet til å oppdage lenker du kopierer, slik at den kan rense dem når de inneholder en sporingskode.</string>
     <string name="copy_sheet_access">Appen ser bare på Kopier-knapper du trykker på, og teksten du kopierer. Den leser aldri noe annet på skjermen.</string>
@@ -64,8 +64,8 @@
     <string name="copy_sheet_allow">Tillat begrensede innstillinger</string>
     <string name="copy_sheet_action">Åpne Innstillinger</string>
 
-    <string name="open_sheet_title">Rens lenker du åpner</string>
-    <string name="open_sheet_what">Gjør Bugged til standard nettleserapp, og velg nettleseren som skal åpne de rene lenkene. Bugged renser hver lenke du trykker på, og sender den videre.</string>
+    <string name="open_sheet_title">Angi Bugged som standardnettleser</string>
+    <string name="open_sheet_what">Bugged renser hver lenke du trykker på, og sender den videre til nettleseren du velger.</string>
     <string name="open_sheet_never">Bugged laster aldri inn selve siden.</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">Rene lenker åpnes i %1$s</string>
@@ -93,6 +93,7 @@
     <string name="fix_source">Flere trinn på dontkillmyapp.com</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">Åpne Info om appen</string>
+    <string name="fix_done">Ferdig</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

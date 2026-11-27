@@ -48,7 +48,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">Ανοίγει στο %1$s</string>
 
-    <string name="copy_sheet_title">Καθαρισμός συνδέσμων που αντιγράφετε</string>
+    <string name="copy_sheet_title">Ενεργοποιήστε το Bugged στην Προσβασιμότητα</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Το Bugged χρησιμοποιεί την Προσβασιμότητα για να εντοπίζει τους συνδέσμους που αντιγράφετε, ώστε να τους καθαρίζει όταν περιέχουν ετικέτα παρακολούθησης.</string>
     <string name="copy_sheet_access">Η εφαρμογή βλέπει μόνο τα κουμπιά «Αντιγραφή» που πατάτε και το κείμενο που αντιγράφετε. Δεν διαβάζει ποτέ τίποτα άλλο στην οθόνη σας.</string>
@@ -64,8 +64,8 @@
     <string name="copy_sheet_allow">Επιτρέπονται περιορισμένες ρυθμίσεις</string>
     <string name="copy_sheet_action">Άνοιγμα Ρυθμίσεων</string>
 
-    <string name="open_sheet_title">Καθαρισμός συνδέσμων που ανοίγετε</string>
-    <string name="open_sheet_what">Ορίστε το Bugged ως προεπιλεγμένο πρόγραμμα περιήγησης και επιλέξτε το πρόγραμμα περιήγησης που θα ανοίγει τους καθαρούς συνδέσμους. Το Bugged καθαρίζει κάθε σύνδεσμο που πατάτε και τον προωθεί.</string>
+    <string name="open_sheet_title">Ορίστε το Bugged ως προεπιλεγμένο πρόγραμμα περιήγησης</string>
+    <string name="open_sheet_what">Το Bugged καθαρίζει κάθε σύνδεσμο που πατάτε και τον προωθεί στο πρόγραμμα περιήγησης που επιλέγετε.</string>
     <string name="open_sheet_never">Το Bugged δεν φορτώνει ποτέ το ίδιο τη σελίδα.</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">Οι καθαροί σύνδεσμοι ανοίγουν στο %1$s</string>
@@ -93,6 +93,7 @@
     <string name="fix_source">Περισσότερα βήματα στο dontkillmyapp.com</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">Άνοιγμα Πληροφοριών εφαρμογής</string>
+    <string name="fix_done">Τέλος</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

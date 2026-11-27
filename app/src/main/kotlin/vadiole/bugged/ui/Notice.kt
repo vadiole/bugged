@@ -18,6 +18,7 @@ import android.widget.LinearLayout
 import vadiole.bugged.MainActivity
 import vadiole.bugged.R
 
+// https://m3.material.io/components/snackbar/specs
 class Notice(private val context: Context, private val onGone: () -> Unit) {
     private val colors = Colors.of(context)
     private val handler = Handler(Looper.getMainLooper())
@@ -33,14 +34,14 @@ class Notice(private val context: Context, private val onGone: () -> Unit) {
         gravity = Gravity.CENTER_VERTICAL
         background = ripple(colors.onErrorContainer, RoundDrawable(colors.errorContainer, dp(RADIUS)))
         elevation = dp(ELEVATION)
-        minimumHeight = dp(56)
-        setPaddingRelative(dp(16), dp(4), dp(4), dp(4))
+        minimumHeight = dp(48)
+        setPaddingRelative(dp(16), 0, dp(4), 0)
         val label = text(context, Type.bodyMedium, colors.onErrorContainer, R.string.copy_stopped).apply { maxLines = 2 }
         val fix = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.fix)
         fix.tint(0, colors.onErrorContainer)
         fix.setOnClickListener { open() }
         addView(Icon(context, R.drawable.ic_warning, colors.onErrorContainer), linear(dp(20), dp(20), end = dp(12)))
-        addView(label, linear(WRAP_CONTENT, WRAP_CONTENT, weight = 1f))
+        addView(label, linear(WRAP_CONTENT, WRAP_CONTENT, weight = 1f, top = dp(14), bottom = dp(14)))
         addView(fix, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(8)))
         setOnClickListener { open() }
     }
@@ -50,7 +51,7 @@ class Notice(private val context: Context, private val onGone: () -> Unit) {
         clipChildren = false
         clipToPadding = false
         accessibilityPaneTitle = context.getString(R.string.copy_stopped)
-        setPadding(dp(MARGIN), dp(MARGIN), dp(MARGIN), dp(MARGIN))
+        setPadding(dp(SHADOW), dp(MARGIN), dp(SHADOW), dp(SHADOW))
         pill.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> downY = event.rawY
@@ -122,6 +123,7 @@ class Notice(private val context: Context, private val onGone: () -> Unit) {
         const val RADIUS = 28f
         const val ELEVATION = 6f
         const val MARGIN = 8
+        const val SHADOW = 16
         const val SLIDE = 8f
         const val ENTER = 300L
         const val EXIT = 200L

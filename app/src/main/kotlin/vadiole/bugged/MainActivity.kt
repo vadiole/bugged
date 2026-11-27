@@ -29,7 +29,6 @@ import android.window.OnBackAnimationCallback
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import vadiole.bugged.ui.AboutScreen
-import vadiole.bugged.ui.BrowserSheet
 import vadiole.bugged.ui.Colors
 import vadiole.bugged.ui.CopySheet
 import vadiole.bugged.ui.FixSheet
@@ -84,7 +83,6 @@ class MainActivity : Activity(), Host {
                 Route.About -> AboutScreen(this, this)
                 Route.Copy -> CopySheet(this, this)
                 Route.Open -> OpenSheet(this, this)
-                Route.Browser -> BrowserSheet(this, this)
                 Route.Fix -> FixSheet(this, this)
             }
         }

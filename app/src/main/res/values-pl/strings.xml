@@ -50,7 +50,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">Otwierają się w przeglądarce %1$s</string>
 
-    <string name="copy_sheet_title">Oczyszczaj kopiowane linki</string>
+    <string name="copy_sheet_title">Włącz Bugged w Ułatwieniach dostępu</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged korzysta z Ułatwień dostępu, aby wykrywać kopiowane linki i oczyszczać je, gdy zawierają znacznik śledzący.</string>
     <string name="copy_sheet_access">Aplikacja sprawdza tylko przyciski „Kopiuj”, których dotykasz, i kopiowany tekst. Nigdy nie odczytuje niczego innego na ekranie.</string>
@@ -66,8 +66,8 @@
     <string name="copy_sheet_allow">Zezwól na ustawienia z ograniczonym dostępem</string>
     <string name="copy_sheet_action">Otwórz Ustawienia</string>
 
-    <string name="open_sheet_title">Oczyszczaj otwierane linki</string>
-    <string name="open_sheet_what">Ustaw Bugged jako domyślną przeglądarkę i wybierz przeglądarkę, w której będą otwierać się oczyszczone linki. Bugged oczyszcza każdy link, którego dotkniesz, i przekazuje go dalej.</string>
+    <string name="open_sheet_title">Ustaw Bugged jako domyślną przeglądarkę</string>
+    <string name="open_sheet_what">Bugged oczyszcza każdy link, którego dotkniesz, i przekazuje go do wybranej przeglądarki.</string>
     <string name="open_sheet_never">Bugged nigdy nie wczytuje strony samodzielnie.</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">Oczyszczone linki otwierają się w przeglądarce %1$s</string>
@@ -95,6 +95,7 @@
     <string name="fix_source">Więcej instrukcji na dontkillmyapp.com</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">Otwórz Informacje o aplikacji</string>
+    <string name="fix_done">Gotowe</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

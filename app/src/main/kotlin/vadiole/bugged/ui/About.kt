@@ -19,7 +19,7 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
 
     init {
         val colors = host.colors
-        val back = IconButton(context, colors, R.drawable.ic_arrow_back, R.string.back)
+        val back = IconButton(context, colors, R.drawable.ic_arrow_back, R.string.back, filled = true)
         back.setOnClickListener { host.back() }
         val bar = TopBar(context, colors, R.string.about, navigation = back)
         val column = Column(context)
@@ -50,7 +50,7 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
         root.addView(bar, linear())
         root.addView(scroll, linear(height = 0, weight = 1f))
         addView(root, MATCH_PARENT, MATCH_PARENT)
-        scroll.onBars { bars -> scroll.setPadding(bars.left, 0, bars.right, bars.bottom) }
+        scroll.onBars { bars -> scroll.setPadding(0, 0, 0, bars.bottom) }
     }
 
     private fun info(): String {

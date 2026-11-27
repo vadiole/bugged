@@ -48,7 +48,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">Åbner i %1$s</string>
 
-    <string name="copy_sheet_title">Rens links, du kopierer</string>
+    <string name="copy_sheet_title">Slå Bugged til i Hjælpefunktioner</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged bruger Hjælpefunktioner til at registrere links, du kopierer, så de kan renses, når de indeholder en sporingskode.</string>
     <string name="copy_sheet_access">Appen ser kun på de Kopiér-knapper, du trykker på, og den tekst, du kopierer. Den læser aldrig noget andet på din skærm.</string>
@@ -64,8 +64,8 @@
     <string name="copy_sheet_allow">Tillad begrænsede indstillinger</string>
     <string name="copy_sheet_action">Åbn Indstillinger</string>
 
-    <string name="open_sheet_title">Rens links, du åbner</string>
-    <string name="open_sheet_what">Gør Bugged til din standardapp til browsing, og vælg den browser, der skal åbne de rensede links. Bugged renser hvert link, du trykker på, og sender det videre.</string>
+    <string name="open_sheet_title">Gør Bugged til din standardbrowser</string>
+    <string name="open_sheet_what">Bugged renser hvert link, du trykker på, og sender det videre til den browser, du vælger.</string>
     <string name="open_sheet_never">Bugged indlæser aldrig selve siden.</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">Rensede links åbnes i %1$s</string>
@@ -93,6 +93,7 @@
     <string name="fix_source">Flere trin på dontkillmyapp.com</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">Åbn Appinfo</string>
+    <string name="fix_done">Udført</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

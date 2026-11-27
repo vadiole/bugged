@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.MotionEvent
 import android.widget.FrameLayout
 
-enum class Route { Welcome, Home, About, Copy, Open, Browser, Fix }
+enum class Route { Welcome, Home, About, Copy, Open, Fix }
 
 abstract class Destination(context: Context) : FrameLayout(context) {
     lateinit var route: Route
@@ -18,6 +18,20 @@ abstract class Destination(context: Context) : FrameLayout(context) {
         if (isEntering) return true
         return super.dispatchTouchEvent(ev)
     }
+
+    private var short: Boolean? = null
+
+    // https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val wide = MeasureSpec.getSize(widthMeasureSpec) >= dp(600) && MeasureSpec.getSize(heightMeasureSpec) < dp(480)
+        if (short != wide) {
+            short = wide
+            arrange(wide)
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    }
+
+    protected open fun arrange(short: Boolean) = Unit
 
     open fun refresh() = Unit
 }

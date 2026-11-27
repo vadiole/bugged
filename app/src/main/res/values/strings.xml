@@ -50,7 +50,8 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">Opens in %1$s</string>
 
-    <string name="copy_sheet_title">Clean links you copy</string>
+    <!-- Title of the sheet with the steps that turn the app on. "Accessibility" is the name of the Android settings section. Use the name Android uses in this language. -->
+    <string name="copy_sheet_title">Turn on Bugged in Accessibility</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged uses Accessibility to detect links you copy, so it can clean them when a tracking tag is present.</string>
     <string name="copy_sheet_access">The app only looks at Copy buttons you tap and the text you copy. It never reads anything else on your screen.</string>
@@ -66,8 +67,8 @@
     <string name="copy_sheet_allow">Allow restricted settings</string>
     <string name="copy_sheet_action">Open Settings</string>
 
-    <string name="open_sheet_title">Clean links you open</string>
-    <string name="open_sheet_what">Make Bugged your default browser app and pick the browser that opens the clean links. Bugged cleans each link you tap and passes it on.</string>
+    <string name="open_sheet_title">Set Bugged as your default browser</string>
+    <string name="open_sheet_what">Bugged cleans each link you tap and passes it on to the browser you pick.</string>
     <string name="open_sheet_never">Bugged never loads the page itself.</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">Clean links open in %1$s</string>
@@ -95,6 +96,8 @@
     <string name="fix_source">More steps on dontkillmyapp.com</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">Open App info</string>
+    <!-- Button on the same sheet after the person comes back from settings. Says they finished the steps; closes the sheet and removes the warning. -->
+    <string name="fix_done">Done</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

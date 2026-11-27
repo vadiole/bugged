@@ -17,24 +17,49 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import vadiole.bugged.R
+import kotlin.math.max
+import kotlin.math.min
 
 class Column(context: Context) : LinearLayout(context) {
+    var limit = MAX_WIDTH
+        set(value) {
+            field = value
+            requestLayout()
+        }
+
+    private var side = 0
+
     init {
         orientation = VERTICAL
+        onBars {
+            side = max(it.left, it.right)
+            requestLayout()
+        }
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val limit = dp(MAX_WIDTH)
-        val width = if (MeasureSpec.getSize(widthMeasureSpec) > limit) {
-            MeasureSpec.makeMeasureSpec(limit, MeasureSpec.EXACTLY)
-        } else {
-            widthMeasureSpec
-        }
-        super.onMeasure(width, heightMeasureSpec)
+        val width = min(MeasureSpec.getSize(widthMeasureSpec) - 2 * side, dp(limit))
+        super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec)
     }
 
-    private companion object {
+    companion object {
         const val MAX_WIDTH = 560
+        const val WIDE_WIDTH = 840
+    }
+}
+
+class Row(context: Context) : LinearLayout(context) {
+    init {
+        isBaselineAligned = false
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        val height = MeasureSpec.makeMeasureSpec(measuredHeight - paddingTop - paddingBottom, MeasureSpec.EXACTLY)
+        for (index in 0 until childCount) {
+            val child = getChildAt(index)
+            child.measure(MeasureSpec.makeMeasureSpec(child.measuredWidth, MeasureSpec.EXACTLY), height)
+        }
     }
 }
 

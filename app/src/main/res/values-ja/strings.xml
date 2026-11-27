@@ -47,7 +47,7 @@
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_browser">%1$s で開きます</string>
 
-    <string name="copy_sheet_title">コピーしたリンクをきれいにする</string>
+    <string name="copy_sheet_title">ユーザー補助で Bugged をオンにする</string>
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged はユーザー補助を使ってコピーしたリンクを検出し、追跡タグが含まれている場合はきれいにします。</string>
     <string name="copy_sheet_access">このアプリが確認するのは、タップした「コピー」ボタンとコピーしたテキストだけです。画面上のそれ以外の内容を読み取ることはありません。</string>
@@ -63,8 +63,8 @@
     <string name="copy_sheet_allow">制限付き設定を許可</string>
     <string name="copy_sheet_action">設定を開く</string>
 
-    <string name="open_sheet_title">開くリンクをきれいにする</string>
-    <string name="open_sheet_what">Bugged をデフォルトのブラウザアプリに設定し、きれいなリンクを開くブラウザを選んでください。タップしたリンクはすべて Bugged がきれいにしてから、そのブラウザに渡します。</string>
+    <string name="open_sheet_title">Bugged をデフォルトのブラウザに設定する</string>
+    <string name="open_sheet_what">タップしたリンクはすべて Bugged がきれいにしてから、選んだブラウザに渡します。</string>
     <string name="open_sheet_never">Bugged がページ自体を読み込むことはありません。</string>
     <!-- %1$s is a browser name, like Chrome. -->
     <string name="open_sheet_browser">きれいなリンクは %1$s で開きます</string>
@@ -92,6 +92,7 @@
     <string name="fix_source">dontkillmyapp.com でその他の手順を見る</string>
     <!-- Button. "App info" is the Android settings screen of a single app. Use Android's own wording in this language. -->
     <string name="fix_action">アプリ情報を開く</string>
+    <string name="fix_done">完了</string>
 
     <!-- The fix_ strings below are numbered steps. Text in <b> is a label on the phone's own settings screens: use the exact wording that phone shows in this language, and keep the <b> tags. "App info" is the Android settings screen of a single app. "Recent apps" is the screen that shows open apps as cards. -->
     <!-- Android 15 and later. Labels from Android's Settings app. -->

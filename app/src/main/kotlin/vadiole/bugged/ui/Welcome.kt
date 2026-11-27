@@ -61,9 +61,8 @@ class WelcomeScreen(context: Context, host: Host) : Screen(context, host.colors,
             fill.color = if (lifted) colors.surfaceContainer else colors.surface
         }
         onBars { bars ->
-            scroll.setPadding(bars.left, 0, bars.right, 0)
             root.setPadding(0, bars.top, 0, 0)
-            footer.setPadding(bars.left, 0, bars.right, bars.bottom)
+            footer.setPadding(0, 0, 0, bars.bottom)
         }
     }
 

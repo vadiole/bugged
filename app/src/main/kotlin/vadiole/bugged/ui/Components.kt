@@ -20,7 +20,7 @@ import kotlin.math.max
 
 // https://m3.material.io/components/buttons/specs
 class ActionButton(context: Context, private val colors: Colors, kind: Kind, large: Boolean, label: Int) : Button(context, null, 0) {
-    enum class Kind { Filled, Tonal, Text }
+    enum class Kind { Filled, Text }
 
     private val shape = RoundDrawable(smooth = true)
     private val rest = dp(if (large) 28f else 20f)
@@ -37,7 +37,7 @@ class ActionButton(context: Context, private val colors: Colors, kind: Kind, lar
         ready = true
         val height = if (large) 56 else 40
         val side = dp(if (large) 24 else 16)
-        style(if (large) Type.titleMedium else Type.labelLarge)
+        style(if (large) Type.titleMedium else if (kind == Kind.Text) Type.labelLarge.emphasized() else Type.labelLarge)
         setText(label)
         isAllCaps = false
         gravity = Gravity.CENTER
@@ -55,7 +55,6 @@ class ActionButton(context: Context, private val colors: Colors, kind: Kind, lar
         clipToOutline = true
         when (kind) {
             Kind.Filled -> tint(colors.primary, colors.onPrimary)
-            Kind.Tonal -> tint(colors.secondaryContainer, colors.onSecondaryContainer)
             Kind.Text -> tint(Color.TRANSPARENT, colors.primary)
         }
     }
@@ -97,7 +96,7 @@ class ActionButton(context: Context, private val colors: Colors, kind: Kind, lar
 }
 
 // https://m3.material.io/components/icon-buttons/specs
-class IconButton(context: Context, colors: Colors, icon: Int, label: Int) : ImageButton(context, null, 0) {
+class IconButton(context: Context, colors: Colors, icon: Int, label: Int, val filled: Boolean = false) : ImageButton(context, null, 0) {
     private val shape = RoundDrawable(smooth = true)
     private val rest = dp(20f)
     private val squeezed = dp(8f)
@@ -117,7 +116,7 @@ class IconButton(context: Context, colors: Colors, icon: Int, label: Int) : Imag
         shape.radius = rest
         shape.insetX = dp(4)
         shape.insetY = dp(4)
-        shape.color = Color.TRANSPARENT
+        shape.color = if (filled) colors.surfaceContainerHighest else Color.TRANSPARENT
         clipToOutline = true
         background = LayerDrawable(arrayOf(shape, ripple(colors.onSurfaceVariant, null, ColorDrawable(Color.WHITE))))
     }
@@ -140,29 +139,51 @@ class IconButton(context: Context, colors: Colors, icon: Int, label: Int) : Imag
 }
 
 // https://m3.material.io/components/app-bars/specs
-class TopBar(context: Context, private val colors: Colors, title: Int, navigation: IconButton? = null, action: IconButton? = null) :
+class TopBar(context: Context, private val colors: Colors, title: Int, navigation: IconButton? = null, action: IconButton? = null, large: Boolean = false) :
     LinearLayout(context) {
     private val fill = ColorDrawable(colors.surface)
     private var lifted = false
     private val lift = Motion.effectsDefault.animator(0.01f) { fill.color = mixColor(colors.surface, colors.surfaceContainer, it) }
+    private val heading = text(context, Type.titleLarge.emphasized(), colors.onSurface, title)
+    private var collapsed = !large
+    private val reveal = Motion.effectsDefault.animator(0.01f, if (large) 0f else 1f) { heading.alpha = it }
+
+    var title: CharSequence
+        get() = heading.text
+        set(value) {
+            heading.text = value
+        }
 
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         background = fill
-        if (navigation != null) addView(navigation, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(4)))
-        val heading = text(context, Type.titleLarge.emphasized(), colors.onSurface, title).apply {
+        if (navigation != null) addView(navigation, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(if (navigation.filled) 20 else 4)))
+        heading.apply {
             isAccessibilityHeading = true
+            alpha = if (large) 0f else 1f
+            importantForAccessibility = if (large) IMPORTANT_FOR_ACCESSIBILITY_NO else IMPORTANT_FOR_ACCESSIBILITY_YES
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
-        addView(heading, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation == null) dp(16) else 0, end = dp(16)))
+        addView(heading, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation?.filled == false) 0 else dp(16), end = dp(16)))
         if (action != null) addView(action, linear(WRAP_CONTENT, WRAP_CONTENT, end = dp(4)))
         onBars { bars ->
             setPadding(bars.left, bars.top, bars.right, 0)
             minimumHeight = dp(HEIGHT) + bars.top
         }
         minimumHeight = dp(HEIGHT)
+    }
+
+    fun collapse(value: Boolean) {
+        if (collapsed == value) return
+        collapsed = value
+        heading.importantForAccessibility = if (value) IMPORTANT_FOR_ACCESSIBILITY_YES else IMPORTANT_FOR_ACCESSIBILITY_NO
+        val target = if (value) 1f else 0f
+        if (isLaidOut) reveal.animateTo(target) else {
+            reveal.snapTo(target)
+            heading.alpha = target
+        }
     }
 
     fun lift(value: Boolean) {
@@ -179,6 +200,8 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
         super.onDetachedFromWindow()
         lift.snapTo(if (lifted) 1f else 0f)
         fill.color = if (lifted) colors.surfaceContainer else colors.surface
+        reveal.snapTo(if (collapsed) 1f else 0f)
+        heading.alpha = if (collapsed) 1f else 0f
     }
 
     private companion object {
