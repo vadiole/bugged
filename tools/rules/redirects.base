@@ -22,6 +22,7 @@ app.adjust.com/ redirect
 awin1.com/cread.php ued p
 awin1.com/awclick.php p
 click.linksynergy.com/deeplink murl
+click.linksynergy.com/link murl
 shareasale.com/r.cfm urllink
 shareasale-analytics.com/r.cfm urllink
 go.skimresources.com/ url
@@ -37,6 +38,11 @@ dpbolvw.net/click- url
 jdoqocy.com/click- url
 kqzyfj.com/click- url
 tkqlhce.com/click- url
+anrdoezrs.net/links/ :rest
+dpbolvw.net/links/ :rest
+jdoqocy.com/links/ :rest
+kqzyfj.com/links/ :rest
+tkqlhce.com/links/ :rest
 avantlink.com/click.php url
 shop-links.co/link url
 mailchimp.com/mctx/clicks url

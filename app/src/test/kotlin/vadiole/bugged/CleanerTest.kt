@@ -105,4 +105,75 @@ class CleanerTest {
         }
         assertEquals("", failures.joinToString("\n"))
     }
+
+    @Test
+    fun assetsAreSortedForBinarySearch() {
+        val rules = File("src/main/assets/rules.txt").readText()
+        assertEquals(rules.lowercase(), rules)
+        for (text in listOf(rules, File("src/main/assets/redirects.txt").readText())) {
+            val keys = text.trimEnd('\n').split('\n').map { it.substringBefore(' ').substringBefore('/') }
+            assertEquals(keys.sorted(), keys)
+            assertEquals(keys.map { it.lowercase() }, keys)
+        }
+    }
+
+    @Test
+    fun texts() {
+        val failures = File("src/test/resources/texts.tsv").readLines()
+            .filter { it.isNotBlank() }
+            .mapNotNull { line ->
+                val (mode, dirty, expected) = line.split('\t').map(::unescape)
+                val clean: (String) -> String = when (mode) {
+                    "html" -> cleaner::cleanHtml
+                    "text" -> cleaner::cleanText
+                    else -> cleaner::clean
+                }
+                val actual = clean(dirty)
+                when {
+                    actual != expected -> "$line\n  actual   $actual"
+                    clean(actual) != actual -> "$line\n  not idempotent"
+                    else -> null
+                }
+            }
+        assertEquals("", failures.joinToString("\n"))
+    }
+
+    @Test(timeout = 10_000)
+    fun hugeInputs() {
+        cleaner.clean("https://example.com/?" + (0 until 50_000).joinToString("&") { "utm_source=$it&k$it=1" })
+        cleaner.clean("https://" + "a.".repeat(100_000) + "com/?utm_source=1")
+        cleaner.clean("https://example.com/?a=" + "x".repeat(2_000_000) + "&utm_source=1")
+        cleaner.clean("https://href.li/?".repeat(20_000) + "https://example.com/")
+        cleaner.clean("https://example.com/?" + "%zz=1&".repeat(100_000) + "utm_source=1")
+        cleaner.cleanText("https://example.com/?utm_source=x ".repeat(200_000))
+        cleaner.cleanText("https://".repeat(300_000))
+        cleaner.cleanText("https://example.com/" + "・".repeat(200_000) + "/?utm_source=x")
+        cleaner.cleanText("https://example.com/" + "(".repeat(200_000) + "?utm_source=x")
+        cleaner.cleanHtml("<p>https://example.com/?x=1" + "&amp;a".repeat(200_000) + "&amp;utm_source=1</p>")
+        cleaner.cleanHtml("<p>https://example.com/?x=1" + "&#1052;".repeat(100_000) + "&amp;utm_source=1</p>")
+    }
+
+    private fun unescape(text: String): String {
+        if ('\\' !in text) return text
+        val result = StringBuilder(text.length)
+        var at = 0
+        while (at < text.length) {
+            val char = text[at++]
+            if (char != '\\') {
+                result.append(char)
+                continue
+            }
+            when (val next = text[at++]) {
+                'n' -> result.append('\n')
+                't' -> result.append('\t')
+                'r' -> result.append('\r')
+                'u' -> {
+                    result.append(text.substring(at, at + 4).toInt(16).toChar())
+                    at += 4
+                }
+                else -> result.append(next)
+            }
+        }
+        return result.toString()
+    }
 }

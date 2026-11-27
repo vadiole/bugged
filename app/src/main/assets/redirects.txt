@@ -12,6 +12,7 @@ alabout.com/ url
 am3t9s.net/ u
 anonym.to/ :query
 anrdoezrs.net/click- url
+anrdoezrs.net/links/ :rest
 api.bam-x.com/api/v1/clickmate/ url
 app.adjust.com/ redirect
 app.hive.co/email/elt/ next
@@ -37,6 +38,7 @@ cdn.ampproject.org/c/s/ :rest-https
 ck.jp.ap.valuecommerce.com/servlet/referral vc_url
 click.icptrack.com/icp/relay.php destination
 click.linksynergy.com/deeplink murl
+click.linksynergy.com/link murl
 click.pstmrk.it/2/ :segment-http
 click.pstmrk.it/2m/ :segment-http
 click.pstmrk.it/2s/ :segment-https
@@ -58,6 +60,7 @@ deviantart.com/users/outgoing :query
 digidip.net/visit url
 disq.us/url url
 dpbolvw.net/click- url
+dpbolvw.net/links/ :rest
 dttq.net/c/ u
 duckduckgo.com/l/ uddg
 engage.squarespace-mail.com/r u
@@ -124,6 +127,9 @@ google.co.vi/url q url
 google.co.za/url q url
 google.co.zm/url q url
 google.co.zw/url q url
+google.com/aclk adurl
+google.com/amp/s/ :rest-https
+google.com/url q url
 google.com.af/url q url
 google.com.ag/url q url
 google.com.ai/url q url
@@ -184,9 +190,6 @@ google.com.ua/url q url
 google.com.uy/url q url
 google.com.vc/url q url
 google.com.vn/url q url
-google.com/aclk adurl
-google.com/amp/s/ :rest-https
-google.com/url q url
 google.cv/url q url
 google.cz/url q url
 google.de/url q url
@@ -291,8 +294,10 @@ igs4ds.net/c/ u
 ioym.net/c/ u
 iyhh.net/c/ u
 jdoqocy.com/click- url
+jdoqocy.com/links/ :rest
 jsv3.recruitics.com/redirect rx_url
 kqzyfj.com/click- url
+kqzyfj.com/links/ :rest
 l.facebook.com/l.php u
 l.instagram.com/ u
 l.messenger.com/l.php u
@@ -367,6 +372,7 @@ t.umblr.com/redirect z
 target.georiot.com/ GR_URL
 tkjf.net/c/ u
 tkqlhce.com/click- url
+tkqlhce.com/links/ :rest
 tmfhgn.net/c/ u
 tokopedia.com/promo r
 track.adform.net/C/ ckurl

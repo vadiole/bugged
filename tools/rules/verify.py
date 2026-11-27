@@ -17,6 +17,9 @@ for line in open(redirects_path).read().split('\n')[:-1]:
     assert len(parts) >= 2 and all(parts), line
     host, _, path = parts[0].partition('/')
     redirects.append((host, '/' + path, parts[1:]))
+keys = [r[0] for r in redirects]
+assert keys == sorted(keys) and all(k == k.lower() for k in keys), 'redirects must be sorted by lowercase host: the cleaner binary-searches them'
+assert all(p == p.lower() for ps in rules.values() for p in ps), 'rule names must be lowercase'
 
 lines = open(cases_path).read().split('\n')[:-1]
 for i, line in enumerate(lines):

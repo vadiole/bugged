@@ -1,0 +1,138 @@
+text	IOC: https://example[.]com/login?utm_source=x	IOC: https://example[.]com/login?utm_source=x
+text	https://example.com/article?id=42&utm…	https://example.com/article?id=42&utm…
+text	see https://example.com/a?id=1&utm_source=x...	see https://example.com/a?id=1...
+text	[https://example.com/a?utm_source=x](https://example.com/a?utm_source=x)	[https://example.com/a](https://example.com/a)
+text	https://example.com/a?utm_source=x &id=1	https://example.com/a &id=1
+text	https://example.com/my page?utm_source=x	https://example.com/my page?utm_source=x
+text	https://example.com/a?id=1&utm_\nsource=x	https://example.com/a?id=1&utm_\nsource=x
+text	https://example.com/a?id=1\t&utm_source=x	https://example.com/a?id=1\t&utm_source=x
+text	https://example.com/a?utm_source=x\u0000next	https://example.com/a\u0000next
+text	https://example.com/a?utm_source=x\uD800	https://example.com/a\uD800
+url	 https://example.com/?utm_source=x 	 https://example.com/ 
+url	https://example.com/?utm_source=x\n	https://example.com/\n
+text	https://a.com/?utm_source=1https://b.com/?utm_source=2	https://a.com/https://b.com/
+text	https://a.com/?id=1https://b.com/?fbclid=2	https://a.com/?id=1https://b.com/
+html	https://example.com/?id=1&amp;utm_source=x&amp	https://example.com/?id=1&amp
+html	&lt;https://example.com/?utm_source=x&gt	&lt;https://example.com/&gt
+html	<a href="https://example.com/?utm_source=x	<a href="https://example.com/
+text	ดูอันนี้นะhttps://th.wikipedia.org/wiki/ภาษาไทย?utm_source=line ขอบคุณค่ะ	ดูอันนี้นะhttps://th.wikipedia.org/wiki/ภาษาไทย ขอบคุณค่ะ
+text	https://vi.wikipedia.org/wiki/Việt_Nam?utm_source=zalo#Lịch_sử	https://vi.wikipedia.org/wiki/Việt_Nam#Lịch_sử
+text	https://ja.wikipedia.org/wiki/ロード・オブ・ザ・リング?utm_source=line	https://ja.wikipedia.org/wiki/ロード・オブ・ザ・リング
+text	ראו https://he.wikipedia.org/wiki/צה״ל?utm_source=whatsapp	ראו https://he.wikipedia.org/wiki/צה״ל
+text	https://example.com/🔥?utm_source=tg	https://example.com/🔥
+text	||https://example.com/?utm_source=tg|| спойлер	||https://example.com/|| спойлер
+text	<https://example.com/a?id=1&utm_source=slack|example.com/a>	<https://example.com/a?id=1|example.com/a>
+text	詳しくはこちら→https://example.com/?utm_source=x→次へ	詳しくはこちら→https://example.com/→次へ
+text	https://example.com/?utm_source=line～	https://example.com/～
+text	https://example.com/?utm_source=line〜	https://example.com/〜
+text	https://example.com/?utm_source=kakao입니다	https://example.com/입니다
+text	https://example.com/?utm_source=x\u0085next line	https://example.com/\u0085next line
+text	https://a.example/?utm_source=1\r\nhttps://b.example/?fbclid=2\u2028https://c.example/?gclid=3\u2029end	https://a.example/\r\nhttps://b.example/\u2028https://c.example/\u2029end
+text	https://a.com/?utm_source=1,https://b.com/?fbclid=2	https://a.com/,https://b.com/
+text	https://a.com/x,https://www.youtube.com/watch?v=abc&si=XyZ	https://a.com/x,https://www.youtube.com/watch?v=abc
+text	「https://a.com/?utm_source=1」と『https://b.com/?fbclid=2』	「https://a.com/」と『https://b.com/』
+text	ბმული: „https://example.com/?utm_source=fb“ ნახე	ბმული: „https://example.com/“ ნახე
+text	Δες εδώ https://example.com/?utm_source=viber;	Δες εδώ https://example.com/;
+text	Նայիր https://example.com/?utm_source=fb։	Նայիր https://example.com/։
+text	انظر https://example.com/?utm_source=x؟	انظر https://example.com/؟
+text	\u202Bשלח לי https://example.com/a?utm_source=wa\u202C תודה	\u202Bשלח לי https://example.com/a\u202C תודה
+text	\u2067https://example.com/a?fbclid=1\u2069\u061C	\u2067https://example.com/a\u2069\u061C
+text	Regarde «\u202Fhttps://example.com/?utm_source=x\u202F» !	Regarde «\u202Fhttps://example.com/\u202F» !
+text	https://example.com/?utm_source=x👨\u200D👩\u200D👧\u200D👦 семья	https://example.com/👨\u200D👩\u200D👧\u200D👦 семья
+text	https://example.com/?fbclid=1❤️	https://example.com/❤️
+text	🇺🇦https://example.com/?utm_source=x🇺🇦	🇺🇦https://example.com/🇺🇦
+text	👍🏽https://example.com/?utm_source=x👍🏽	👍🏽https://example.com/👍🏽
+text	*_https://example.com/?utm_source=wa_*	*_https://example.com/_*
+text	[docs](https://en.wikipedia.org/wiki/Mercury_(planet)?utm_source=discord)	[docs](https://en.wikipedia.org/wiki/Mercury_(planet))
+text	@ivan глянь https://example.com/news?utm_source=tg#новости #ссылка	@ivan глянь https://example.com/news#новости #ссылка
+text	> https://example.com/?utm_source=x\n> цитата	> https://example.com/\n> цитата
+text	https://example.com/search?запрос=кот&utm_source=vk	https://example.com/search?запрос=кот
+text	https://пример.рф/?utm_source=tg	https://пример.рф/
+text	https：//example.com/?utm_source=x	https：//example.com/?utm_source=x
+text	请看https://example.com/a?id=1&utm_source=wechat、https://example.com/b	请看https://example.com/a?id=1、https://example.com/b
+text	देखो https://example.com/?utm_source=x॥	देखो https://example.com/॥
+text	https://example.com/?utm_source=x＆a=1	https://example.com/＆a=1
+html	<p>https://it.wikipedia.org/wiki/L'Aquila?utm_source=x</p>	<p>https://it.wikipedia.org/wiki/L'Aquila</p>
+html	<p>https://example.com/?utm_source=x&rlm;שלום&#8203;https://b.com/?fbclid=1</p>	<p>https://example.com/&rlm;שלום&#8203;https://b.com/</p>
+html	<a href="https://he.wikipedia.org/wiki/ירושלים?utm_source=x&amp;a=1">ירושלים</a>	<a href="https://he.wikipedia.org/wiki/ירושלים?a=1">ירושלים</a>
+html	<span class="tg-spoiler">https://example.com/?utm_source=tg</span>	<span class="tg-spoiler">https://example.com/</span>
+html	<p dir="ltr"><a href="https://a.com/?a=1&utm_source=x&b=2">https://a.com/?a=1&amp;utm_source=x&amp;b=2</a></p>\n	<p dir="ltr"><a href="https://a.com/?a=1&b=2">https://a.com/?a=1&amp;b=2</a></p>\n
+html	<p dir="ltr">https://ru.wikipedia.org/wiki/&#1052;&#1086;&#1089;&#1082;&#1074;&#1072;?utm_source=x</p>	<p dir="ltr">https://ru.wikipedia.org/wiki/&#1052;&#1086;&#1089;&#1082;&#1074;&#1072;</p>
+html	<a href="https://a.com/?id=1&#38;utm_source=x">a</a>	<a href="https://a.com/?id=1">a</a>
+html	<a href="https://a.com/?id=1&#x26;fbclid=x&#x26;b=2">a</a>	<a href="https://a.com/?id=1&#x26;b=2">a</a>
+html	<a href="https://a.com/?id=1&AMP;utm_source=x">a</a>	<a href="https://a.com/?id=1">a</a>
+html	<a href="https://a.com/?id=1&amp;utm_source&#61;x">a</a>	<a href="https://a.com/?id=1">a</a>
+html	<a href="https://a.com/?q=a&#43;b&amp;utm_medium=email">a</a>	<a href="https://a.com/?q=a&#43;b">a</a>
+html	<a href="https://a.com&#47;page?gclid=x">a</a>	<a href="https://a.com&#47;page">a</a>
+html	<p>https://a.com/?utm_source=x&copy 2024</p>	<p>https://a.com/&copy 2024</p>
+html	&lthttps://a.com/?utm_source=x&gt	&lthttps://a.com/&gt
+html	<a href="https://a.com/?id=1&amp;amp;utm_source=x">a</a>	<a href="https://a.com/?id=1&amp;amp;utm_source=x">a</a>
+html	<a href=https://a.com/?id=1&amp;utm_source=x title=t>a</a>	<a href=https://a.com/?id=1 title=t>a</a>
+html	<a href=https://www.google.com/url?q=https://a.com/a%20onclick%3Dalert(1)&amp;sa=D>a</a>	<a href=https://a.com/a%20onclick=alert(1)>a</a>
+html	<a href='https://www.google.com/url?q=https://a.com/%27onmouseover%3D%27alert(1)&amp;sa=D'>a</a>	<a href='https://a.com/%27onmouseover=%27alert(1)'>a</a>
+html	<a href="https://a.com/it's?utm_source=x">a</a>	<a href="https://a.com/it's">a</a>
+html	<A HREF="HTTPS://A.COM/PAGE?UTM_SOURCE=X&amp;ID=7">A</A>	<A HREF="HTTPS://A.COM/PAGE?ID=7">A</A>
+html	<a href="\n  https://a.com/?utm_source=x\n">a</a>	<a href="\n  https://a.com/\n">a</a>
+html	<meta http-equiv="refresh" content="0; url='https://a.com/?utm_source=x'">	<meta http-equiv="refresh" content="0; url='https://a.com/'">
+html	<!--https://a.com/?utm_source=x-->	<!--https://a.com/-->
+html	<!--[if !mso]><!--><a href="https://a.com/?utm_campaign=x">a</a><!--<![endif]-->	<!--[if !mso]><!--><a href="https://a.com/">a</a><!--<![endif]-->
+html	<svg><![CDATA[https://a.com/?a=1&utm_source=x&b=2]]></svg>	<svg><![CDATA[https://a.com/?a=1&b=2]]></svg>
+html	<script type="application/ld+json">{"url":"https://a.com/?a=1&utm_source=x&b=2"}</script>	<script type="application/ld+json">{"url":"https://a.com/?a=1&b=2"}</script>
+html	<style>.h{background:url(https://a.com/i.png?v=2&utm_source=x&w=3)}</style>	<style>.h{background:url(https://a.com/i.png?v=2&w=3)}</style>
+html	<div style="background-image:url(&quot;https://a.com/i.png?fbclid=x&quot;)">x</div>	<div style="background-image:url(&quot;https://a.com/i.png&quot;)">x</div>
+html	<img src="https://a.com/a.png?utm_source=x" srcset="https://a.com/a.png?utm_source=x 1x, https://a.com/b.png?utm_source=y&amp;w=2 2x">	<img src="https://a.com/a.png" srcset="https://a.com/a.png 1x, https://a.com/b.png?w=2 2x">
+html	<div data-props="{&quot;href&quot;:&quot;https://a.com/?id=1&amp;utm_source=x&quot;}">x</div>	<div data-props="{&quot;href&quot;:&quot;https://a.com/?id=1&quot;}">x</div>
+html	<a href="https://www.google.com/url?q=https://a.com/?id%3D1%26utm_source%3Dx&amp;source=gmail&amp;ust=1&amp;usg=AOv" data-saferedirecturl="https://www.google.com/url?q=https://a.com/?id%3D1%26utm_source%3Dx&amp;source=gmail&amp;ust=1&amp;usg=AOv">a</a>	<a href="https://a.com/?id=1" data-saferedirecturl="https://a.com/?id=1">a</a>
+html	<a href="https://www.google.com/url?q=https://a.com/?x%3D1%26y%3D2&amp;sa=D&amp;source=editors&amp;ust=1&amp;usg=AOv">a</a>	<a href="https://a.com/?x=1&amp;y=2">a</a>
+html	<a href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fa.com%2F%3Futm_source%3Dx&amp;data=05%7C01%7C&amp;reserved=0" originalsrc="https://a.com/?utm_source=x">a</a>	<a href="https://a.com/" originalsrc="https://a.com/">a</a>
+html	<a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fa.com%2F%3Ffbclid%3DIwAR1&amp;h=AT0abc">https://a.com/?fbclid=IwAR1</a>	<a href="https://a.com/">https://a.com/</a>
+html	<a href="https://a.com/p?utm_source=x"><b>https://a.com/p?utm_source=x</b></a>	<a href="https://a.com/p"><b>https://a.com/p</b></a>
+html	<a href="https://a.com/p?utm_source=x">https://a.com/p<wbr>?utm_source=x</a>	<a href="https://a.com/p">https://a.com/p<wbr>?utm_source=x</a>
+html	<a href="https://a.com/?utm_source=1">a</a><a href="https://b.com/?fbclid=2">b</a><a href="https://c.com/?ok=3">c</a>	<a href="https://a.com/">a</a><a href="https://b.com/">b</a><a href="https://c.com/?ok=3">c</a>
+html	<img src="https://a.com/i.png?utm_source=x" alt="https://b.com/?fbclid=1">	<img src="https://a.com/i.png" alt="https://b.com/">
+html	<a href="https://a.com/?id=1&b=2">https://a.com/?id=1&amp;b=2&#8203;</a>	<a href="https://a.com/?id=1&b=2">https://a.com/?id=1&amp;b=2&#8203;</a>
+html	<span style="font-family:'Segoe UI'"><a href="https://slack-redir.net/link?url=https%3A%2F%2Fa.com%2F%3Fid%3D1%26fbclid%3D2">a</a></span>	<span style="font-family:'Segoe UI'"><a href="https://a.com/?id=1">a</a></span>
+text	Read https://www.google.com/url?q=https%3A%2F%2Fexample.com%2Fmy%20file.pdf&sa=D today	Read https://example.com/my%20file.pdf today
+text	x https://www.google.com/url?q=https%3A%2F%2Fexample.com%2F%3Fa%3D%22%3E%3Cimg%3E&sa=D y	x https://example.com/?a=%22%3E%3Cimg%3E y
+text	Open https://click.pstmrk.it/3s/example.com%2Fmy%20docs/abcd/efgh now	Open https://example.com/my%20docs now
+html	<a href="https://www.google.com/url?q=https%3A%2F%2Fexample.com%2F%3Fa%3D1%26b%3D2&amp;sa=D&amp;ust=1">x</a>	<a href="https://example.com/?a=1&amp;b=2">x</a>
+html	<a href="https://l.facebook.com/l.php?u=javascript%3Aalert(1)&amp;h=AT0">x</a>	<a href="https://l.facebook.com/l.php?u=javascript%3Aalert(1)&amp;h=AT0">x</a>
+text	a https://example.com/?utm_source=x\u0000https://example.org/?fbclid=1 b	a https://example.com/\u0000https://example.org/ b
+text	see https://example.com/?utm_source=\uD800 and https://example.org/?fbclid=2	see https://example.com/\uD800 and https://example.org/
+text	[![CI](https://img.shields.io/badge/ci-passing-green.svg?utm_source=readme)](https://example.com/ci?utm_source=readme)	[![CI](https://img.shields.io/badge/ci-passing-green.svg)](https://example.com/ci)
+text	[one](https://a.example/?utm_source=x)[two](https://b.example/?fbclid=y)	[one](https://a.example/)[two](https://b.example/)
+text	See [docs](https://example.com/guide?id=7&utm_medium=email "The guide") now	See [docs](https://example.com/guide?id=7 "The guide") now
+text	[1]: https://example.com/ref?fbclid=abc "Reference title"\n[2]: <https://example.com/two?gclid=x>	[1]: https://example.com/ref "Reference title"\n[2]: <https://example.com/two>
+text	**[Sale](https://shop.example.com/?utm_source=mail&sku=9)**	**[Sale](https://shop.example.com/?sku=9)**
+text	[Kotlin](https://en.wikipedia.org/wiki/Kotlin_(programming_language)?utm_source=x)	[Kotlin](https://en.wikipedia.org/wiki/Kotlin_(programming_language))
+text	(see https://en.wikipedia.org/wiki/Mercury_(planet))	(see https://en.wikipedia.org/wiki/Mercury_(planet))
+text	|https://a.example/?utm_source=x|https://b.example/?fbclid=y|	|https://a.example/|https://b.example/|
+text	Read this[^1].\n\n[^1]: https://example.com/paper.pdf?utm_source=scholar.	Read this[^1].\n\n[^1]: https://example.com/paper.pdf.
+text	{"text": "see \\"https://example.com/?utm_source=x\\" now"}	{"text": "see \\"https://example.com/\\" now"}
+text	<key>Link</key>\n<string>https://example.com/app?utm_content=plist</string>	<key>Link</key>\n<string>https://example.com/app</string>
+html	<a href="https://example.com/?q=1&#38;utm_source=x">x</a>	<a href="https://example.com/?q=1">x</a>
+html	<![CDATA[https://example.com/feed?id=1&utm_source=rss]]>	<![CDATA[https://example.com/feed?id=1]]>
+html	<div style="background:url('https://cdn.example.com/bg.png?utm_source=x')"></div>	<div style="background:url('https://cdn.example.com/bg.png')"></div>
+text	adb shell "am start -a android.intent.action.VIEW -d 'https://example.com/deep?id=5&utm_source=adb'"	adb shell "am start -a android.intent.action.VIEW -d 'https://example.com/deep?id=5'"
+text	url = f"https://example.com/?utm_campaign={campaign}"	url = f"https://example.com/"
+text	val u = "https://example.com/?id=" + id + "&utm_source=app"	val u = "https://example.com/?id=" + id + "&utm_source=app"
+text	pattern = "https://*.example.com/*?utm_source=*"	pattern = "https://*.example.com/*?utm_source=*"
+text	if (url.matches("^https?://(www\\\\.)?example\\\\.com/\\\\?utm_source=.*$"))	if (url.matches("^https?://(www\\\\.)?example\\\\.com/\\\\?utm_source=.*$"))
+text	D/OkHttp: --> GET https://api.example.com/v1/feed?cursor=abc&utm_source=android http/1.1	D/OkHttp: --> GET https://api.example.com/v1/feed?cursor=abc http/1.1
+text	1.2.3.4 - - [27/Nov/2026:10:00:00 +0000] "GET /p?utm_source=x HTTP/1.1" 200 512 "https://ref.example/?fbclid=y" "Mozilla/5.0"	1.2.3.4 - - [27/Nov/2026:10:00:00 +0000] "GET /p?utm_source=x HTTP/1.1" 200 512 "https://ref.example/" "Mozilla/5.0"
+text	> > On Mon, Bob wrote:\n> > https://example.com/thread?mc_eid=123&id=9\n-- \nBob | https://bob.example/?utm_source=signature	> > On Mon, Bob wrote:\n> > https://example.com/thread?id=9\n-- \nBob | https://bob.example/
+text	[url=https://example.com/?utm_source=forum]my site[/url]	[url=https://example.com/]my site[/url]
+text	[[https://example.com/?utm_source=x][Org link]]	[[https://example.com/][Org link]]
+text	\\href{https://example.com/?utm_source=x}{the paper}	\\href{https://example.com/}{the paper}
+text	https://example.com/docs?utm_source=x[Docs page]	https://example.com/docs[Docs page]
+text	<https://example.com/?utm_source=slack|Example>	<https://example.com/|Example>
+text	Did you read it (https://example.com/a?q=1&fbclid=z?)	Did you read it (https://example.com/a?q=1?)
+text	https://example.com/?id=1&utm_\nsource=x	https://example.com/?id=1&utm_\nsource=x
+text	https://a.example/?id=1https://b.example/?fbclid=y	https://a.example/?id=1https://b.example/
+text	hxxps://example.com/?utm_source=x and https[:]//example.com/?fbclid=y	hxxps://example.com/?utm_source=x and https[:]//example.com/?fbclid=y
+text	git+https://github.com/user/repo.git?utm_source=npm#v1.2.0	git+https://github.com/user/repo.git#v1.2.0
+text	http://[::1]:8080/debug?utm_source=x	http://[::1]:8080/debug
+text	見て https://ja.wikipedia.org/wiki/ハリー・ポッター?utm_source=share	見て https://ja.wikipedia.org/wiki/ハリー・ポッター
+text	https://a.example/?utm_source=1,https://b.example/?fbclid=2	https://a.example/,https://b.example/
+text	Server at http://[::1]:8080?utm_source=x.	Server at http://[::1]:8080.
+text	HTTPS://Example.COM/A?FBCLID=1&B=2	HTTPS://Example.COM/A?B=2
