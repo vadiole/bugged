@@ -60,15 +60,15 @@ class App : Application() {
 
     fun copyRunning() = ClipboardService.instance != null || starting() > 0L
 
-    fun judge() {
-        if (ClipboardService.instance == null) watchdog.missing(setup.copyOn())
+    fun judge(): Boolean {
+        if (ClipboardService.instance != null) return false
+        watchdog.missing(setup.copyOn())
+        return true
     }
 
     fun watch() {
-        if (ClipboardService.instance != null) return
         Handler(Looper.getMainLooper()).postDelayed({
-            judge()
-            if (ClipboardService.instance == null && watchdog.untold && !shown) {
+            if (judge() && watchdog.untold && !shown) {
                 watchdog.told()
                 Toast.makeText(this, R.string.copy_stopped_toast, Toast.LENGTH_LONG).show()
             }

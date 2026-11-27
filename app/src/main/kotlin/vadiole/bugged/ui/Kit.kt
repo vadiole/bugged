@@ -1,6 +1,8 @@
 package vadiole.bugged.ui
 
 import android.animation.ValueAnimator
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Insets
 import android.os.Build
@@ -9,6 +11,9 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowInsets
 import android.widget.LinearLayout
+import vadiole.bugged.R
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 internal val animatorDurationScale: Float
@@ -47,6 +52,15 @@ internal fun View.onBars(apply: (Insets) -> Unit) {
 
         override fun onViewDetachedFromWindow(view: View) = Unit
     })
+}
+
+internal fun Context.copy(text: String) {
+    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text))
+}
+
+internal fun View.capped(spec: Int, bars: Insets, limit: Int): Int {
+    val room = View.MeasureSpec.getSize(spec) - 2 * max(bars.left, bars.right)
+    return View.MeasureSpec.makeMeasureSpec(min(room, dp(limit)), View.MeasureSpec.EXACTLY)
 }
 
 internal fun linear(

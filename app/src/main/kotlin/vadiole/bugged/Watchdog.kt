@@ -5,6 +5,7 @@ import android.annotation.TargetApi
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
+import android.content.SharedPreferences
 import android.os.Build
 import android.provider.Settings
 
@@ -32,13 +33,13 @@ class Watchdog(private val context: Context) {
             .putLong(KEY_SINCE, now)
             .putInt(KEY_BOOTS, boots)
             .putLong(KEY_UPDATED, updated)
-        if (flag) edit.putBoolean(KEY_STOPPED, true).putBoolean(KEY_TOLD, false)
+        if (flag) edit.mark(true)
         edit.apply()
         onChange?.invoke()
     }
 
     fun released() {
-        preferences.edit().putBoolean(KEY_SERVING, false).putBoolean(KEY_STOPPED, false).putBoolean(KEY_TOLD, false).apply()
+        preferences.edit().putBoolean(KEY_SERVING, false).mark(false).apply()
         onChange?.invoke()
     }
 
@@ -48,7 +49,7 @@ class Watchdog(private val context: Context) {
         if (enabled && exit != null && recent(exit)) return
         val flag = !restarted(boots(), updated()) && if (exit != null) !ours(exit) else !enabled
         val edit = preferences.edit().putBoolean(KEY_SERVING, false)
-        if (flag) edit.putBoolean(KEY_STOPPED, true).putBoolean(KEY_TOLD, false)
+        if (flag) edit.mark(true)
         edit.apply()
         if (flag) onChange?.invoke()
     }
@@ -59,14 +60,16 @@ class Watchdog(private val context: Context) {
 
     fun resolved() {
         if (!stopped) return
-        preferences.edit().putBoolean(KEY_STOPPED, false).putBoolean(KEY_TOLD, false).apply()
+        preferences.edit().mark(false).apply()
         onChange?.invoke()
     }
 
     fun pretend() {
-        preferences.edit().putBoolean(KEY_STOPPED, true).putBoolean(KEY_TOLD, false).apply()
+        preferences.edit().mark(true).apply()
         onChange?.invoke()
     }
+
+    private fun SharedPreferences.Editor.mark(stopped: Boolean) = putBoolean(KEY_STOPPED, stopped).putBoolean(KEY_TOLD, false)
 
     private fun restarted(boots: Int, updated: Long) =
         preferences.getInt(KEY_BOOTS, -1) != boots || preferences.getLong(KEY_UPDATED, -1L) != updated

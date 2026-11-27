@@ -3,11 +3,13 @@ package vadiole.bugged
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 
 class StopReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        Guide.pretend = intent.getStringExtra("vendor")
-        Guide.pretendSdk = intent.getIntExtra("sdk", 0)
+        val vendor = intent.getStringExtra("vendor")
+        val sdk = intent.getIntExtra("sdk", Build.VERSION.SDK_INT)
+        Guide.forced = Guide.pick(vendor ?: Build.MANUFACTURER, vendor ?: Build.BRAND, sdk)
         if (intent.getBooleanExtra("stopped", true)) App.instance.watchdog.pretend() else App.instance.watchdog.resolved()
     }
 }

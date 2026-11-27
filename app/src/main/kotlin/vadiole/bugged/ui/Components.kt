@@ -146,7 +146,7 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
     private val lift = Motion.effectsDefault.animator(0.01f) { fill.color = mixColor(colors.surface, colors.surfaceContainer, it) }
     private val heading = text(context, Type.titleLarge.emphasized(), colors.onSurface, title)
     private var collapsed = !large
-    private val reveal = Motion.effectsDefault.animator(0.01f, if (large) 0f else 1f) { heading.alpha = it }
+    private val reveal = Motion.effectsDefault.animator(0.01f) { heading.alpha = it }
 
     var title: CharSequence
         get() = heading.text
@@ -161,8 +161,6 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
         if (navigation != null) addView(navigation, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(if (navigation.filled) 20 else 4)))
         heading.apply {
             isAccessibilityHeading = true
-            alpha = if (large) 0f else 1f
-            importantForAccessibility = if (large) IMPORTANT_FOR_ACCESSIBILITY_NO else IMPORTANT_FOR_ACCESSIBILITY_YES
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
@@ -173,35 +171,42 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
             minimumHeight = dp(HEIGHT) + bars.top
         }
         minimumHeight = dp(HEIGHT)
+        fade(false)
     }
 
     fun collapse(value: Boolean) {
         if (collapsed == value) return
         collapsed = value
-        heading.importantForAccessibility = if (value) IMPORTANT_FOR_ACCESSIBILITY_YES else IMPORTANT_FOR_ACCESSIBILITY_NO
-        val target = if (value) 1f else 0f
-        if (isLaidOut) reveal.animateTo(target) else {
-            reveal.snapTo(target)
-            heading.alpha = target
-        }
+        fade(isLaidOut)
     }
 
     fun lift(value: Boolean) {
         if (lifted == value) return
         lifted = value
-        val target = if (value) 1f else 0f
-        if (isLaidOut) lift.animateTo(target) else {
+        tint(isLaidOut)
+    }
+
+    private fun fade(animate: Boolean) {
+        heading.importantForAccessibility = if (collapsed) IMPORTANT_FOR_ACCESSIBILITY_YES else IMPORTANT_FOR_ACCESSIBILITY_NO
+        val target = if (collapsed) 1f else 0f
+        if (animate) reveal.animateTo(target) else {
+            reveal.snapTo(target)
+            heading.alpha = target
+        }
+    }
+
+    private fun tint(animate: Boolean) {
+        val target = if (lifted) 1f else 0f
+        if (animate) lift.animateTo(target) else {
             lift.snapTo(target)
-            fill.color = if (value) colors.surfaceContainer else colors.surface
+            fill.color = if (lifted) colors.surfaceContainer else colors.surface
         }
     }
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        lift.snapTo(if (lifted) 1f else 0f)
-        fill.color = if (lifted) colors.surfaceContainer else colors.surface
-        reveal.snapTo(if (collapsed) 1f else 0f)
-        heading.alpha = if (collapsed) 1f else 0f
+        tint(false)
+        fade(false)
     }
 
     private companion object {

@@ -42,7 +42,7 @@ class CopySheet(context: Context, host: Host) : Sheet(context, host.colors, R.st
             addView(step(colors, 1, context.withBold(R.string.copy_sheet_step_1, name)), linear())
             addView(step(colors, 2, context.withBold(R.string.copy_sheet_step_2, context.getString(R.string.copy_sheet_switch, name))), linear(top = dp(8)))
         }
-        detail.addView(steps, linear())
+        detail.addView(steps, linear(top = dp(16)))
         if (host.setup.restricted()) {
             val note = text(context, Type.bodySmall, colors.onSurfaceVariant)
             note.text = context.withBold(R.string.copy_sheet_restricted, context.getString(R.string.copy_sheet_allow))
@@ -60,8 +60,7 @@ class OpenSheet(context: Context, private val host: Host) : Sheet(context, host.
         header(R.drawable.ic_open_in_new, R.string.open_sheet_title, R.string.open_sheet_what, R.string.open_sheet_never)
         change.setOnClickListener { browserMenu(it, host) { refresh() } }
         change.contentDescription = context.getString(R.string.change_browser)
-        detailGap = 20
-        detail.addView(browserRow(label, change, colors.surfaceContainerHigh), linear())
+        detail.addView(browserRow(label, change, colors.surfaceContainerHigh), linear(top = dp(20)))
         actions(R.string.open_sheet_action) { host.requestBrowser() }
     }
 
@@ -91,7 +90,7 @@ class FixSheet(context: Context, private val host: Host) : Sheet(context, host.c
         for (index in guide.steps.indices) {
             steps.addView(step(colors, index + 1, context.getText(guide.steps[index])), linear(top = if (index == 0) 0 else dp(8)))
         }
-        detail.addView(steps, linear())
+        detail.addView(steps, linear(top = dp(16)))
         val source = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.fix_source)
         source.setOnClickListener { host.visit(guide.url) }
         source.maxLines = 2

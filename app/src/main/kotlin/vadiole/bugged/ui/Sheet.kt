@@ -17,7 +17,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import vadiole.bugged.R
 import kotlin.math.abs
-import kotlin.math.max
 import kotlin.math.min
 
 // https://m3.material.io/components/bottom-sheets/specs
@@ -31,11 +30,7 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
         }
 
     protected val intro = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-    protected val detail = LinearLayout(context).apply {
-        orientation = LinearLayout.VERTICAL
-        clipToPadding = false
-    }
-    protected var detailGap = 16
+    protected val detail = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
 
     private val actions = object : LinearLayout(context) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -93,9 +88,7 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
 
     private val panel = object : LinearLayout(context) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-            val side = max(bars.left, bars.right)
-            val width = MeasureSpec.makeMeasureSpec(min(MeasureSpec.getSize(widthMeasureSpec) - 2 * side, dp(MAX_WIDTH)), MeasureSpec.EXACTLY)
-            super.onMeasure(width, heightMeasureSpec)
+            super.onMeasure(capped(widthMeasureSpec, bars, MAX_WIDTH), heightMeasureSpec)
         }
     }.apply {
         orientation = LinearLayout.VERTICAL
@@ -173,7 +166,6 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
 
     override fun arrange(short: Boolean) {
         this.short = short
-        detail.setPadding(0, dp(detailGap), 0, 0)
         badge?.visibility = if (short) GONE else VISIBLE
         (heading?.layoutParams as? LinearLayout.LayoutParams)?.topMargin = if (short) 0 else dp(16)
         fill(!short)

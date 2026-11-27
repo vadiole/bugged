@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
+import android.graphics.Insets
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -17,8 +18,6 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import vadiole.bugged.R
-import kotlin.math.max
-import kotlin.math.min
 
 class Column(context: Context) : LinearLayout(context) {
     var limit = MAX_WIDTH
@@ -27,19 +26,18 @@ class Column(context: Context) : LinearLayout(context) {
             requestLayout()
         }
 
-    private var side = 0
+    private var bars = Insets.NONE
 
     init {
         orientation = VERTICAL
         onBars {
-            side = max(it.left, it.right)
+            bars = it
             requestLayout()
         }
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val width = min(MeasureSpec.getSize(widthMeasureSpec) - 2 * side, dp(limit))
-        super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec)
+        super.onMeasure(capped(widthMeasureSpec, bars, limit), heightMeasureSpec)
     }
 
     companion object {

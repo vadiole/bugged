@@ -61,7 +61,7 @@ class ClipboardService : AccessibilityService() {
         }
         Thread {
             App.instance.warm()
-            App.instance.watchdog.connected()
+            handler.post { if (instance === this) App.instance.watchdog.connected() }
         }.start()
     }
 

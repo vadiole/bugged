@@ -6,13 +6,13 @@ class Guide(val name: String?, private val page: String, vararg val steps: Int) 
     val url get() = "https://dontkillmyapp.com/$page"
 
     companion object {
-        var pretend: String? = null
-        var pretendSdk = 0
+        var forced: Guide? = null
 
-        fun pick(): Guide {
-            val maker = (pretend ?: Build.MANUFACTURER).lowercase()
-            val brand = (pretend ?: Build.BRAND).lowercase()
-            val sdk = if (pretendSdk > 0) pretendSdk else Build.VERSION.SDK_INT
+        fun pick() = forced ?: pick(Build.MANUFACTURER, Build.BRAND, Build.VERSION.SDK_INT)
+
+        fun pick(manufacturer: String, brandName: String, sdk: Int): Guide {
+            val maker = manufacturer.lowercase()
+            val brand = brandName.lowercase()
             val battery = battery(sdk)
             return when {
                 "redmi" in brand -> xiaomi("Redmi")

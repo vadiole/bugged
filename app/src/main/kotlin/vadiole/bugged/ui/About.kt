@@ -1,8 +1,6 @@
 package vadiole.bugged.ui
 
 import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -26,7 +24,7 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
         column.addView(AppIcon(context), linear(dp(96), dp(96), gravity = Gravity.CENTER_HORIZONTAL, top = dp(8), bottom = dp(28)))
         val app = ListGroup(context, colors)
         app.row(R.string.about_version, value = version, action = context.getString(R.string.about_copy)) {
-            copy(info())
+            context.copy(info())
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 Toast.makeText(context, R.string.about_copied, Toast.LENGTH_SHORT).show()
             }
@@ -59,17 +57,13 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
             "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n$model"
     }
 
-    private fun copy(text: String) {
-        context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), text))
-    }
-
     private fun write() {
         val subject = Uri.encode(context.getString(R.string.about_feedback_subject))
         val body = Uri.encode("$DIVIDER\n${info()}\n$DIVIDER\n\n")
         try {
             context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$EMAIL?subject=$subject&body=$body")))
         } catch (_: ActivityNotFoundException) {
-            copy(EMAIL)
+            context.copy(EMAIL)
         }
     }
 

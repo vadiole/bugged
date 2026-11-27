@@ -4,8 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -38,6 +36,7 @@ import vadiole.bugged.ui.Nav
 import vadiole.bugged.ui.OpenSheet
 import vadiole.bugged.ui.Route
 import vadiole.bugged.ui.WelcomeScreen
+import vadiole.bugged.ui.copy
 
 class MainActivity : Activity(), Host {
     override lateinit var colors: Colors
@@ -131,7 +130,8 @@ class MainActivity : Activity(), Host {
         super.onResume()
         App.instance.shown = true
         handler.removeCallbacks(settle)
-        handler.postDelayed(settle, App.instance.starting())
+        val starting = App.instance.starting()
+        if (starting > 0L) handler.postDelayed(settle, starting) else App.instance.judge()
         sync()
     }
 
@@ -196,14 +196,14 @@ class MainActivity : Activity(), Host {
         val view = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         val target = packageManager.resolveActivity(view, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
         val reachable = target != packageName || browsers.target() != null
-        try {
-            if (reachable) {
+        if (reachable) {
+            try {
                 startActivity(view)
                 return
+            } catch (_: ActivityNotFoundException) {
             }
-        } catch (_: ActivityNotFoundException) {
         }
-        getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), url))
+        copy(url)
         Toast.makeText(this, R.string.browser_none, Toast.LENGTH_SHORT).show()
     }
 

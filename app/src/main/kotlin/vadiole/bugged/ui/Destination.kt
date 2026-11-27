@@ -19,14 +19,14 @@ abstract class Destination(context: Context) : FrameLayout(context) {
         return super.dispatchTouchEvent(ev)
     }
 
-    private var short: Boolean? = null
+    private var arranged: Boolean? = null
 
     // https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val wide = MeasureSpec.getSize(widthMeasureSpec) >= dp(600) && MeasureSpec.getSize(heightMeasureSpec) < dp(480)
-        if (short != wide) {
-            short = wide
-            arrange(wide)
+        val short = MeasureSpec.getSize(widthMeasureSpec) >= dp(600) && MeasureSpec.getSize(heightMeasureSpec) < dp(480)
+        if (arranged != short) {
+            arranged = short
+            arrange(short)
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
