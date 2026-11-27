@@ -50,13 +50,14 @@ class Cleaner(private val rules: String, private val redirects: String) {
     }
 
     private fun cleanEscaped(link: String): String {
-        if ('&' !in link) return clean(link, 0, text = true)
+        if ('&' !in link) return clean(link, 0, text = false)
         var amp: String? = null
         var entities: ArrayList<String>? = null
         val plain = StringBuilder(link.length)
         var at = 0
         while (at < link.length) {
             val char = link[at]
+            if (char.code >= HELD && char.code <= HELD_LAST) return link
             val entity = if (char == '&') entity(link, at, link.length) else -1
             if (entity < 0) {
                 if (char == '&' && amp == null) amp = "&"
@@ -71,13 +72,14 @@ class Cleaner(private val rules: String, private val redirects: String) {
                 plain.append('&')
             } else {
                 val held = entities ?: ArrayList<String>().also { entities = it }
+                if (HELD + held.size > HELD_LAST) return link
                 plain.append((HELD + held.size).toChar())
                 held.add(source)
             }
             at += length
         }
         val decoded = plain.toString()
-        val clean = clean(decoded, 0, text = true)
+        val clean = clean(decoded, 0, text = false)
         if (clean == decoded) return link
         val result = StringBuilder(clean.length + 16)
         for (char in clean) {
@@ -111,6 +113,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
                 if (!under(path, wrapper.path)) continue
                 val rest = path.substring(wrapper.path.length)
                 for (name in wrapper.params) {
+                    var hit: String? = null
                     val target = when (name) {
                         QUERY -> if (hasScheme(query)) query else target(query)
                         SEGMENT -> rest.splitBy('/').firstNotNullOfOrNull { part -> target(part)?.takeIf(::hasScheme) }
@@ -118,11 +121,13 @@ class Cleaner(private val rules: String, private val redirects: String) {
                         SEGMENT_HTTP -> bare(target(rest.substringBefore('/')))?.let { "http://$it" }
                         REST -> embedded(rest, url.substring(queryAt))
                         REST_HTTPS -> bare(rest)?.let { "https://$it" + url.substring(queryAt) }
-                        else -> pairs.firstOrNull { named(it, name) }?.substringAfter('=', "")?.let(::target)
+                        else -> pairs.firstOrNull { named(it, name) }?.also { hit = it }?.substringAfter('=', "")?.let(::target)
                     }
                     if (target != null && hasHost(target)) {
                         val inherit = fragment.isNotEmpty() && '#' !in target
-                        return clean(if (inherit) target + fragment else target, depth + 1, text)
+                        val clean = clean(if (inherit) target + fragment else target, depth + 1, text)
+                        val last = if (hit == null) null else pairs[pairs.size - 1]
+                        return if (text && last != null && last !== hit && fragment.isEmpty()) clean + glued(last) else clean
                     }
                 }
             }
@@ -189,7 +194,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
         var at = value + 1
         while (at < pair.length) {
             val char = pair[at]
-            if (char.code >= UNSPACED && char.isLetter()) return pair.substring(at)
+            if (char.code >= UNSPACED && char.isLetter()) return " " + pair.substring(at)
             at++
         }
         return ""
@@ -386,24 +391,68 @@ class Cleaner(private val rules: String, private val redirects: String) {
     }
 
     private inline fun replaceLinks(text: String, html: Boolean, transform: (String) -> String): String {
-        val matcher = LINK.matcher(text)
+        val matcher = START.matcher(text)
         if (!matcher.find()) return text
         val result = StringBuilder(text.length)
+        val run = IntArray(5)
         var at = 0
         do {
             val start = matcher.start()
-            val end = linkEnd(text, start, matcher.end(), html)
+            if (start >= run[LIMIT]) measure(text, matcher.end(), run)
+            val end = linkEnd(text, start, matcher.end(), run, html)
             result.append(text, at, start).append(transform(text.substring(start, end)))
             at = end
         } while (matcher.find(end))
         return result.append(text, at, text.length).toString()
     }
 
-    private fun linkEnd(text: String, start: Int, matched: Int, html: Boolean): Int {
-        var structure = matched - 1
-        while (structure > start && text[structure] != '/' && text[structure] != '?' && text[structure] != '#') structure--
-        var end = start + SCHEME
-        var query = false
+    private fun measure(text: String, from: Int, run: IntArray) {
+        var at = from
+        var path = -1
+        var value = -1
+        scan@ while (at < text.length) {
+            val char = text[at]
+            if (char.code >= 0x80) {
+                val point = text.codePointAt(at)
+                val type = Character.getType(point)
+                if (type >= Character.SPACE_SEPARATOR && type <= Character.FORMAT || type == Character.SURROGATE.toInt()) break
+                at += Character.charCount(point)
+                continue
+            }
+            when (char) {
+                '<', '>', '"', '`' -> break@scan
+                '/', '?', '#' -> path = at
+                '=' -> value = at
+                'h', 'H' -> {
+                    val before = text[at - 1]
+                    val nested = before == '/' || before == '=' || before == '?' || before == '&'
+                    if (!nested && (text.startsWith("http://", at, ignoreCase = true) || text.startsWith("https://", at, ignoreCase = true))) break@scan
+                }
+                else -> if (char <= ' ' || char.code == 0x7F) break@scan
+            }
+            at++
+        }
+        run[LIMIT] = at
+        run[PATH] = path
+        run[VALUE] = value
+    }
+
+    private fun loose(text: String, at: Int, queryAt: Int, run: IntArray): Boolean {
+        if (at < queryAt) return run[PATH] < at
+        var next = run[NEXT]
+        if (at < run[FROM] || at >= next) {
+            next = at + 1
+            while (next < run[LIMIT] && text[next] != '&' && text[next] != '=') next++
+            run[FROM] = at
+            run[NEXT] = next
+        }
+        return next >= run[LIMIT] || text[next] != '&' || run[VALUE] < next
+    }
+
+    private fun linkEnd(text: String, start: Int, from: Int, run: IntArray, html: Boolean): Int {
+        val matched = run[LIMIT]
+        var end = from
+        var queryAt = matched
         var round = 0
         var square = 0
         var curly = 0
@@ -413,19 +462,14 @@ class Cleaner(private val rules: String, private val redirects: String) {
         scan@ while (end < matched) {
             val char = text[end]
             when (char) {
-                '?', '#' -> query = true
-                '|', '\\', '^' -> break@scan
+                '?', '#' -> if (queryAt == matched) queryAt = end
+                '|', '\\', '^' -> if (loose(text, end, queryAt, run)) break@scan
                 '(' -> if (round++ == 0) roundAt = end
                 '[' -> if (square++ == 0) squareAt = end
                 '{' -> if (curly++ == 0) curlyAt = end
-                ')' -> if (round-- == 0) break@scan
-                ']' -> if (square-- == 0) break@scan
-                '}' -> if (curly-- == 0) break@scan
-                'h', 'H' -> {
-                    val before = text[end - 1]
-                    val nested = before == '/' || before == '=' || before == '?' || before == '&'
-                    if (!nested && (text.startsWith("http://", end, ignoreCase = true) || text.startsWith("https://", end, ignoreCase = true))) break@scan
-                }
+                ')' -> if (round > 0) round-- else if (loose(text, end, queryAt, run)) break@scan
+                ']' -> if (square > 0) square-- else if (loose(text, end, queryAt, run)) break@scan
+                '}' -> if (curly > 0) curly-- else if (loose(text, end, queryAt, run)) break@scan
                 '&' -> if (html) {
                     val entity = entity(text, end, matched)
                     if (entity >= 0) {
@@ -434,19 +478,17 @@ class Cleaner(private val rules: String, private val redirects: String) {
                         end += (entity ushr LENGTH_SHIFT) - 1
                     }
                 }
-                else -> if (char.code >= 0x80 && isSymbol(text.codePointAt(end)) && (query || structure < end)) break@scan
+                else -> if (char.code >= 0x80 && isSymbol(text.codePointAt(end)) && loose(text, end, queryAt, run)) break@scan
             }
             end++
         }
-        if (round > 0) end = minOf(end, roundAt)
-        if (square > 0) end = minOf(end, squareAt)
-        if (curly > 0) end = minOf(end, curlyAt)
+        if (round > 0 && loose(text, roundAt, queryAt, run)) end = minOf(end, roundAt)
+        if (square > 0 && loose(text, squareAt, queryAt, run)) end = minOf(end, squareAt)
+        if (curly > 0 && loose(text, curlyAt, queryAt, run)) end = minOf(end, curlyAt)
         if (html) {
             var amp = end - 1
             while (amp > start && text[amp] != '&') amp--
-            var word = amp + 1
-            while (word < end && text[word].isLetter()) word++
-            if (amp > start && word == end && word > amp + 1) end = amp
+            if (amp > start && amp < end - 1 && LEGACY.indexOf(" " + text.substring(amp + 1, end).lowercase() + " ") >= 0) end = amp
             if (end == matched && end < text.length && text[end] == '>' && text.startsWith("--", end - 2)) end -= 2
         }
         val underscored = start > 0 && text[start - 1] == '_'
@@ -478,11 +520,17 @@ class Cleaner(private val rules: String, private val redirects: String) {
         val NONE = IntArray(0)
         const val MAX_DEPTH = 5
         const val MAX_HOST = 253
-        const val SCHEME = 7
         const val UNSPACED = 0x0E00
         const val HELD = 0xE000
+        const val HELD_LAST = 0xF8FF
+        const val LIMIT = 0
+        const val PATH = 1
+        const val VALUE = 2
+        const val FROM = 3
+        const val NEXT = 4
         const val LENGTH_SHIFT = 21
         const val POINT_MASK = 0x1FFFFF
+        const val LEGACY = " amp lt gt quot nbsp copy reg "
         const val QUERY = ":query"
         const val SEGMENT = ":segment"
         const val SEGMENT_HTTPS = ":segment-https"
@@ -491,6 +539,6 @@ class Cleaner(private val rules: String, private val redirects: String) {
         const val REST_HTTPS = ":rest-https"
         const val IGNORE_CASE = Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE
         val HOST: Pattern = Pattern.compile("^[a-z0-9-]+(\\.[a-z0-9-]+)+(:\\d+)?([/?#]|$)", IGNORE_CASE)
-        val LINK: Pattern = Pattern.compile("""https?://[^\s<>"`\p{Z}\p{Cc}\p{Cf}\p{Cs}]+""", IGNORE_CASE)
+        val START: Pattern = Pattern.compile("https?://", IGNORE_CASE)
     }
 }

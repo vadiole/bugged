@@ -281,6 +281,7 @@ gopjn.com/t/ url
 goto.carters.com/c/ u
 goto.target.com/c/ u
 goto.walmart.com/c/ u
+hindustantimes.com/s/deeplink targetUrl
 hlserve.com/ dest
 howl.me/link/ url
 href.li/ :query
@@ -291,6 +292,7 @@ i308314.net/c/ u
 i312864.net/c/ u
 idealo-partner.com/ trg
 igs4ds.net/c/ u
+inr.deals/track url
 ioym.net/c/ u
 iyhh.net/c/ u
 jdoqocy.com/click- url
@@ -307,6 +309,10 @@ laylo.co/e/ url
 lcmspubcontact.lc.ca.gov/PublicLCMS/LinkTracking.php url
 linkedin.com/redir/redirect url
 linkedin.com/safety/go url
+linkredirect.in/visitretailer/ dl
+linksredirect.com/ url
+livehindustan.com/s/deeplink targetUrl
+livemint.com/s/deeplink targetUrl
 llo.to/e/ url
 lm.facebook.com/l.php u
 lvuv.net/c/ u
@@ -378,6 +384,7 @@ tokopedia.com/promo r
 track.adform.net/C/ ckurl
 track.effiliation.com/servlet/effi.redir url
 track.flexlinks.com/a.ashx url
+track.vcommission.com/click url
 tradedoubler.com/click url
 trk.pm-srv.co/v2/trk rurl
 trk.pmsrv.co/v2/trk rurl

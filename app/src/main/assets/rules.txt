@@ -1,8 +1,10 @@
 * utm_* gclid gclsrc dclid gbraid wbraid gad_source gad_campaignid srsltid _gl _ga fbclid fb_action_ids fb_action_types fb_ref fb_source action_object_map action_type_map action_ref_map igshid igsh msclkid twclid ttclid li_fat_id epik sccid rdt_cid tblci yclid ysclid ymclid mc_cid mc_eid _hsenc _hsmi __hssc __hstc __hsfp hsctatracking hsa_acc hsa_ad hsa_cam hsa_grp hsa_kw hsa_la hsa_mt hsa_net hsa_ol hsa_src hsa_tgt hsa_ver mkt_tok _openstat wickedid vero_id vero_conv oly_anon_id oly_enc_id _branch_match_id _branch_referrer mtm_* pk_campaign pk_kwd pk_keyword pk_source pk_medium pk_content pk_cid s_cid ml_subscriber ml_subscriber_hash rb_clickid irclickid unicorn_click_id sms_click sms_source sms_uph guce_referrer guce_referrer_sig guccounter _bhlid _kx vgo_ee et_rid sfmc_id sfmc_activityid ss_email_id bsft_clkid bsft_uid bsft_eid bsft_mid bsft_aaid bsft_ek at_recipient_id at_recipient_list at_campaign at_medium at_campaign_type at_creation at_emailtype at_link_id at_link_origin at_link_type at_ptr_name at_send_date oft_c oft_ck oft_d oft_id oft_ids oft_k oft_lk oft_sk wt_mc __twitter_impression xtor cjevent ranmid raneaid ransiteid adjust_tracker adjust_tracker_limit adjust_campaign adjust_adgroup adjust_creative adjust_referrer irgwc admitad_uid elq elqtrackid elqaid elqat elqcampaignid
 airbnb.com unique_share_id viralityentrypoint source_impression_id
+ajio.com itm_source
 aliexpress.com algo_pvid algo_expid algo_exp_id btsid curpageloguid gps-id initiative_id pdp_npi pvid scm scm_id spm terminal_id utparam ws_ab_test aff_fcid aff_fsk aff_platform aff_trace_key sk dp srcsns spreadtype biztype businesstype social_params shareid afsmartredirect scm-url utparam-url
 aliexpress.ru algo_pvid algo_expid algo_exp_id btsid curpageloguid gps-id initiative_id pdp_npi pvid scm scm_id spm terminal_id utparam ws_ab_test aff_fcid aff_fsk aff_platform aff_trace_key sk dp srcsns spreadtype biztype businesstype social_params shareid afsmartredirect scm-url utparam-url
 aliexpress.us algo_pvid algo_expid algo_exp_id btsid curpageloguid gps-id initiative_id pdp_npi pvid scm scm_id spm terminal_id utparam ws_ab_test aff_fcid aff_fsk aff_platform aff_trace_key sk dp srcsns spreadtype biztype businesstype social_params shareid afsmartredirect scm-url utparam-url
+amarujala.com src
 amazon.ae ref ref_ tag ascsubtag linkcode linkid creative creativeasin camp content-id crid dib dib_tag qid sr sprefix social_share _encoding pd_rd_* pf_rd_* spia hydadcr refrid store_ref visitid ingress aaxitk cv_ct_* ms3_c dchild starsleft skiptwisterog
 amazon.ca ref ref_ tag ascsubtag linkcode linkid creative creativeasin camp content-id crid dib dib_tag qid sr sprefix social_share _encoding pd_rd_* pf_rd_* spia hydadcr refrid store_ref visitid ingress aaxitk cv_ct_* ms3_c dchild starsleft skiptwisterog
 amazon.cn ref ref_ tag ascsubtag linkcode linkid creative creativeasin camp content-id crid dib dib_tag qid sr sprefix social_share _encoding pd_rd_* pf_rd_* spia hydadcr refrid store_ref visitid ingress aaxitk cv_ct_* ms3_c dchild starsleft skiptwisterog
@@ -34,6 +36,10 @@ bing.com cvid form pq qs sc sk
 bloomberg.com sref leadsource
 booking.com aid label sid srpvid srepoch
 coupang.com traceid wpcid wref wtime lptag searchid
+daraz.com.bd spm aff_trace_key channellpjumpargs fs_ab fuse_fs request_id
+daraz.com.np spm aff_trace_key channellpjumpargs fs_ab fuse_fs request_id
+daraz.lk spm aff_trace_key channellpjumpargs fs_ab fuse_fs request_id
+daraz.pk spm aff_trace_key channellpjumpargs fs_ab fuse_fs request_id
 ebay.at hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid ssspo ssuid sssrc itmmeta itmprp widget_ver media
 ebay.be hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid ssspo ssuid sssrc itmmeta itmprp widget_ver media
 ebay.ca hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid ssspo ssuid sssrc itmmeta itmprp widget_ver media
@@ -52,10 +58,12 @@ ebay.it hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid s
 ebay.nl hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid ssspo ssuid sssrc itmmeta itmprp widget_ver media
 ebay.ph hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid ssspo ssuid sssrc itmmeta itmprp widget_ver media
 ebay.pl hash _trkparms _trksid amdata mkcid mkevt mkrid campid customid toolid ssspo ssuid sssrc itmmeta itmprp widget_ver media
+economictimes.indiatimes.com from
 etsy.com ref click_key click_sum organic_search_click
 eventbrite.com aff
 facebook.com mibextid rdid sfnsn __tn__ __cft__[0] __xts__[0] paipv fref hc_ref hc_location referral_story_type ref
 fb.watch mibextid
+flipkart.com _refid affid cmpid fm iid otracker otracker1 pageuid ppn ppt qh srno ssid store
 google.ac ved ei sxsrf sca_esv sca_upv iflsig fbs aqs gs_lcrp gs_lp gs_lcp gs_l sclient sourceid uact sei ictx oq rlz g_ep pcampaignid biw bih dpr
 google.ad ved ei sxsrf sca_esv sca_upv iflsig fbs aqs gs_lcrp gs_lp gs_lcp gs_l sclient sourceid uact sei ictx oq rlz g_ep pcampaignid biw bih dpr
 google.ae ved ei sxsrf sca_esv sca_upv iflsig fbs aqs gs_lcrp gs_lp gs_lcp gs_l sclient sourceid uact sei ictx oq rlz g_ep pcampaignid biw bih dpr
@@ -256,13 +264,16 @@ google.vu ved ei sxsrf sca_esv sca_upv iflsig fbs aqs gs_lcrp gs_lp gs_lcp gs_l 
 google.ws ved ei sxsrf sca_esv sca_upv iflsig fbs aqs gs_lcrp gs_lp gs_lcp gs_l sclient sourceid uact sei ictx oq rlz g_ep pcampaignid biw bih dpr
 hepsiburada.com wt_gl
 imdb.com ref_ pf_rd_*
+indianexpress.com ref
 instagram.com igsh igshid ig_rid ig_mid cplk dlrf exln igsi mdxt obrf psln rpxt srtk stkn vrfl xtok click_source ndid
 linkedin.com trk trkinfo trackingid trackingcode refid lipi original_referer originalreferer rcm ebp mcid
+makemytrip.com cmp s_kwcid ef_id
 maps.app.goo.gl g_st
 medium.com source
 messenger.com mibextid rdid sfnsn
 mp.weixin.qq.com chksm scene mpshare srcid
 msn.com ocid cvid
+naukri.com src
 naver.com napm proxyreferer trackingcode
 netflix.com trackid trkid tctx
 note.com sub_rt
@@ -273,6 +284,7 @@ quora.com share
 rakuten.co.jp scid sc2id s-id
 reddit.com share_id ref ref_source ref_campaign correlation_id post_index rdt $deep_link %24deep_link $3p %243p
 reuters.com taid
+sharechat.com referrer
 shein.com ici src_identifier src_module src_tab_page_id
 shopee.co.id sp_atk xptdk
 shopee.co.th sp_atk xptdk
@@ -290,6 +302,7 @@ substack.com r triedredirect showwelcomeonshare
 taobao.com spm scm utparam pvid ali_trackid ali_refid share_crt_v shareurl short_name sp_tk suid un cpp sourcetype
 temu.com _x_* refer_page_* _p_rfs _oak_* freesia_scene refer_source
 theguardian.com cmp
+thehindu.com cx_testid cx_testvariant cx_artpos
 threads.com xmt
 threads.net xmt
 tiktok.com _d _r _t checksum embed_source is_from_webapp is_copy_url preview_pb refer referer_url referer_video_id sec_uid sec_user_id sender_device share_app_id share_author_id share_item_id share_link_id source timestamp tt_from u_code user_id web_id

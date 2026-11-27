@@ -84,6 +84,15 @@ HOSTS = {
     'shopping.yahoo.co.jp': 'sc_i',
     'tokopedia.com': 'extparam',
     'zhihu.com': 'share_code',
+    'flipkart.com': '_refid affid cmpid fm iid otracker otracker1 pageuid ppn ppt qh srno ssid store',
+    'ajio.com': 'itm_source',
+    'indianexpress.com': 'ref',
+    'economictimes.indiatimes.com': 'from',
+    'thehindu.com': 'cx_testid cx_testvariant cx_artpos',
+    'makemytrip.com': 'cmp s_kwcid ef_id',
+    'naukri.com': 'src',
+    'amarujala.com': 'src',
+    'sharechat.com': 'referrer',
     'apple.com': 'itscg itsct pt ct',
     'steampowered.com': 'snr',
     'steamcommunity.com': 'snr',
@@ -93,6 +102,8 @@ HOSTS = {
 
 SHOPEE = "co.id co.th com.br com.my ph sg tw vn".split()
 for t in SHOPEE: HOSTS['shopee.' + t] = 'sp_atk xptdk'
+DARAZ = "com.bd com.np lk pk".split()
+for t in DARAZ: HOSTS['daraz.' + t] = 'spm aff_trace_key channellpjumpargs fs_ab fuse_fs request_id'
 
 lines = {}
 def add(host, params):

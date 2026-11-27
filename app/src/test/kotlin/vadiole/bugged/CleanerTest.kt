@@ -150,7 +150,12 @@ class CleanerTest {
         cleaner.cleanText("https://example.com/" + "・".repeat(200_000) + "/?utm_source=x")
         cleaner.cleanText("https://example.com/" + "(".repeat(200_000) + "?utm_source=x")
         cleaner.cleanHtml("<p>https://example.com/?x=1" + "&amp;a".repeat(200_000) + "&amp;utm_source=1</p>")
-        cleaner.cleanHtml("<p>https://example.com/?x=1" + "&#1052;".repeat(100_000) + "&amp;utm_source=1</p>")
+        val entities = "<p>https://example.com/?x=1" + "&#1052;".repeat(100_000) + "&amp;utm_source=1</p>"
+        assertEquals(entities, cleaner.cleanHtml(entities))
+        assertEquals("https://a.com/,".repeat(100_000), cleaner.cleanText("https://a.com/?utm_source=x,".repeat(100_000)))
+        cleaner.cleanText("https://a.com/?a=" + "|".repeat(500_000) + "&utm_source=x")
+        cleaner.cleanText("https://a.com/)?u=".repeat(100_000))
+        cleaner.cleanText("https://a.com/?a=(".repeat(100_000))
     }
 
     private fun unescape(text: String): String {

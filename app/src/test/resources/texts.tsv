@@ -25,7 +25,7 @@ text	<https://example.com/a?id=1&utm_source=slack|example.com/a>	<https://exampl
 text	詳しくはこちら→https://example.com/?utm_source=x→次へ	詳しくはこちら→https://example.com/→次へ
 text	https://example.com/?utm_source=line～	https://example.com/～
 text	https://example.com/?utm_source=line〜	https://example.com/〜
-text	https://example.com/?utm_source=kakao입니다	https://example.com/입니다
+text	https://example.com/?utm_source=kakao입니다	https://example.com/ 입니다
 text	https://example.com/?utm_source=x\u0085next line	https://example.com/\u0085next line
 text	https://a.example/?utm_source=1\r\nhttps://b.example/?fbclid=2\u2028https://c.example/?gclid=3\u2029end	https://a.example/\r\nhttps://b.example/\u2028https://c.example/\u2029end
 text	https://a.com/?utm_source=1,https://b.com/?fbclid=2	https://a.com/,https://b.com/
@@ -136,3 +136,16 @@ text	見て https://ja.wikipedia.org/wiki/ハリー・ポッター?utm_source=sh
 text	https://a.example/?utm_source=1,https://b.example/?fbclid=2	https://a.example/,https://b.example/
 text	Server at http://[::1]:8080?utm_source=x.	Server at http://[::1]:8080.
 text	HTTPS://Example.COM/A?FBCLID=1&B=2	HTTPS://Example.COM/A?B=2
+text	https://www.makemytrip.com/flight/search?lang=eng&cmp=SEM|D|DF|G|Brand|RSA|673439421557&gclid=Cj0KCQiA	https://www.makemytrip.com/flight/search?lang=eng
+text	https://example.jp/item?id=5&utm_term=galaxy케이스	https://example.jp/item?id=5 케이스
+text	https://example.jp/item?utm_campaign=2024年末セール	https://example.jp/item 年末セール
+html	<a href="https://example.jp/item?id=5&amp;utm_term=galaxy케이스">x</a>	<a href="https://example.jp/item?id=5">x</a>
+text	https://www.google.com/url?q=https://example.com/&sa=D입니다	https://example.com/ 입니다
+text	https://example.com/?q=€100&utm_source=x	https://example.com/?q=€100
+text	https://example.com/?utm_source=x&q=€100	https://example.com/?q=€100
+text	https://example.com/a(b?utm_source=x	https://example.com/a(b
+text	https://finance.yahoo.com/quote/^GSPC?utm_source=x	https://finance.yahoo.com/quote/^GSPC
+text	|https://a.com/?utm_source=x|https://b.com/?utm_source=y|	|https://a.com/|https://b.com/|
+text	[a](https://a.com/?utm_source=x)[b](https://b.com/?utm_source=y&z=1)	[a](https://a.com/)[b](https://b.com/?z=1)
+html	<p>https://a.com/?utm_source=x&nocache</p>	<p>https://a.com/?nocache</p>
+html	<p>https://a.com/?utm_source=x&amp;a=</p>	<p>https://a.com/?utm_source=x&amp;a=</p>
