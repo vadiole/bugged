@@ -123,6 +123,7 @@ class MainActivity : Activity(), Host {
         handler.removeCallbacks(settle)
         contentResolver.unregisterContentObserver(settingsObserver)
         browsers.invalidate()
+        browsers.name()
         super.onStop()
     }
 

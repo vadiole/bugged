@@ -1,5 +1,6 @@
 package vadiole.bugged
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -42,6 +43,7 @@ class Browsers(private val context: Context) {
         if (preferences.getBoolean(KEY_CHOSEN, false)) return
         val default = default() ?: return
         preferences.edit().putString(KEY, default).apply()
+        name(default)
     }
 
     private fun default(): String? {
@@ -55,6 +57,7 @@ class Browsers(private val context: Context) {
         if (saved != null && context.packageManager.resolveActivity(probe().setPackage(saved), 0) != null) return saved
         val browser = selected(load())?.packageName ?: return null
         preferences.edit().putString(KEY, browser).apply()
+        name(browser)
         return browser
     }
 
@@ -72,11 +75,50 @@ class Browsers(private val context: Context) {
 
     fun select(browser: Browser) {
         preferences.edit().putString(KEY, browser.packageName).putBoolean(KEY_CHOSEN, true).apply()
+        name(browser.packageName)
+    }
+
+    fun name() = name(preferences.getString(KEY, null))
+
+    private fun name(browser: String?) {
+        val manager = context.packageManager
+        var wanted = ALIAS_DEFAULT
+        var index = 0
+        while (index < ALIASES.size) {
+            if (ALIASES[index] == browser) wanted = ALIASES[index + 1]
+            index += 2
+        }
+        setAlias(manager, wanted, true)
+        if (wanted != ALIAS_DEFAULT) setAlias(manager, ALIAS_DEFAULT, false)
+        index = 1
+        while (index < ALIASES.size) {
+            if (ALIASES[index] != wanted) setAlias(manager, ALIASES[index], false)
+            index += 2
+        }
+    }
+
+    private fun setAlias(manager: PackageManager, alias: String, on: Boolean) {
+        val component = ComponentName(context, "vadiole.bugged.open.$alias")
+        val state = if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+        val current = manager.getComponentEnabledSetting(component)
+        val isOn = current == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || current == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && alias == ALIAS_DEFAULT
+        if (isOn != on) manager.setComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
     }
 
     private companion object {
         const val KEY = "package"
         const val KEY_CHOSEN = "chosen"
         const val FAMILY = "vadiole.bugged"
+        const val ALIAS_DEFAULT = "Default"
+        val ALIASES = arrayOf(
+            "com.android.chrome", "Chrome",
+            "org.mozilla.firefox", "Firefox",
+            "com.brave.browser", "Brave",
+            "com.microsoft.emmx", "Edge",
+            "com.sec.android.app.sbrowser", "Samsung",
+            "com.opera.browser", "Opera",
+            "com.duckduckgo.mobile.android", "DuckDuckGo",
+            "com.vivaldi.browser", "Vivaldi",
+        )
     }
 }

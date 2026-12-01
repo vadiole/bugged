@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Bugged</string>
+    <string name="browser_chrome" translatable="false">Chrome</string>
+    <string name="browser_firefox" translatable="false">Firefox</string>
+    <string name="browser_brave" translatable="false">Brave</string>
+    <string name="browser_edge" translatable="false">Edge</string>
+    <string name="browser_samsung" translatable="false">Samsung Internet</string>
+    <string name="browser_opera" translatable="false">Opera</string>
+    <string name="browser_duckduckgo" translatable="false">DuckDuckGo</string>
+    <string name="browser_vivaldi" translatable="false">Vivaldi</string>
 
     <!-- Accessibility label of the dimmed area behind a bottom sheet. Tapping it closes the sheet. -->
     <string name="close">Close</string>
