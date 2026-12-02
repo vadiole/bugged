@@ -9,7 +9,7 @@ The curated source is `tools/rules/build.py` (global list, host dict, country do
 
 ## Steps
 
-1. Fetch every source in the table with `curl -sSL`, each into its own directory under the scratchpad. Check that each still has recent commits: `gh api 'repos/<owner>/<repo>/commits?per_page=1' --jq '.[0].commit.committer.date'`. A moved file is found with `gh api 'repos/<owner>/<repo>/git/trees/master?recursive=1'`. Quote every URL and wildcard, because zsh globs `?` and `*`.
+1. Fetch every source in the table with `curl -sSL`, each into its own directory under the scratchpad. Every run starts from a fresh fetch: the lists change daily, so facts from an earlier run are stale. Check that each still has recent commits: `gh api 'repos/<owner>/<repo>/commits?per_page=1' --jq '.[0].commit.committer.date'`. A moved file is found with `gh api 'repos/<owner>/<repo>/git/trees/master?recursive=1'`. Quote every URL and wildcard, because zsh globs `?` and `*`.
 2. Normalize: `python3 tools/rules/extract.py <srcdir> <facts.tsv>`. It writes `source, host, param, scope` facts and ClearURLs redirections to `<facts.tsv>.redirects`. When a source changed format, fix `extract.py` first.
 3. Find newcomers.
    - Global: count families per global param in the facts and compare with the current `*` line.
@@ -40,7 +40,7 @@ Families for counting agreement: AG, UBO, ALS, BR, CU, NU, FF. AG, UBO and ALS c
 | CU | `https://raw.githubusercontent.com/ClearURLs/Rules/master/data.min.json` | Aggressive; includes functional params. `rules2.clearurls.xyz` is a stale mirror |
 | FF | `https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/query-stripping/records` | Small; anything here is safe globally |
 | UBO | `https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt` | `removeparam` rules |
-| ALS | `https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt` | Largest and most aggressive; tiebreaker only |
+| ALS | `https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt` | Largest, covers the most sites, updated daily. A full vote like the others. Breakage is reported and fixed in `https://github.com/DandelionSprout/adfilt/discussions/163`; search the repo's issues for the site when a parameter looks functional |
 | NU | `https://raw.githubusercontent.com/Smile4ever/Neat-URL/master/data/default-params-by-category.json` | Small, categorized |
 
 Vendor docs justify a click ID the lists don't carry yet: Simo Ahava's click identifier table (`https://www.simoahava.com/analytics/common-mistakes-click-identifiers/`) and each ad platform's conversion API docs.
