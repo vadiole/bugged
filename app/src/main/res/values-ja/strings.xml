@@ -57,8 +57,10 @@
     <string name="copy_sheet_step_2">「%1$s」をオンにします</string>
     <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
     <string name="copy_sheet_switch">%1$sを使用</string>
-    <!-- “Restricted setting” is the title of an Android dialog, "App info" is an Android settings screen. %1$s is the menu item "Allow restricted settings". Use Android's own wording in this language. -->
-    <string name="copy_sheet_restricted">設定で「制限付き設定」と表示された場合は、Bugged のアプリ情報を開き、3つの点をタップしてから「%1$s」をタップしてください。</string>
+    <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
+    <string name="copy_sheet_restricted">設定で「制限付き設定」と表示された場合は、%1$sを開き、3つの点をタップしてから「%2$s」をタップしてください。</string>
+    <!-- Name of the Android settings screen of a single app, shown as a link inside the sentence above. Use Android's own wording in this language. -->
+    <string name="copy_sheet_app_info">アプリ情報</string>
     <!-- Menu item on Android's App info screen. Use Android's own wording in this language. -->
     <string name="copy_sheet_allow">制限付き設定を許可</string>
     <string name="copy_sheet_action">設定を開く</string>

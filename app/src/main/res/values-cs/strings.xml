@@ -60,8 +60,10 @@
     <string name="copy_sheet_step_2">Zapněte přepínač %1$s</string>
     <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
     <string name="copy_sheet_switch">Používat aplikaci %1$s</string>
-    <!-- “Restricted setting” is the title of an Android dialog, "App info" is an Android settings screen. %1$s is the menu item "Allow restricted settings". Use Android's own wording in this language. -->
-    <string name="copy_sheet_restricted">Pokud Nastavení zobrazí „Omezené nastavení“, otevřete pro Bugged stránku O aplikaci, klepněte na tři tečky a pak na %1$s.</string>
+    <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
+    <string name="copy_sheet_restricted">Pokud Nastavení zobrazí „Omezené nastavení“, otevřete stránku %1$s, klepněte na tři tečky a pak na %2$s.</string>
+    <!-- Name of the Android settings screen of a single app, shown as a link inside the sentence above. Use Android's own wording in this language. -->
+    <string name="copy_sheet_app_info">O aplikaci</string>
     <!-- Menu item on Android's App info screen. Use Android's own wording in this language. -->
     <string name="copy_sheet_allow">Povolit omezená nastavení</string>
     <string name="copy_sheet_action">Otevřít Nastavení</string>

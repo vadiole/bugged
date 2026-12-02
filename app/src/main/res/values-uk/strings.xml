@@ -60,8 +60,10 @@
     <string name="copy_sheet_step_2">Увімкніть перемикач %1$s</string>
     <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
     <string name="copy_sheet_switch">Використовувати %1$s</string>
-    <!-- “Restricted setting” is the title of an Android dialog, "App info" is an Android settings screen. %1$s is the menu item "Allow restricted settings". Use Android's own wording in this language. -->
-    <string name="copy_sheet_restricted">Якщо в налаштуваннях з’явиться «Налаштування з обмеженнями», відкрийте для Bugged екран «Про додаток», натисніть три крапки, а потім %1$s.</string>
+    <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
+    <string name="copy_sheet_restricted">Якщо в налаштуваннях з’явиться «Налаштування з обмеженнями», відкрийте екран %1$s, натисніть три крапки, а потім %2$s.</string>
+    <!-- Name of the Android settings screen of a single app, shown as a link inside the sentence above. Use Android's own wording in this language. -->
+    <string name="copy_sheet_app_info">Про додаток</string>
     <!-- Menu item on Android's App info screen. Use Android's own wording in this language. -->
     <string name="copy_sheet_allow">Дозволити налаштування з обмеженнями</string>
     <string name="copy_sheet_action">Відкрити налаштування</string>

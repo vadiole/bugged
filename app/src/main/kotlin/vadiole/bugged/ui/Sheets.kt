@@ -12,6 +12,7 @@ import vadiole.bugged.R
 
 private fun Sheet.step(colors: Colors, number: Int, label: CharSequence) = LinearLayout(context).apply {
     orientation = LinearLayout.HORIZONTAL
+    isBaselineAligned = false
     val index = text(context, Type.bodySmall.emphasized(), colors.onPrimary).apply {
         text = String.format(resources.configuration.locales[0], "%d", number)
         gravity = Gravity.CENTER
@@ -45,7 +46,7 @@ class CopySheet(context: Context, host: Host) : Sheet(context, host.colors, R.st
         detail.addView(steps, linear(top = dp(16)))
         if (host.setup.restricted()) {
             val note = text(context, Type.bodySmall, colors.onSurfaceVariant)
-            note.text = context.withBold(R.string.copy_sheet_restricted, context.getString(R.string.copy_sheet_allow))
+            note.setTextWithLink(R.string.copy_sheet_restricted, context.getString(R.string.copy_sheet_app_info), context.getString(R.string.copy_sheet_allow), colors.primary) { host.openAppInfo() }
             detail.addView(note, linear(top = dp(12)))
         }
         actions(R.string.copy_sheet_action) { host.openAccessibility() }
@@ -58,7 +59,7 @@ class OpenSheet(context: Context, private val host: Host) : Sheet(context, host.
 
     init {
         header(R.drawable.ic_open_in_new, R.string.open_sheet_title, R.string.open_sheet_what, R.string.open_sheet_never)
-        change.setOnClickListener { browserMenu(it, host) { refresh() } }
+        change.setOnClickListener { browserMenu(it, host, colors.surfaceContainerHigh) { refresh() } }
         change.contentDescription = context.getString(R.string.change_browser)
         detail.addView(browserRow(label, change, colors.surfaceContainerHigh), linear(top = dp(20)))
         actions(R.string.open_sheet_action) { host.requestBrowser() }

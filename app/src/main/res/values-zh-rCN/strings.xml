@@ -57,8 +57,10 @@
     <string name="copy_sheet_step_2">开启%1$s开关</string>
     <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
     <string name="copy_sheet_switch">使用“%1$s”</string>
-    <!-- “Restricted setting” is the title of an Android dialog, "App info" is an Android settings screen. %1$s is the menu item "Allow restricted settings". Use Android's own wording in this language. -->
-    <string name="copy_sheet_restricted">如果“设置”中显示“受限制的设置”，请打开 Bugged 的“应用信息”，点按三个点图标，然后点按%1$s。</string>
+    <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
+    <string name="copy_sheet_restricted">如果“设置”中显示“受限制的设置”，请打开%1$s，点按三个点图标，然后点按%2$s。</string>
+    <!-- Name of the Android settings screen of a single app, shown as a link inside the sentence above. Use Android's own wording in this language. -->
+    <string name="copy_sheet_app_info">应用信息</string>
     <!-- Menu item on Android's App info screen. Use Android's own wording in this language. -->
     <string name="copy_sheet_allow">允许受限制的设置</string>
     <string name="copy_sheet_action">打开设置</string>

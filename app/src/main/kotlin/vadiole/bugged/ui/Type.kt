@@ -3,10 +3,15 @@ package vadiole.bugged.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
+import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
 import android.text.style.TypefaceSpan
 import android.util.TypedValue
 import android.view.View
@@ -84,4 +89,28 @@ fun Context.withBold(resource: Int, argument: String): CharSequence {
     val result = SpannableString(template.replace(token, argument))
     result.setSpan(TypefaceSpan(Typeface.create(Type.plain, 700, false)), at, at + argument.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     return result
+}
+
+fun TextView.setTextWithLink(resource: Int, link: String, bold: String, color: Int, onClick: () -> Unit) {
+    val result = SpannableStringBuilder(context.getString(resource))
+    var at = result.indexOf("%1\$s")
+    if (at >= 0) {
+        result.replace(at, at + 4, link)
+        result.setSpan(object : ClickableSpan() {
+            override fun onClick(widget: View) = onClick()
+
+            override fun updateDrawState(paint: TextPaint) {
+                paint.color = color
+                paint.isUnderlineText = true
+            }
+        }, at, at + link.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    at = result.indexOf("%2\$s")
+    if (at >= 0) {
+        result.replace(at, at + 4, bold)
+        result.setSpan(TypefaceSpan(Typeface.create(Type.plain, 700, false)), at, at + bold.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    text = result
+    movementMethod = LinkMovementMethod.getInstance()
+    highlightColor = Color.TRANSPARENT
 }

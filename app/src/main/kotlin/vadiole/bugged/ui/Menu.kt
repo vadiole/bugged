@@ -22,7 +22,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 // https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Menu.kt
-class Menu(private val anchor: View, private val colors: Colors, title: Int) {
+class Menu(private val anchor: View, private val colors: Colors, title: Int, container: Int) {
     private val context = anchor.context
     private val items = ArrayList<Item>()
     private var picked = false
@@ -41,7 +41,7 @@ class Menu(private val anchor: View, private val colors: Colors, title: Int) {
 
     private val card = ScrollView(context).apply {
         isVerticalScrollBarEnabled = false
-        background = RoundDrawable(colors.surfaceContainerLow, dp(CONTAINER_CORNER))
+        background = RoundDrawable(container, dp(CONTAINER_CORNER))
         elevation = dp(ELEVATION)
         clipToOutline = true
         alpha = 0f
@@ -133,7 +133,7 @@ class Menu(private val anchor: View, private val colors: Colors, title: Int) {
             fill.bottom = lerp(bottom, corner, fraction)
             mask.top = fill.top
             mask.bottom = fill.bottom
-            val shown = max(0f, fraction)
+            val shown = min(1f, max(0f, fraction))
             val params = check.layoutParams as ViewGroup.MarginLayoutParams
             params.width = (shown * dp(ICON)).roundToInt()
             params.marginEnd = (shown * dp(ICON_SPACING)).roundToInt()
@@ -292,10 +292,10 @@ class Menu(private val anchor: View, private val colors: Colors, title: Int) {
     }
 }
 
-fun browserMenu(anchor: View, host: Host, onPick: () -> Unit) {
+fun browserMenu(anchor: View, host: Host, container: Int, onPick: () -> Unit) {
     val all = host.browsers.all()
     val selected = host.browsers.selected(all)?.packageName
-    val menu = Menu(anchor, host.colors, R.string.browser_title)
+    val menu = Menu(anchor, host.colors, R.string.browser_title, container)
     for (browser in all) {
         menu.item(browser.label, browser.packageName == selected) {
             host.browsers.select(browser)

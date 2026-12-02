@@ -43,7 +43,7 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         val about = IconButton(context, colors, R.drawable.ic_info, R.string.about)
         about.setOnClickListener { host.go(Route.About) }
         bar = TopBar(context, colors, R.string.app_name, action = about, large = true)
-        open.onChange = { browserMenu(it, host) { refresh() } }
+        open.onChange = { browserMenu(it, host, mixColor(host.colors.primaryContainer, host.colors.surface, ROW_ALPHA / 255f)) { refresh() } }
         scroll.setOnScrollChangeListener { _, _, y, _, _ ->
             bar.lift(y > 0)
             bar.collapse(y >= headline.bottom)
@@ -137,7 +137,7 @@ class FeatureCard(
     private val browserRow = browserRow(
         browserLabel,
         change,
-        Color.argb(140, Color.red(colors.surface), Color.green(colors.surface), Color.blue(colors.surface)),
+        Color.argb(ROW_ALPHA, Color.red(colors.surface), Color.green(colors.surface), Color.blue(colors.surface)),
     )
     private val browser = Reveal(context, browserRow, dp(14))
     private var active: Boolean? = null
@@ -252,3 +252,5 @@ class FeatureCard(
 
     private fun rowShown() = missing || active == true && hasBrowser
 }
+
+private const val ROW_ALPHA = 140

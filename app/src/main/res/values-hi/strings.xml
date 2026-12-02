@@ -58,8 +58,10 @@
     <string name="copy_sheet_step_2">%1$s चालू करें</string>
     <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
     <string name="copy_sheet_switch">%1$s का इस्तेमाल करें</string>
-    <!-- “Restricted setting” is the title of an Android dialog, "App info" is an Android settings screen. %1$s is the menu item "Allow restricted settings". Use Android's own wording in this language. -->
-    <string name="copy_sheet_restricted">अगर सेटिंग में “इस सेटिंग पर पाबंदी लगाई गई है” दिखे, तो Bugged के लिए “ऐप्लिकेशन की जानकारी” खोलें, तीन बिंदुओं पर टैप करें, फिर %1$s पर टैप करें।</string>
+    <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
+    <string name="copy_sheet_restricted">अगर सेटिंग में “इस सेटिंग पर पाबंदी लगाई गई है” दिखे, तो %1$s खोलें, तीन बिंदुओं पर टैप करें, फिर %2$s पर टैप करें।</string>
+    <!-- Name of the Android settings screen of a single app, shown as a link inside the sentence above. Use Android's own wording in this language. -->
+    <string name="copy_sheet_app_info">ऐप्लिकेशन की जानकारी</string>
     <!-- Menu item on Android's App info screen. Use Android's own wording in this language. -->
     <string name="copy_sheet_allow">पाबंदी वाली सेटिंग को अनुमति दें</string>
     <string name="copy_sheet_action">सेटिंग खोलें</string>

@@ -58,8 +58,10 @@
     <string name="copy_sheet_step_2">Zet %1$s aan</string>
     <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
     <string name="copy_sheet_switch">%1$s gebruiken</string>
-    <!-- “Restricted setting” is the title of an Android dialog, "App info" is an Android settings screen. %1$s is the menu item "Allow restricted settings". Use Android's own wording in this language. -->
-    <string name="copy_sheet_restricted">Als Instellingen “Beperkte instelling” toont, open je de App-info van Bugged, tik je op de 3 puntjes en dan op %1$s.</string>
+    <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
+    <string name="copy_sheet_restricted">Als Instellingen “Beperkte instelling” toont, open je %1$s, tik je op de 3 puntjes en dan op %2$s.</string>
+    <!-- Name of the Android settings screen of a single app, shown as a link inside the sentence above. Use Android's own wording in this language. -->
+    <string name="copy_sheet_app_info">App-info</string>
     <!-- Menu item on Android's App info screen. Use Android's own wording in this language. -->
     <string name="copy_sheet_allow">Beperkte instellingen toestaan</string>
     <string name="copy_sheet_action">Instellingen openen</string>
