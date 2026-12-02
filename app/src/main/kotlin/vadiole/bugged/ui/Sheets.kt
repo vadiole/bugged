@@ -38,7 +38,7 @@ private fun Sheet.steps(colors: Colors) = LinearLayout(context).apply {
 class CopySheet(context: Context, host: Host) : Sheet(context, host.colors, R.string.copy_sheet_title) {
     init {
         header(R.drawable.ic_content_copy, R.string.copy_sheet_title, R.string.copy_sheet_what, R.string.copy_sheet_access)
-        val name = context.getString(R.string.app_name)
+        val name = context.getString(R.string.app_title)
         val steps = steps(colors).apply {
             addView(step(colors, 1, context.withBold(R.string.copy_sheet_step_1, name)), linear())
             addView(step(colors, 2, context.withBold(R.string.copy_sheet_step_2, context.getString(R.string.copy_sheet_switch, name))), linear(top = dp(8)))
