@@ -18,9 +18,9 @@ class ShareActivity : Activity() {
         if (resumed) finish() else resumed = true
     }
 
-    override fun onStop() {
-        super.onStop()
-        if (!isChangingConfigurations) finish()
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        setResult(resultCode)
+        finish()
     }
 
     private fun forward(): Boolean {
@@ -36,8 +36,7 @@ class ShareActivity : Activity() {
             }
             val chooser = Intent.createChooser(send, null)
                 .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(componentName))
-                .addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
-            startActivity(chooser)
+            startActivityForResult(chooser, 0)
             if (links > 0) App.instance.setup.count(links)
             return true
         } catch (_: RuntimeException) {
