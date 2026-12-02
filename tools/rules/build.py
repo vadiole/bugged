@@ -30,7 +30,7 @@ HOSTS = {
     'twitter.com': 's t a ref_src ref_url cxt cn',
     'facebook.com': 'mibextid rdid sfnsn __tn__ __cft__[0] __xts__[0] paipv fref hc_ref hc_location referral_story_type ref',
     'messenger.com': 'mibextid rdid sfnsn',
-    'instagram.com': 'igsh igshid ig_rid ig_mid cplk dlrf exln igsi mdxt obrf psln rpxt srtk stkn vrfl xtok click_source ndid',
+    'instagram.com': 'igsh igshid ig_rid ig_mid cplk dlrf exln igsi mdxt obrf psln rpxt srtk stkn vrfl xtok cnvx lqvp click_source ndid',
     'threads.com': 'xmt',
     'threads.net': 'xmt',
     'tiktok.com': '_d _r _t checksum embed_source is_from_webapp is_copy_url preview_pb refer referer_url referer_video_id sec_uid sec_user_id sender_device share_app_id share_author_id share_item_id share_link_id source timestamp tt_from u_code user_id web_id',
