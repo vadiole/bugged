@@ -284,22 +284,6 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".open.Mullvad"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_browser"
-            android:label="@string/browser_mullvad"
-            android:targetActivity=".OpenActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
             android:name=".open.Cromite"
             android:enabled="false"
             android:exported="true"
@@ -538,6 +522,14 @@
                 <data android:scheme="https" />
             </intent-filter>
         </activity-alias>
+
+        <receiver
+            android:name=".UpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <service
             android:name=".ClipboardService"

@@ -16,7 +16,6 @@
     <string name="browser_fennec" translatable="false">Fennec</string>
     <string name="browser_ironfox" translatable="false">IronFox</string>
     <string name="browser_tor" translatable="false">Tor</string>
-    <string name="browser_mullvad" translatable="false">Mullvad</string>
     <string name="browser_cromite" translatable="false">Cromite</string>
     <string name="browser_vanadium" translatable="false">Vanadium</string>
     <string name="browser_kiwi" translatable="false">Kiwi</string>

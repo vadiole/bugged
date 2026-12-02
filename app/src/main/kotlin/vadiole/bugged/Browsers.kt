@@ -12,6 +12,7 @@ class Browsers(private val context: Context) {
     private val preferences = context.getSharedPreferences("browsers", Context.MODE_PRIVATE)
 
     private var cached: List<Browser>? = null
+    private var named: String? = null
 
     fun invalidate() {
         cached = null
@@ -88,12 +89,13 @@ class Browsers(private val context: Context) {
             if (ALIASES[index] == browser) wanted = ALIASES[index + 1]
             index += 2
         }
+        if (wanted == named) return
+        named = wanted
         setAlias(manager, wanted, true)
         if (wanted != ALIAS_DEFAULT) setAlias(manager, ALIAS_DEFAULT, false)
         index = 1
         while (index < ALIASES.size) {
-            val alias = ALIASES[index]
-            if (alias != wanted && (index == 1 || alias != ALIASES[index - 2])) setAlias(manager, alias, false)
+            if (ALIASES[index] != wanted) setAlias(manager, ALIASES[index], false)
             index += 2
         }
     }
@@ -139,7 +141,6 @@ class Browsers(private val context: Context) {
             "org.mozilla.fennec_fdroid", "Fennec",
             "org.ironfoxoss.ironfox", "IronFox",
             "org.torproject.torbrowser", "Tor",
-            "net.mullvad.mullvadbrowser", "Mullvad",
             "org.cromite.cromite", "Cromite",
             "app.vanadium.browser", "Vanadium",
             "com.kiwibrowser.browser", "Kiwi",
