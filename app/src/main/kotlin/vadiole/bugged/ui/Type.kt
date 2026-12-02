@@ -3,13 +3,13 @@ package vadiole.bugged.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.TextPaint
+import android.text.TextUtils
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.text.style.TypefaceSpan
@@ -93,7 +93,7 @@ fun Context.withBold(resource: Int, argument: String): CharSequence {
 
 fun TextView.setTextWithLink(resource: Int, link: String, bold: String, color: Int, onClick: () -> Unit) {
     val result = SpannableStringBuilder(context.getString(resource))
-    var at = result.indexOf("%1\$s")
+    var at = TextUtils.indexOf(result, "%1\$s")
     if (at >= 0) {
         result.replace(at, at + 4, link)
         result.setSpan(object : ClickableSpan() {
@@ -105,12 +105,12 @@ fun TextView.setTextWithLink(resource: Int, link: String, bold: String, color: I
             }
         }, at, at + link.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }
-    at = result.indexOf("%2\$s")
+    at = TextUtils.indexOf(result, "%2\$s")
     if (at >= 0) {
         result.replace(at, at + 4, bold)
         result.setSpan(TypefaceSpan(Typeface.create(Type.plain, 700, false)), at, at + bold.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }
     text = result
     movementMethod = LinkMovementMethod.getInstance()
-    highlightColor = Color.TRANSPARENT
+    highlightColor = (color and 0xFFFFFF) or 0x1F000000
 }
