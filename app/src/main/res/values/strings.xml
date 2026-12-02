@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Bugged</string>
+    <string name="app_title">Bugged: Offline URL Cleaner</string>
     <string name="browser_web" translatable="false">Web</string>
     <string name="browser_chrome" translatable="false">Chrome</string>
     <string name="browser_firefox" translatable="false">Firefox</string>

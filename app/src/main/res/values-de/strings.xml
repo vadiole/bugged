@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_title">Bugged: Offline-URL-Cleaner</string>
     <!-- Accessibility label of the dimmed area behind a bottom sheet. Tapping it closes the sheet. -->
     <string name="close">Schließen</string>
     <!-- Accessibility label of the back arrow in the top bar. -->
