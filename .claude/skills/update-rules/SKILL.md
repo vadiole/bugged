@@ -5,14 +5,17 @@ description: Refresh Bugged's link cleaning rules from the maintained tracker li
 
 Goal: `rules.txt` and `redirects.txt` match what the maintained lists and vendor docs agree on today, and every case passes. A false positive breaks someone's link, which is worse than a missed tracker: when unsure, leave the parameter in.
 
-The curated source is `tools/rules/build.py` (global list, host dict, country domains) and `tools/rules/redirects.base`. `app/src/main/assets/rules.txt` and `redirects.txt` are generated from them; edit the source, never the assets.
+The curated source is `tools/rules/build.py` (global list, host dict, country domains), `tools/rules/redirects.base` and `tools/rules/rejected.txt` (host parameters decided against). `app/src/main/assets/rules.txt` and `redirects.txt` are generated from them; edit the source, never the assets.
 
 ## Steps
 
 1. Fetch every source in the table with `curl -sSL`, each into its own directory under the scratchpad. Check that each still has recent commits: `gh api 'repos/<owner>/<repo>/commits?per_page=1' --jq '.[0].commit.committer.date'`. A moved file is found with `gh api 'repos/<owner>/<repo>/git/trees/master?recursive=1'`. Quote every URL and wildcard, because zsh globs `?` and `*`.
 2. Normalize: `python3 tools/rules/extract.py <srcdir> <facts.tsv>`. It writes `source, host, param, scope` facts and ClearURLs redirections to `<facts.tsv>.redirects`. When a source changed format, fix `extract.py` first.
-3. Find newcomers. Count families per global param in the facts and compare with the current `*` line. Search the web for click IDs and share parameters introduced in the last year, and for referrer parameters added by AI chat apps and new social apps.
-4. Decide each candidate with `python3 tools/rules/q.py <facts.tsv> param <names...>` and `... host <hosts...>`, using the rules below. Done when every candidate is either added with its evidence or rejected with a reason.
+3. Find newcomers.
+   - Global: count families per global param in the facts and compare with the current `*` line.
+   - Hosts: `python3 tools/rules/gaps.py <facts.tsv> app/src/main/assets/rules.txt` prints every host parameter the lists agree on that Bugged neither cleans nor has rejected: two families for a host that has a line, three for a host without one (`all` as a third argument lowers that to two).
+   - Web: search for click IDs and share parameters introduced in the last year, and for referrer parameters added by AI chat apps and new social apps.
+4. Decide each candidate with `python3 tools/rules/q.py <facts.tsv> param <names...>` and `... host <hosts...>`, using the rules below. A rejected host parameter goes into `tools/rules/rejected.txt` as `host param reason`, where the reason says what the parameter does on that site. Done when every candidate is added with its evidence or rejected with a reason, and `gaps.py` prints nothing after step 6.
 5. Edit `build.py` and `redirects.base`. Add a line to `app/src/test/resources/cases.txt` (`dirty clean`, one space) for every new host and every new trap, including links that must stay unchanged.
 6. Regenerate and check:
    ```
@@ -47,6 +50,7 @@ Vendor docs justify a click ID the lists don't carry yet: Simo Ahava's click ide
 - **`*` line**: the name is distinctive (a vendor prefix or a click-ID shape) and is global in three families, or in two plus vendor docs. Short or generic names (`t`, `s`, `si`, `ref`, `source`, `id`, `share`) are host lines only.
 - **Host line**: two families on that host, or one family plus a confirmed share or tracking meaning. First check what the parameter does on that site.
 - **Prefix wildcard**: only for a vendor-specific prefix (`utm_*`, `mtm_*`, `pf_rd_*`). `pk_*`, `ga_*` and `itm_*` stay rejected; list the individual names.
+- **Rotating share tag**: a site that keeps renaming its share parameter gets the token `:tag4` on its host line. The cleaner then strips any parameter there whose name is four lowercase letters and whose value is 14 to 20 base64 characters with an uppercase letter, plus optional `=` padding. Instagram is the only such site (https://github.com/AdguardTeam/AdguardFilters/issues/244642). Names seen in the wild still go on the line, and the line gets unchanged cases for the site's real four-letter parameters (`next`, `type`, `code`, `page`).
 - **Affiliate parameters** are removed, as Brave and AdGuard do.
 - **Redirect wrapper**: the parameter holds a plain or percent-encoded URL. Base64 payloads and short links that need a network lookup are out of scope.
 - **Redirect wrapper outside a parameter**: a line in `redirects.base` may name a token instead of a parameter. `:query` means the whole query is the destination (`href.li/?https://…`). `:segment` means one path segment after the prefix is the encoded destination (`awstrack.me/L0/<url>/…`); `:segment-https` and `:segment-http` are the same for a segment without a scheme. `:rest` means everything after the prefix, from the first `http`, is the destination; `:rest-https` is the same for a path without a scheme (AMP caches). Every new token line gets a case that unwraps and a case that must stay unchanged.
@@ -54,7 +58,7 @@ Vendor docs justify a click ID the lists don't carry yet: Simo Ahava's click ide
 
 ## Traps
 
-- A path-scoped rule in AG or UBO looks like a host rule when you grep the host: YouTube `si` is listed there only for `/shorts/`, `/live/` and `/@`. Bugged strips it on all of youtube.com, as Brave does.
+- AG and UBO scope a rule to a path or a short-link host where Brave covers the whole site: YouTube `si` is listed there only for `/shorts/`, `/live/` and `/@`, and `is` only for `youtu.be`. Bugged has no path scope, so a share parameter goes on every host of the site, as Brave does: `youtube.com`, `youtu.be` and `youtube-nocookie.com`.
 - Value-conditional rules (`__s` with a value pattern, `source=googleps`) can't be expressed; skip them.
 - `google.com` also covers docs, maps, play and accounts, so generic names (`source`, `client`, `sa`, `usp`, `entry`, `udm`) stay.
 - Functional parameters that lists strip anyway: YouTube `t`, `v`, `list`, `index`; Amazon `th`, `psc`, `smid` and search filters (`k`, `rh`, `keywords`, `rnid`); NYT `unlocked_article_code`; Xiaohongshu `xsec_token`; eBay `epid`; Reddit `context`; Spotify `context`; Instagram `img_index`. Each has an unchanged case in `cases.txt`.
