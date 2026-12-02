@@ -3,6 +3,7 @@ Bugged: an open source Android app that removes trackers from links. It works of
 Main features:
 - Cleans a link in the clipboard right after it is copied, through an accessibility service.
 - Cleans a link opened from another app: Bugged is the default browser and forwards the clean link to the browser picked in the app.
+- Cleans a link shared from another app: Bugged is a target in the sharesheet, and `ShareActivity` reopens the sharesheet with the clean text and without Bugged. It stays alive under that sheet so a shared file's URI grant outlives the pick.
 - Counts cleaned links on the device and shows the number on Home.
 
 ## Project
