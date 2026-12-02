@@ -316,22 +316,6 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".open.Kiwi"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_browser"
-            android:label="@string/browser_kiwi"
-            android:targetActivity=".OpenActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
             android:name=".open.Ecosia"
             android:enabled="false"
             android:exported="true"

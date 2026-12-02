@@ -18,7 +18,6 @@
     <string name="browser_tor" translatable="false">Tor</string>
     <string name="browser_cromite" translatable="false">Cromite</string>
     <string name="browser_vanadium" translatable="false">Vanadium</string>
-    <string name="browser_kiwi" translatable="false">Kiwi</string>
     <string name="browser_ecosia" translatable="false">Ecosia</string>
     <string name="browser_startpage" translatable="false">Startpage</string>
     <string name="browser_via" translatable="false">Via</string>

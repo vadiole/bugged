@@ -143,7 +143,6 @@ class Browsers(private val context: Context) {
             "org.torproject.torbrowser", "Tor",
             "org.cromite.cromite", "Cromite",
             "app.vanadium.browser", "Vanadium",
-            "com.kiwibrowser.browser", "Kiwi",
             "com.ecosia.android", "Ecosia",
             "com.startpage.app", "Startpage",
             "mark.via.gp", "Via",
