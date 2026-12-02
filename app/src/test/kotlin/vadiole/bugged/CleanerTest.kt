@@ -42,6 +42,7 @@ class CleanerTest {
         val pairs = listOf(
             "请看https://example.com/?utm_source=wechat。谢谢" to "请看https://example.com/。谢谢",
             "见（https://example.com/a?fbclid=1）好" to "见（https://example.com/a）好",
+            "看https://www.instagram.com/reel/X/?zqwk=cTQ2bXJja2o2OGpd谢谢" to "看https://www.instagram.com/reel/X/ 谢谢",
             "«https://example.com/?utm_source=tg» сегодня" to "«https://example.com/» сегодня",
             "“https://example.com/?fbclid=1”" to "“https://example.com/”",
             "‘https://example.com/?fbclid=1’" to "‘https://example.com/’",

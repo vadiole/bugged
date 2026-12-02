@@ -59,6 +59,10 @@ https://www.instagram.com/p/C1a2b3c4d5e/?zqwk= https://www.instagram.com/p/C1a2b
 https://www.instagram.com/explore/search/?type=accountsandplaces https://www.instagram.com/explore/search/?type=accountsandplaces
 https://www.instagram.com/oauth/authorize?code=AQBx7rT9kLmN2pQwErTyUiOpAsDfGhJkLzXcVbNm https://www.instagram.com/oauth/authorize?code=AQBx7rT9kLmN2pQwErTyUiOpAsDfGhJkLzXcVbNm
 https://www.instagram.com/p/C1a2b3c4d5e/?page=cTQ2bXJja2o2 https://www.instagram.com/p/C1a2b3c4d5e/?page=cTQ2bXJja2o2
+https://www.instagram.com/accounts/login/?code=AbCdEfGh12345678 https://www.instagram.com/accounts/login/?code=AbCdEfGh12345678
+https://www.instagram.com/p/C1a2b3c4d5e/?hash=Ab12Cd34Ef56Gh78 https://www.instagram.com/p/C1a2b3c4d5e/?hash=Ab12Cd34Ef56Gh78
+https://www.instagram.com/p/C1a2b3c4d5e/?user=JohnSmithAccount1 https://www.instagram.com/p/C1a2b3c4d5e/?user=JohnSmithAccount1
+https://www.instagram.com/p/C1a2b3c4d5e/?lang=AbCdEfGhIjKlMnOp https://www.instagram.com/p/C1a2b3c4d5e/?lang=AbCdEfGhIjKlMnOp
 https://www.example.com/reel/DeOPRnZhCDj/?zqwk=cTQ2bXJja2o2OGpd https://www.example.com/reel/DeOPRnZhCDj/?zqwk=cTQ2bXJja2o2OGpd
 https://www.threads.com/@zuck/post/C8abcDEF?xmt=AQGzAbCdEf https://www.threads.com/@zuck/post/C8abcDEF
 https://www.threads.net/@zuck/post/C8abcDEF?xmt=AQGz&slof=1 https://www.threads.net/@zuck/post/C8abcDEF?slof=1
