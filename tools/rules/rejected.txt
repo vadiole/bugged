@@ -1,0 +1,10 @@
+# host param reason
+amazon th functional: picks the product variant
+amazon keywords functional: the search query
+amazon field-lbr_brands_browse-bin functional: the brand filter of a search
+ebay epid functional: picks the catalog product
+ebay _skw functional: the search query
+google source generic: the host also covers docs, maps, play and accounts
+google.com source generic: the host also covers docs, maps, play and accounts
+myaccount.google.com source generic: the host also covers docs, maps, play and accounts
+google sa generic: the host also covers docs, maps, play and accounts
