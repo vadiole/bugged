@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_title">Bugged: limpar URL offline</string>
     <!-- First screen. Headline, also the app's slogan. -->
     <string name="welcome_title">Limpe seus links</string>
     <string name="welcome_body">Muitos links carregam um rastreador que conta aos sites quem os compartilhou e em que você tocou. O Bugged protege sua privacidade removendo esse rastreador. O link abre a mesma página.</string>

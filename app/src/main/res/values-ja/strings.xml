@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_title">Bugged：オフライン URL クリーナー</string>
     <!-- Accessibility label of the dimmed area behind a bottom sheet. Tapping it closes the sheet. -->
     <string name="close">閉じる</string>
     <!-- Accessibility label of the back arrow in the top bar. -->

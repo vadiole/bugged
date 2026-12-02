@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Bugged</string>
+    <!-- Name of the app in Android settings: the default browser picker, App info and Accessibility. Same as the store title. -->
+    <string name="app_title">Bugged: Offline URL Cleaner</string>
     <string name="browser_web" translatable="false">Web</string>
     <string name="browser_chrome" translatable="false">Chrome</string>
     <string name="browser_firefox" translatable="false">Firefox</string>
@@ -84,11 +86,11 @@
     <!-- "Accessibility" is the name of the Android settings section. -->
     <string name="copy_sheet_what">Bugged uses Accessibility to detect links you copy, so it can clean them when a tracking tag is present.</string>
     <string name="copy_sheet_access">The app only looks at Copy buttons you tap and the text you copy. It never reads anything else on your screen.</string>
-    <!-- Step 1. "Settings" is the Android Settings app. %1$s is the app name, Bugged. -->
+    <!-- Step 1. "Settings" is the Android Settings app. %1$s is the name of the app's entry in Accessibility settings, "Bugged: Offline URL Cleaner". -->
     <string name="copy_sheet_step_1">In Settings, tap %1$s</string>
-    <!-- Step 2. %1$s is the label of the switch in Android's Accessibility settings, "Use Bugged". -->
+    <!-- Step 2. %1$s is the label of the switch in Android's Accessibility settings, "Use Bugged: Offline URL Cleaner". -->
     <string name="copy_sheet_step_2">Turn on %1$s</string>
-    <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the app name. -->
+    <!-- Label of the switch in Android's Accessibility settings. Use Android's own wording in this language. %1$s is the name of the app's entry there. -->
     <string name="copy_sheet_switch">Use %1$s</string>
     <!-- “Restricted setting” is the title of an Android dialog. %1$s is the settings screen "App info", shown as a link, %2$s the menu item "Allow restricted settings". Use Android's own wording for all three in this language. -->
     <string name="copy_sheet_restricted">If Settings says “Restricted setting”, open %1$s, tap the 3 dots, then %2$s.</string>
