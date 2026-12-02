@@ -47,7 +47,8 @@
             android:name=".open.Default"
             android:enabled="true"
             android:exported="true"
-            android:label="@string/app_name"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_web"
             android:targetActivity=".OpenActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -62,6 +63,7 @@
             android:name=".open.Chrome"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_chrome"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -77,6 +79,7 @@
             android:name=".open.Firefox"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_firefox"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -92,6 +95,7 @@
             android:name=".open.Brave"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_brave"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -107,6 +111,7 @@
             android:name=".open.Edge"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_edge"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -122,6 +127,7 @@
             android:name=".open.Samsung"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_samsung"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -137,6 +143,7 @@
             android:name=".open.Opera"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_opera"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -152,6 +159,7 @@
             android:name=".open.DuckDuckGo"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_duckduckgo"
             android:targetActivity=".OpenActivity">
             <intent-filter>
@@ -167,7 +175,360 @@
             android:name=".open.Vivaldi"
             android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_browser"
             android:label="@string/browser_vivaldi"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Waterfox"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_waterfox"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.FirefoxFocus"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_firefox_focus"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.FirefoxKlar"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_firefox_klar"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Fennec"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_fennec"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.IronFox"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_ironfox"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Tor"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_tor"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Mullvad"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_mullvad"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Cromite"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_cromite"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Vanadium"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_vanadium"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Kiwi"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_kiwi"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Ecosia"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_ecosia"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Startpage"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_startpage"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Via"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_via"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.OperaMini"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_opera_mini"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.OperaGX"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_opera_gx"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Yandex"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_yandex"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Mi"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_mi"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.UC"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_uc"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Whale"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_whale"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Aloha"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_aloha"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Comet"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_comet"
+            android:targetActivity=".OpenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".open.Arc"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_browser"
+            android:label="@string/browser_arc"
             android:targetActivity=".OpenActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

@@ -92,7 +92,8 @@ class Browsers(private val context: Context) {
         if (wanted != ALIAS_DEFAULT) setAlias(manager, ALIAS_DEFAULT, false)
         index = 1
         while (index < ALIASES.size) {
-            if (ALIASES[index] != wanted) setAlias(manager, ALIASES[index], false)
+            val alias = ALIASES[index]
+            if (alias != wanted && (index == 1 || alias != ALIASES[index - 2])) setAlias(manager, alias, false)
             index += 2
         }
     }
@@ -112,13 +113,49 @@ class Browsers(private val context: Context) {
         const val ALIAS_DEFAULT = "Default"
         val ALIASES = arrayOf(
             "com.android.chrome", "Chrome",
+            "com.chrome.beta", "Chrome",
+            "com.chrome.dev", "Chrome",
+            "com.chrome.canary", "Chrome",
             "org.mozilla.firefox", "Firefox",
+            "org.mozilla.firefox_beta", "Firefox",
+            "org.mozilla.fenix", "Firefox",
             "com.brave.browser", "Brave",
+            "com.brave.browser_beta", "Brave",
+            "com.brave.browser_nightly", "Brave",
             "com.microsoft.emmx", "Edge",
+            "com.microsoft.emmx.beta", "Edge",
+            "com.microsoft.emmx.dev", "Edge",
+            "com.microsoft.emmx.canary", "Edge",
             "com.sec.android.app.sbrowser", "Samsung",
+            "com.sec.android.app.sbrowser.beta", "Samsung",
             "com.opera.browser", "Opera",
+            "com.opera.browser.beta", "Opera",
             "com.duckduckgo.mobile.android", "DuckDuckGo",
             "com.vivaldi.browser", "Vivaldi",
+            "com.vivaldi.browser.snapshot", "Vivaldi",
+            "net.waterfox.android.release", "Waterfox",
+            "org.mozilla.focus", "FirefoxFocus",
+            "org.mozilla.klar", "FirefoxKlar",
+            "org.mozilla.fennec_fdroid", "Fennec",
+            "org.ironfoxoss.ironfox", "IronFox",
+            "org.torproject.torbrowser", "Tor",
+            "net.mullvad.mullvadbrowser", "Mullvad",
+            "org.cromite.cromite", "Cromite",
+            "app.vanadium.browser", "Vanadium",
+            "com.kiwibrowser.browser", "Kiwi",
+            "com.ecosia.android", "Ecosia",
+            "com.startpage.app", "Startpage",
+            "mark.via.gp", "Via",
+            "com.opera.mini.native", "OperaMini",
+            "com.opera.gx", "OperaGX",
+            "com.yandex.browser", "Yandex",
+            "ru.yandex.searchplugin", "Yandex",
+            "com.mi.globalbrowser", "Mi",
+            "com.UCMobile.intl", "UC",
+            "com.naver.whale", "Whale",
+            "com.aloha.browser", "Aloha",
+            "ai.perplexity.comet", "Comet",
+            "company.thebrowser.arc", "Arc",
         )
     }
 }

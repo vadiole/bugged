@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Bugged</string>
+    <string name="browser_web" translatable="false">Web</string>
     <string name="browser_chrome" translatable="false">Chrome</string>
     <string name="browser_firefox" translatable="false">Firefox</string>
     <string name="browser_brave" translatable="false">Brave</string>
@@ -9,6 +10,28 @@
     <string name="browser_opera" translatable="false">Opera</string>
     <string name="browser_duckduckgo" translatable="false">DuckDuckGo</string>
     <string name="browser_vivaldi" translatable="false">Vivaldi</string>
+    <string name="browser_waterfox" translatable="false">Waterfox</string>
+    <string name="browser_firefox_focus" translatable="false">Firefox Focus</string>
+    <string name="browser_firefox_klar" translatable="false">Firefox Klar</string>
+    <string name="browser_fennec" translatable="false">Fennec</string>
+    <string name="browser_ironfox" translatable="false">IronFox</string>
+    <string name="browser_tor" translatable="false">Tor</string>
+    <string name="browser_mullvad" translatable="false">Mullvad</string>
+    <string name="browser_cromite" translatable="false">Cromite</string>
+    <string name="browser_vanadium" translatable="false">Vanadium</string>
+    <string name="browser_kiwi" translatable="false">Kiwi</string>
+    <string name="browser_ecosia" translatable="false">Ecosia</string>
+    <string name="browser_startpage" translatable="false">Startpage</string>
+    <string name="browser_via" translatable="false">Via</string>
+    <string name="browser_opera_mini" translatable="false">Opera Mini</string>
+    <string name="browser_opera_gx" translatable="false">Opera GX</string>
+    <string name="browser_yandex" translatable="false">Yandex</string>
+    <string name="browser_mi" translatable="false">Mi</string>
+    <string name="browser_uc" translatable="false">UC</string>
+    <string name="browser_whale" translatable="false">Whale</string>
+    <string name="browser_aloha" translatable="false">Aloha</string>
+    <string name="browser_comet" translatable="false">Comet</string>
+    <string name="browser_arc" translatable="false">Arc Search</string>
 
     <!-- Accessibility label of the dimmed area behind a bottom sheet. Tapping it closes the sheet. -->
     <string name="close">Close</string>
