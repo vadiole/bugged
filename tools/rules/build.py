@@ -24,7 +24,7 @@ adjust_tracker adjust_tracker_limit adjust_campaign adjust_adgroup adjust_creati
 irgwc admitad_uid elq elqtrackid elqaid elqat elqcampaignid"""
 
 HOSTS = {
-    'youtube.com': 'si pp feature ab_channel source_ve_path',
+    'youtube.com': 'si is pp feature ab_channel source_ve_path',
     'youtu.be': 'si is feature',
     'x.com': 's t ref_src ref_url cxt cn',
     'twitter.com': 's t ref_src ref_url cxt cn',
@@ -59,7 +59,7 @@ HOSTS = {
     'shein.com': 'ici src_identifier src_module src_tab_page_id',
     'bilibili.com': 'vd_source spm_id_from share_source share_medium share_plat share_session_id share_tag share_from buvid msource plat_id seid unique_k up_id timestamp bbid is_story_h5 from_source refer_from from_spmid spmid',
     'xiaohongshu.com': 'xhsshare share_id app_platform app_version apptime appuid share_from_user_hidden share_channel author_share ignoreengage shareredid',
-    'youtube-nocookie.com': 'si',
+    'youtube-nocookie.com': 'si is',
     'fb.watch': 'mibextid',
     'maps.app.goo.gl': 'g_st',
     'airbnb.com': 'unique_share_id viralityentrypoint source_impression_id',

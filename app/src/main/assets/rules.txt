@@ -319,6 +319,6 @@ x.com s t ref_src ref_url cxt cn
 xiaohongshu.com xhsshare share_id app_platform app_version apptime appuid share_from_user_hidden share_channel author_share ignoreengage shareredid
 yahoo.com ncid
 youtu.be si is feature
-youtube-nocookie.com si
-youtube.com si pp feature ab_channel source_ve_path
+youtube-nocookie.com si is
+youtube.com si is pp feature ab_channel source_ve_path
 zhihu.com share_code
