@@ -275,7 +275,7 @@ humblebundle.com partner hmb_campaign hmb_medium hmb_source
 imdb.com ref_ pf_rd_*
 indeed.com from
 indianexpress.com ref
-instagram.com igsh igshid ig_rid ig_mid cplk dlrf exln igsi mdxt obrf psln rpxt srtk stkn vrfl xtok cnvx lqvp click_source ndid
+instagram.com igsh igshid ig_rid ig_mid cplk dlrf exln igsi mdxt obrf psln rpxt srtk stkn vrfl xtok cnvx lqvp :tag4 click_source ndid
 kickstarter.com ref
 linkedin.com trk trkinfo trackingid trackingcode refid lipi original_referer originalreferer rcm ebp mcid
 makemytrip.com cmp s_kwcid ef_id

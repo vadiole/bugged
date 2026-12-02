@@ -151,7 +151,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
             last = false
             if (pair.isEmpty()) continue
             val name = decode(pair.substringBefore('=')).lowercase()
-            if (tracked(name, lines)) {
+            if (tracked(name, lines) || rotating(name, pair, lines)) {
                 removed = true
                 last = true
             } else {
@@ -221,6 +221,28 @@ class Cleaner(private val rules: String, private val redirects: String) {
     private fun tracked(name: String, lines: IntArray): Boolean {
         if (name in exact || prefixes.any { name.length > it.length && name.startsWith(it) }) return true
         return lines.any { listed(it, name) }
+    }
+
+    private fun rotating(name: String, pair: String, lines: IntArray): Boolean {
+        if (name.length != 4 || lines.none { listed(it, ROTATING) }) return false
+        for (char in name) if (char < 'a' || char > 'z') return false
+        var end = pair.length
+        while (true) {
+            if (pair[end - 1] == '=') end-- else if (pair.regionMatches(end - 3, "%3D", 0, 3, ignoreCase = true)) end -= 3 else break
+        }
+        val start = pair.indexOf('=') + 1
+        if (start == 0 || end - start < ROTATING_MIN || end - start > ROTATING_MAX) return false
+        var upper = false
+        var other = false
+        for (at in start until end) {
+            val char = pair[at]
+            when {
+                char in 'A'..'Z' -> upper = true
+                char in 'a'..'z' || char in '0'..'9' -> other = true
+                char != '-' && char != '_' -> return false
+            }
+        }
+        return upper && other
     }
 
     private fun listed(line: Int, name: String): Boolean {
@@ -519,6 +541,9 @@ class Cleaner(private val rules: String, private val redirects: String) {
     private companion object {
         val NONE = IntArray(0)
         const val MAX_DEPTH = 5
+        const val ROTATING = ":tag4"
+        const val ROTATING_MIN = 14
+        const val ROTATING_MAX = 20
         const val MAX_HOST = 253
         const val UNSPACED = 0x0E00
         const val HELD = 0xE000
