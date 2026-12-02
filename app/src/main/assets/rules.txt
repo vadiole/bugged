@@ -310,12 +310,12 @@ tmall.com spm scm utparam pvid ali_trackid ali_refid
 tokopedia.com extparam
 tumblr.com source
 twitch.tv tt_medium tt_content
-twitter.com s t ref_src ref_url cxt cn
+twitter.com s t a ref_src ref_url cxt cn
 walmart.com ath* wmlspartner affiliates_ad_id veh
 washingtonpost.com itid
 wikipedia.org wprov
 wsj.com reflink
-x.com s t ref_src ref_url cxt cn
+x.com s t a ref_src ref_url cxt cn
 xiaohongshu.com xhsshare share_id app_platform app_version apptime appuid share_from_user_hidden share_channel author_share ignoreengage shareredid
 yahoo.com ncid
 youtu.be si is feature

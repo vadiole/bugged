@@ -41,6 +41,9 @@ https://youtube.com/shorts/abcDEF12345?is=ZXlKaGJHY2lPaUpJVXpJMU5pSjk https://yo
 https://music.youtube.com/watch?v=abc123&is=ZXlKaGJHY2lPaUpJVXpJMU5pSjk&t=5 https://music.youtube.com/watch?v=abc123&t=5
 https://www.youtube.com/shorts/abcDEF12345?si=qwerty https://www.youtube.com/shorts/abcDEF12345
 https://x.com/jack/status/20?s=20&t=Ab12Cd34Ef56Gh78 https://x.com/jack/status/20
+https://x.com/jack/status/20?a=17 https://x.com/jack/status/20
+https://x.com/jack/status/20?s=46&a=Ab12Cd34 https://x.com/jack/status/20
+https://twitter.com/jack/status/20?a=17 https://twitter.com/jack/status/20
 https://twitter.com/jack/status/20?ref_src=twsrc%5Etfw&ref_url=https%3A%2F%2Fexample.com https://twitter.com/jack/status/20
 https://x.com/search?q=kotlin&src=typed_query&f=live https://x.com/search?q=kotlin&src=typed_query&f=live
 https://www.instagram.com/p/C1a2b3c4d5e/?igsh=MWQ1ZGUxMzBkMA== https://www.instagram.com/p/C1a2b3c4d5e/

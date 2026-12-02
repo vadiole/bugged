@@ -26,8 +26,8 @@ irgwc admitad_uid elq elqtrackid elqaid elqat elqcampaignid"""
 HOSTS = {
     'youtube.com': 'si is pp feature ab_channel source_ve_path',
     'youtu.be': 'si is feature',
-    'x.com': 's t ref_src ref_url cxt cn',
-    'twitter.com': 's t ref_src ref_url cxt cn',
+    'x.com': 's t a ref_src ref_url cxt cn',
+    'twitter.com': 's t a ref_src ref_url cxt cn',
     'facebook.com': 'mibextid rdid sfnsn __tn__ __cft__[0] __xts__[0] paipv fref hc_ref hc_location referral_story_type ref',
     'messenger.com': 'mibextid rdid sfnsn',
     'instagram.com': 'igsh igshid ig_rid ig_mid cplk dlrf exln igsi mdxt obrf psln rpxt srtk stkn vrfl xtok click_source ndid',
