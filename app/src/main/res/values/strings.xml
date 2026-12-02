@@ -194,6 +194,6 @@
     <!-- Shown by Android in Accessibility settings, under the app name. -->
     <string name="service_summary">Removes tracking tags from copied links</string>
     <string name="service_description">Notices when you copy a link and removes its tracking tags. To notice a copy, it looks for Copy buttons you tap and the clipboard preview. Bugged keeps nothing it sees and has no internet access.</string>
-    <!-- Label Android may show for the cleaned clipboard content. -->
+    <!-- Label Android may show for the cleaned clipboard content. Also the name of the app's entry in the share sheet, shown under the app name. -->
     <string name="clip_label">Clean link</string>
 </resources>
