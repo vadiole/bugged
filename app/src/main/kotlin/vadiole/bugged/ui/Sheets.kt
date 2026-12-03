@@ -41,7 +41,7 @@ class CopySheet(context: Context, host: Host) : Sheet(context, host.colors, R.st
         val name = context.systemString(R.string.app_title)
         val steps = steps(colors).apply {
             addView(step(colors, 1, context.withBold(R.string.copy_sheet_step_1, name)), linear())
-            addView(step(colors, 2, context.withBold(R.string.copy_sheet_step_2, context.getString(R.string.copy_sheet_switch, name))), linear(top = dp(8)))
+            addView(step(colors, 2, context.withBold(R.string.copy_sheet_step_2, context.systemString(R.string.copy_sheet_switch, name))), linear(top = dp(8)))
         }
         detail.addView(steps, linear(top = dp(16)))
         if (host.setup.restricted()) {
