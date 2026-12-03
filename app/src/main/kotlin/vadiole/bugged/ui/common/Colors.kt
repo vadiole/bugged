@@ -20,8 +20,6 @@ class Colors(
     val surfaceContainerHighest: Int,
     val onSurface: Int,
     val onSurfaceVariant: Int,
-    val outline: Int,
-    val outlineVariant: Int,
     val errorContainer: Int,
     val onErrorContainer: Int,
 ) {
@@ -57,8 +55,6 @@ class Colors(
                 surfaceContainerHighest = c(android.R.color.system_surface_container_highest_light, android.R.color.system_surface_container_highest_dark),
                 onSurface = c(android.R.color.system_on_surface_light, android.R.color.system_on_surface_dark),
                 onSurfaceVariant = c(android.R.color.system_on_surface_variant_light, android.R.color.system_on_surface_variant_dark),
-                outline = c(android.R.color.system_outline_light, android.R.color.system_outline_dark),
-                outlineVariant = c(android.R.color.system_outline_variant_light, android.R.color.system_outline_variant_dark),
                 errorContainer = c(android.R.color.system_error_container_light, android.R.color.system_error_container_dark),
                 onErrorContainer = c(android.R.color.system_on_error_container_light, android.R.color.system_on_error_container_dark),
             )
@@ -91,8 +87,6 @@ class Colors(
                     surfaceContainerHighest = mix(n20, n30, 0.2f),
                     onSurface = n90,
                     onSurfaceVariant = c(android.R.color.system_neutral2_200),
-                    outline = c(android.R.color.system_neutral2_400),
-                    outlineVariant = c(android.R.color.system_neutral2_700),
                     errorContainer = DARK.errorContainer,
                     onErrorContainer = DARK.onErrorContainer,
                 )
@@ -111,8 +105,6 @@ class Colors(
                     surfaceContainerHighest = n90,
                     onSurface = n10,
                     onSurfaceVariant = c(android.R.color.system_neutral2_700),
-                    outline = c(android.R.color.system_neutral2_500),
-                    outlineVariant = c(android.R.color.system_neutral2_200),
                     errorContainer = LIGHT.errorContainer,
                     onErrorContainer = LIGHT.onErrorContainer,
                 )
@@ -133,8 +125,6 @@ class Colors(
             surfaceContainerHighest = 0xFFE7E0E8.toInt(),
             onSurface = 0xFF1D1B20.toInt(),
             onSurfaceVariant = 0xFF49454E.toInt(),
-            outline = 0xFF7A757F.toInt(),
-            outlineVariant = 0xFFCBC4CF.toInt(),
             errorContainer = 0xFFFFDAD6.toInt(),
             onErrorContainer = 0xFF93000A.toInt(),
         )
@@ -153,8 +143,6 @@ class Colors(
             surfaceContainerHighest = 0xFF36343A.toInt(),
             onSurface = 0xFFE7E0E8.toInt(),
             onSurfaceVariant = 0xFFCBC4CF.toInt(),
-            outline = 0xFF948F99.toInt(),
-            outlineVariant = 0xFF49454E.toInt(),
             errorContainer = 0xFF93000A.toInt(),
             onErrorContainer = 0xFFFFDAD6.toInt(),
         )
