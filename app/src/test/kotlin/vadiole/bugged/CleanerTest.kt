@@ -109,12 +109,19 @@ class CleanerTest {
 
     @Test
     fun assetsAreSortedForBinarySearch() {
-        val rules = File("src/main/assets/rules.txt").readText()
-        assertEquals(rules.lowercase(), rules)
-        for (text in listOf(rules, File("src/main/assets/redirects.txt").readText())) {
-            val keys = text.trimEnd('\n').split('\n').map { it.substringBefore(' ').substringBefore('/') }
+        for (name in listOf("rules.txt", "redirects.txt")) {
+            val keys = File("src/main/assets/$name").readText().trimEnd('\n').split('\n').map { it.substringBefore(' ').substringBefore('/') }
             assertEquals(keys.sorted(), keys)
             assertEquals(keys.map { it.lowercase() }, keys)
+        }
+    }
+
+    @Test
+    fun everyRegexCompiles() {
+        val tokens = File("src/main/assets/rules.txt").readText().split(' ', '\n')
+        for (token in tokens) {
+            val at = token.indexOf('~')
+            if (at in 0..1 && (at == 0 || token[0] == '-' || token[0] == '@')) java.util.regex.Pattern.compile(token.substring(at + 1))
         }
     }
 

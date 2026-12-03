@@ -1,0 +1,376 @@
+import json
+import re
+
+TYPES = {
+    'doc', 'document', 'popup', 'all', 'xhr', 'xmlhttprequest', 'script', 'image', 'media', 'font', 'stylesheet',
+    'css', 'subdocument', 'frame', 'ping', 'websocket', 'other', 'object',
+}
+PAGE = {'doc', 'document', 'popup', 'all'}
+FLAGS = {'match-case', 'important', '1p', 'first-party', '~third-party', '~3p'}
+THIRD = {'3p', 'third-party', '~1p', '~first-party'}
+SIGILS = '~!-@:^'
+ROTATING = ':tag4'
+ESCAPES = set('dDwWsSbBntrfv')
+SEPARATOR = r'(?:[^\w\-.%]|$)'
+ANYWHERE = r'^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?'
+HOST = re.compile(r'[a-z0-9_\-]+(?:\.[a-z0-9_\-]+)*\.?', re.I)
+NAME = r'(?:[\w\-%]|\\[.\-_$\[\]])+'
+
+
+class Unsupported(Exception):
+    pass
+
+
+class Skipped(Exception):
+    pass
+
+
+def quote(text):
+    return re.escape(text).replace('\\ ', '\\x20').replace(' ', '\\x20')
+
+
+def portable(body):
+    out = []
+    depth = 0
+    at = 0
+    while at < len(body):
+        char = body[at]
+        if char == '\\':
+            if at + 1 >= len(body):
+                raise Unsupported('regex ends with a backslash')
+            after = body[at + 1]
+            if after.isalnum() and after not in ESCAPES:
+                raise Unsupported('regex escape \\' + after)
+            out.append(char + after)
+            at += 2
+            continue
+        if depth:
+            if char == '[':
+                out.append('\\[')
+            elif char == ']':
+                depth = 0
+                out.append(char)
+            elif char == '&' and body[at + 1:at + 2] == '&':
+                raise Unsupported('regex class intersection')
+            else:
+                out.append(char)
+        elif char == '[':
+            depth = 1
+            out.append(char)
+            if body[at + 1:at + 2] == '^':
+                out.append('^')
+                at += 1
+            if body[at + 1:at + 2] == ']':
+                out.append('\\]')
+                at += 1
+        elif char == '{':
+            if not re.match(r'\{\d+(,\d*)?\}', body[at:]):
+                raise Unsupported('regex brace')
+            out.append(char)
+        elif char == '(' and body[at + 1:at + 2] == '?' and body[at + 2:at + 3] not in (':', '=', '!', 'i'):
+            raise Unsupported('regex group ' + body[at:at + 4])
+        elif char == ' ':
+            out.append('\\x20')
+        else:
+            out.append(char)
+        at += 1
+    text = ''.join(out)
+    try:
+        re.compile(text)
+    except re.error as error:
+        raise Unsupported('regex does not compile: %s' % error)
+    return text
+
+
+def unescape(name):
+    return re.sub(r'\\(.)', r'\1', name)
+
+
+def plain(raw, loose):
+    def decode(match):
+        char = chr(int(match.group(1), 16))
+        return char if '!' <= char <= '~' and char not in '"\'<>`\\' else match.group(0)
+    name = re.sub(r'%([0-9A-Fa-f]{2})', decode, raw)
+    if not name:
+        raise Unsupported('empty parameter name')
+    if name[0] in SIGILS or '*' in name or ' ' in name:
+        return '~' + ('(?i)' if loose else '') + '^' + quote(name) + '(?:=|$)'
+    return '^' + name.lower() if loose else name
+
+
+def prefix(name, loose):
+    if name[0] in SIGILS or '*' in name or ' ' in name:
+        return ['~' + ('(?i)' if loose else '') + '^' + quote(name)]
+    name = '^' + name.lower() if loose else name
+    return [name + '*'] if name[-1] in '_-.' else [name + '*', name]
+
+
+def matchers(value, loose):
+    if value == '':
+        return ['!']
+    if value == ROTATING:
+        return [value]
+    close = value.rfind('/')
+    if not value.startswith('/') or close == 0:
+        return [plain(value, loose)]
+    body, flags = value[1:close], value[close + 1:]
+    if flags not in ('', 'i'):
+        raise Unsupported('regex flags ' + value)
+    loose = loose or flags == 'i'
+    body = body.replace('\\,', ',').replace('\\\\$', '\\$')
+    body = re.sub(r'^\^\\\?\?', '^', body)
+    tail = r'(?:\.\*\$?)?'
+    found = re.fullmatch(r'\^(%s)=%s' % (NAME, tail), body)
+    if found:
+        return [plain(unescape(found.group(1)), loose)]
+    found = re.fullmatch(r'\^\((?:\?:)?(%s(?:\|%s)*)\)=%s' % (NAME, NAME, tail), body)
+    if found:
+        return [plain(unescape(name), loose) for name in found.group(1).split('|')]
+    found = re.fullmatch(r'\^(%s)%s' % (NAME, tail), body)
+    if found and '%' not in found.group(1):
+        return prefix(unescape(found.group(1)), loose)
+    found = re.fullmatch(r'\^\((?:\?:)?(%s(?:\|%s)*)\)%s' % (NAME, NAME, tail), body)
+    if found and '%' not in found.group(1):
+        return [token for name in found.group(1).split('|') for token in prefix(unescape(name), loose)]
+    return ['~' + ('(?i)' if flags else '') + portable(body)]
+
+
+def pattern_regex(pattern, exact):
+    out = []
+    at = 0
+    if pattern.startswith('||'):
+        out.append(ANYWHERE)
+        at = 2
+    elif pattern.startswith('|'):
+        out.append('^')
+        at = 1
+    end = ''
+    if pattern.endswith('|') and len(pattern) > at:
+        pattern = pattern[:-1]
+        end = '$'
+    body = pattern[at:].strip('*') if not end else pattern[at:].lstrip('*')
+    for char in body:
+        if char == '*':
+            out.append('.*')
+        elif char == '^':
+            out.append(SEPARATOR)
+        else:
+            out.append(quote(char))
+    return ('' if exact else '(?i)') + ''.join(out) + end
+
+
+def scope(pattern, exact):
+    if pattern in ('', '*', '|http*', '|https://', '|http://', '||'):
+        return None, ''
+    if len(pattern) > 1 and pattern.startswith('/') and pattern.endswith('/'):
+        return None, '~' + ('' if exact else '(?i)') + portable(pattern[1:-1].replace('\\,', ','))
+    regex = '~' + pattern_regex(pattern, exact)
+    if not pattern.startswith('||'):
+        return None, regex
+    found = HOST.match(pattern, 2)
+    if not found:
+        return None, regex
+    host = found.group(0).lower()
+    rest = pattern[found.end():]
+    if host.endswith('.'):
+        if rest.startswith('*') and rest[1:2] in ('', '^', '/', '?'):
+            return host + '*', '' if rest in ('*', '*^', '*/', '*^*', '*/*', '*^|') else regex
+        return None, regex
+    if rest in ('', '^', '^*', '*', '/', '/*', '^|', '^/', '^/*'):
+        return host, ''
+    if rest[0] == '/' and not re.search(r'[*^|]', rest) and ' ' not in rest and not exact:
+        return host, '/' + rest[1:].lower()
+    if rest[0] in '/^?:':
+        return host, regex
+    return None, regex
+
+
+def covers(wide, narrow):
+    if wide == narrow or narrow.endswith('.' + wide):
+        return True
+    if wide.endswith('.*'):
+        stem = wide[:-2]
+        base = narrow[:-2] if narrow.endswith('.*') else narrow
+        return base == stem or base.endswith('.' + stem) or base.startswith(stem + '.') or ('.' + stem + '.') in base
+    return False
+
+
+def hosts(value):
+    include, exclude = [], []
+    for item in value.split('|'):
+        item = item.strip().lower()
+        if not item:
+            continue
+        negative = item.startswith('~')
+        host = item[1:] if negative else item
+        if not re.fullmatch(r'[a-z0-9_\-]+(\.[a-z0-9_\-]+)*(\.\*)?', host):
+            raise Unsupported('host ' + item)
+        (exclude if negative else include).append(host)
+    return include, exclude
+
+
+def split_rule(line):
+    for found in re.finditer(r'\$', line):
+        options = line[found.end():]
+        if re.match(r'~?[a-z0-9\-]+(=|,|$)', options) and re.search(r'(^|,)(removeparam|queryprune)(=|,|$)', options):
+            return line[:found.start()], options
+    return None
+
+
+def split_options(text):
+    value = None
+    found = re.search(r'(?:^|,)(?:removeparam|queryprune)=(~?)/', text)
+    if found:
+        start = found.end() - 1
+        close = -1
+        for at in range(len(text) - 1, start, -1):
+            if text[at] == '/' and text[at - 1] != '\\' and re.match(r'[a-z]*(,|$)', text[at + 1:]):
+                close = at
+                break
+        if close >= 0:
+            flags = re.match(r'[a-z]*', text[close + 1:]).group(0)
+            value = found.group(1) + text[start:close + 1] + flags
+            text = text[:found.start()] + text[close + 1 + len(flags):]
+    options = [option for option in text.split(',') if option]
+    if value is None:
+        for option in options:
+            name, _, argument = option.partition('=')
+            if name in ('removeparam', 'queryprune'):
+                value = argument
+        options = [option for option in options if option.partition('=')[0] not in ('removeparam', 'queryprune')]
+    return value, options
+
+
+def adblock_rule(line, loose=False):
+    keep = line.startswith('@@')
+    parts = split_rule(line[2:] if keep else line)
+    if parts is None:
+        raise Unsupported('no options')
+    pattern, text = parts
+    value, options = split_options(text)
+    if value is None:
+        raise Unsupported('no removeparam')
+    positive, negative = set(), set()
+    include, exclude, deny = [], [], []
+    target = False
+    exact = False
+    for option in options:
+        name, _, argument = option.partition('=')
+        if name in ('domain', 'from', 'to'):
+            added, removed = hosts(argument)
+            if include and added:
+                raise Unsupported('two host lists')
+            include += added
+            exclude += removed
+            target = target or name == 'to'
+        elif name == 'denyallow':
+            deny += hosts(argument)[0]
+        elif name == 'app':
+            raise Skipped('one app only')
+        elif name in THIRD:
+            raise Skipped('third-party requests only')
+        elif name == 'match-case':
+            exact = True
+        elif name in FLAGS:
+            pass
+        elif name in TYPES:
+            positive.add(name)
+        elif name.startswith('~') and name[1:] in TYPES:
+            negative.add(name[1:])
+        else:
+            raise Unsupported('option ' + option)
+    if positive and not positive & PAGE or negative & {'doc', 'document'}:
+        raise Skipped('background requests only')
+    host, condition = scope(pattern, exact)
+    if host is None:
+        keys = include or ['*']
+        excluded = exclude + deny
+    else:
+        if include and not any(covers(item, host) or covers(host, item) for item in include):
+            raise Skipped('requests from another site only')
+        narrow = [item for item in include if covers(host, item) and item != host]
+        keys = narrow if narrow and not any(covers(item, host) for item in include) else [host]
+        excluded = [item for item in exclude + deny if covers(host, item)]
+        if any(covers(item, host) for item in exclude):
+            raise Skipped('requests from another site only')
+    if value.startswith('~'):
+        strip, kept = ['!'], matchers(value[1:], loose)
+    else:
+        strip, kept = matchers(value, loose), []
+    if keep:
+        if kept or excluded:
+            raise Unsupported('exception with exclusions')
+        return [(key, condition, True, token) for key in keys for token in strip]
+    if excluded:
+        condition = (condition + ' ' if condition else '') + '-' + ','.join(sorted(set(excluded)))
+    rules = [(key, condition, False, token) for key in keys for token in strip]
+    rules += [(key, condition, True, token) for key in keys for token in kept]
+    return rules
+
+
+def adblock(text, loose=False):
+    rules, skipped, errors, later = [], {}, [], 0
+    for line in text.split('\n'):
+        line = line.strip()
+        if not line or line[0] in '![' or re.search(r'#[@$?%]?#', line):
+            continue
+        if re.search(r'[$,](urlskip|uritransform|urltransform)=', line):
+            later += 1
+            continue
+        if not re.search(r'[$,](removeparam|queryprune)(=|,|$)', line):
+            continue
+        try:
+            rules += [(rule, line) for rule in adblock_rule(line, loose)]
+        except Skipped as reason:
+            skipped[str(reason)] = skipped.get(str(reason), 0) + 1
+        except Unsupported as reason:
+            errors.append('%s: %s' % (reason, line))
+    if later:
+        skipped['redirect rules, not parameters'] = later
+    return rules, skipped, errors
+
+
+def match_scope(pattern):
+    found = re.fullmatch(r'(\*|https?)://([^/]+)(/.*)', pattern)
+    if not found:
+        raise Unsupported('match pattern ' + pattern)
+    host, path = found.group(2).lower(), found.group(3)
+    if host == '*':
+        key = '*'
+    elif re.fullmatch(r'(\*\.)?[a-z0-9_\-]+(\.[a-z0-9_\-]+)+', host):
+        key = host[2:] if host.startswith('*.') else host
+    else:
+        raise Unsupported('match host ' + pattern)
+    if path == '/*':
+        return key, ''
+    if path.endswith('*') and '*' not in path[:-1] and ' ' not in path:
+        return key, '/' + path[1:-1].lower()
+    return key, '~(?i)^[a-z]+://[^/?#]*' + '.*'.join(quote(part) for part in path.split('*')) + '$'
+
+
+def match(text):
+    rules, errors = [], []
+    for entry in json.loads(text):
+        origin = json.dumps(entry['include'])
+        try:
+            names = [plain(name, False) for name in entry['params']]
+            for pattern in entry['include']:
+                key, condition = match_scope(pattern)
+                rules += [((key, condition, False, name), origin) for name in names]
+            for pattern in entry['exclude']:
+                key, condition = match_scope(pattern)
+                rules += [((key, condition, True, name), pattern) for name in names]
+        except Unsupported as reason:
+            errors.append('%s: %s' % (reason, origin))
+    return rules, {}, errors
+
+
+def firefox(text):
+    rules = []
+    for record in json.loads(text)['data']:
+        rules += [(('*', '', False, plain(name, True)), 'stripList') for name in record['stripList']]
+        rules += [((host.lower(), '', True, '!'), 'allowList') for host in record['allowList']]
+    return rules, {}, []
+
+
+PARSERS = {'adblock': adblock, 'own': lambda text: adblock(text, True), 'match': match, 'firefox': firefox}

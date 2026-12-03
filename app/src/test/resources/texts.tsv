@@ -66,7 +66,7 @@ html	<a href="https://a.com/?q=a&#43;b&amp;utm_medium=email">a</a>	<a href="http
 html	<a href="https://a.com&#47;page?gclid=x">a</a>	<a href="https://a.com&#47;page">a</a>
 html	<p>https://a.com/?utm_source=x&copy 2024</p>	<p>https://a.com/&copy 2024</p>
 html	&lthttps://a.com/?utm_source=x&gt	&lthttps://a.com/&gt
-html	<a href="https://a.com/?id=1&amp;amp;utm_source=x">a</a>	<a href="https://a.com/?id=1&amp;amp;utm_source=x">a</a>
+html	<a href="https://a.com/?id=1&amp;amp;utm_source=x">a</a>	<a href="https://a.com/?id=1">a</a>
 html	<a href=https://a.com/?id=1&amp;utm_source=x title=t>a</a>	<a href=https://a.com/?id=1 title=t>a</a>
 html	<a href=https://www.google.com/url?q=https://a.com/a%20onclick%3Dalert(1)&amp;sa=D>a</a>	<a href=https://a.com/a%20onclick=alert(1)>a</a>
 html	<a href='https://www.google.com/url?q=https://a.com/%27onmouseover%3D%27alert(1)&amp;sa=D'>a</a>	<a href='https://a.com/%27onmouseover=%27alert(1)'>a</a>

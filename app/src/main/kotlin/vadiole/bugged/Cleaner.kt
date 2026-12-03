@@ -2,23 +2,56 @@ package vadiole.bugged
 
 import java.util.Collections
 import java.util.regex.Pattern
+import java.util.regex.PatternSyntaxException
 
 class Cleaner(private val rules: String, private val redirects: String) {
     private class Wrapper(val path: String, val params: List<String>)
 
     class Cleaned(val text: String, val links: Int)
 
-    private val exact = HashSet<String>()
-    private val prefixes = ArrayList<String>()
+    private class Matcher {
+        var all = false
+        var empty = true
+        val exact = HashSet<String>()
+        val loose = HashSet<String>()
+        val prefixes = ArrayList<String>()
+        val loosePrefixes = ArrayList<String>()
+        val patterns = ArrayList<Pattern>()
 
-    init {
-        val global = find(rules, "*")
-        if (global >= 0) {
-            for (name in rules.substring(rules.indexOf(' ', global) + 1, lineEnd(rules, global)).splitBy(' ')) {
-                if (name.isNotEmpty() && name[name.length - 1] == '*') prefixes.add(name.substring(0, name.length - 1)) else exact.add(name)
-            }
+        fun matches(name: String, lower: String, pair: String, regex: Boolean): Boolean {
+            if (empty) return false
+            if (all || name in exact || lower in loose) return true
+            for (prefix in prefixes) if (name.length > prefix.length && name.startsWith(prefix)) return true
+            for (prefix in loosePrefixes) if (lower.length > prefix.length && lower.startsWith(prefix)) return true
+            if (regex) for (pattern in patterns) if (pattern.matcher(pair).find()) return true
+            return false
         }
     }
+
+    private class Section {
+        val strip = Matcher()
+        val keep = Matcher()
+        var rotating = false
+        var broken = false
+        var prefix: String? = null
+        var pattern: Pattern? = null
+        var excluded: List<String>? = null
+
+        fun applies(keys: ArrayList<String>, target: String, url: String, regex: Boolean): Boolean {
+            if (broken) return false
+            val prefix = prefix
+            if (prefix != null && !target.regionMatches(0, prefix, 0, prefix.length, ignoreCase = true)) return false
+            val pattern = pattern
+            if (pattern != null && !(regex && pattern.matcher(url).find())) return false
+            val excluded = excluded
+            if (excluded != null) for (key in keys) if (key in excluded) return false
+            return true
+        }
+    }
+
+    private val parsed = HashMap<Int, ArrayList<Section>>()
+    private val hosts = if (rules.startsWith("* ")) lineEnd(rules, 0) + 1 else 0
+    private val global: ArrayList<Section> = if (hosts > 0) sections(0) else ArrayList()
 
     fun cleanText(text: String): String = cleanLinks(text).text
 
@@ -108,8 +141,10 @@ class Cleaner(private val rules: String, private val redirects: String) {
         val path = base.substring(pathAt).ifEmpty { "/" }
         val pairs = if (query.isEmpty()) Collections.emptyList() else query.splitBy('&')
 
+        val keys = keys(host)
+
         if (depth < MAX_DEPTH && "/.." !in path && '\\' !in path) {
-            for (wrapper in candidates(host)) {
+            for (wrapper in candidates(keys)) {
                 if (!under(path, wrapper.path)) continue
                 val rest = path.substring(wrapper.path.length)
                 for (name in wrapper.params) {
@@ -134,15 +169,14 @@ class Cleaner(private val rules: String, private val redirects: String) {
         }
 
         if (pairs.isEmpty() || "/http://" in path || "/https://" in path) return url
-        var lines = NONE
-        var suffix = host
-        while (true) {
-            val line = find(rules, suffix)
-            if (line >= 0) lines = lines.copyOf(lines.size + 1).also { it[lines.size] = line }
-            val dot = suffix.indexOf('.')
-            if (dot < 0) break
-            suffix = suffix.substring(dot + 1)
+        val sections = ArrayList<Section>(global)
+        for (key in keys) {
+            val line = find(rules, key, hosts)
+            if (line >= 0) sections.addAll(sections(line))
         }
+        val state = ByteArray(sections.size)
+        val target = url.substring(pathAt, hashAt)
+        val regex = url.length <= MAX_REGEX
         val result = StringBuilder(url.length).append(base)
         var kept = 0
         var removed = false
@@ -152,8 +186,27 @@ class Cleaner(private val rules: String, private val redirects: String) {
             val pair = pairs[index]
             last = false
             if (pair.isEmpty()) continue
-            val name = decode(pair.substringBefore('=')).lowercase()
-            if (tracked(name, lines) || rotating(name, pair, lines, glued && index == pairs.size - 1)) {
+            val name = decode(pair.substringBefore('='))
+            val lower = name.lowercase()
+            var strip = false
+            for (at in 0 until sections.size) {
+                val section = sections[at]
+                val listed = section.strip.matches(name, lower, pair, regex) ||
+                    section.rotating && rotating(lower, pair, glued && index == pairs.size - 1)
+                if (listed && applies(sections, state, at, keys, target, url, regex)) {
+                    strip = true
+                    break
+                }
+            }
+            if (strip) {
+                for (at in 0 until sections.size) {
+                    if (sections[at].keep.matches(name, lower, pair, regex) && applies(sections, state, at, keys, target, url, regex)) {
+                        strip = false
+                        break
+                    }
+                }
+            }
+            if (strip) {
                 removed = true
                 last = true
             } else {
@@ -225,13 +278,93 @@ class Cleaner(private val rules: String, private val redirects: String) {
         return null
     }
 
-    private fun tracked(name: String, lines: IntArray): Boolean {
-        if (name in exact || prefixes.any { name.length > it.length && name.startsWith(it) }) return true
-        return lines.any { listed(it, name) }
+    private fun applies(sections: ArrayList<Section>, state: ByteArray, at: Int, keys: ArrayList<String>, target: String, url: String, regex: Boolean): Boolean {
+        if (state[at] == UNKNOWN) state[at] = if (sections[at].applies(keys, target, url, regex)) YES else NO
+        return state[at] == YES
     }
 
-    private fun rotating(name: String, pair: String, lines: IntArray, glued: Boolean): Boolean {
-        if (name.length != 4 || lines.none { listed(it, ROTATING) }) return false
+    private fun sections(line: Int): ArrayList<Section> {
+        synchronized(parsed) {
+            parsed[line]?.let { return it }
+            val sections = ArrayList<Section>()
+            var section = Section()
+            var header = false
+            sections.add(section)
+            val end = lineEnd(rules, line)
+            var at = rules.indexOf(' ', line) + 1
+            while (at in 1 until end) {
+                var next = rules.indexOf(' ', at)
+                if (next < 0 || next > end) next = end
+                val token = rules.substring(at, next)
+                at = next + 1
+                if (token.isEmpty()) continue
+                if (token[0] == '@') {
+                    if (!header) {
+                        section = Section()
+                        sections.add(section)
+                        header = true
+                    }
+                    val body = if (token.length > 2) token.substring(2) else ""
+                    when (if (token.length > 1) token[1] else ' ') {
+                        '/' -> section.prefix = token.substring(1)
+                        '-' -> section.excluded = body.splitBy(',')
+                        '~' -> section.pattern = compile(body).also { section.broken = section.broken || it == null }
+                        else -> section.broken = true
+                    }
+                    continue
+                }
+                header = false
+                val kept = token[0] == '-'
+                val body = if (kept) token.substring(1) else token
+                val matcher = if (kept) section.keep else section.strip
+                matcher.empty = false
+                val wide = body.length > 1 && body[body.length - 1] == '*'
+                when {
+                    body.isEmpty() -> Unit
+                    body == ALL -> matcher.all = true
+                    body == ROTATING -> section.rotating = true
+                    body[0] == '~' -> compile(body.substring(1))?.let(matcher.patterns::add)
+                    body[0] == '^' && wide -> matcher.loosePrefixes.add(body.substring(1, body.length - 1))
+                    body[0] == '^' -> matcher.loose.add(body.substring(1))
+                    wide -> matcher.prefixes.add(body.substring(0, body.length - 1))
+                    else -> matcher.exact.add(body)
+                }
+            }
+            parsed[line] = sections
+            return sections
+        }
+    }
+
+    private fun compile(regex: String): Pattern? =
+        try {
+            Pattern.compile(regex)
+        } catch (_: PatternSyntaxException) {
+            null
+        }
+
+    private fun keys(host: String): ArrayList<String> {
+        val keys = ArrayList<String>()
+        suffixes(host, "", keys)
+        val last = host.lastIndexOf('.')
+        if (last > 0) {
+            val stem = host.substring(0, last)
+            suffixes(stem, ".*", keys)
+            val dot = stem.lastIndexOf('.')
+            if (dot > 0 && SECOND.indexOf(" " + stem.substring(dot + 1) + " ") >= 0) suffixes(stem.substring(0, dot), ".*", keys)
+        }
+        return keys
+    }
+
+    private fun suffixes(host: String, tail: String, keys: ArrayList<String>) {
+        var at = 0
+        do {
+            keys.add(host.substring(at) + tail)
+            at = host.indexOf('.', at) + 1
+        } while (at > 0)
+    }
+
+    private fun rotating(name: String, pair: String, glued: Boolean): Boolean {
+        if (name.length != 4) return false
         for (char in name) if (char < 'a' || char > 'z') return false
         val start = pair.indexOf('=') + 1
         if (start == 0) return false
@@ -264,39 +397,14 @@ class Cleaner(private val rules: String, private val redirects: String) {
         return held and (1 shl bits) - 1 == 0
     }
 
-    private fun listed(line: Int, name: String): Boolean {
-        val end = lineEnd(rules, line)
-        var at = rules.indexOf(' ', line) + 1
-        var same = 0
-        while (at <= end) {
-            val char = if (at < end) rules[at] else ' '
-            when {
-                char == ' ' -> {
-                    if (same == name.length) return true
-                    same = 0
-                }
-                same < 0 -> Unit
-                char == '*' -> if (name.length > same) return true else same = -1
-                same < name.length && name[same] == char -> same++
-                else -> same = -1
-            }
-            at++
-        }
-        return false
-    }
-
-    private fun candidates(host: String): List<Wrapper> {
+    private fun candidates(keys: ArrayList<String>): List<Wrapper> {
         var found: ArrayList<Int>? = null
-        var suffix = host
-        while (true) {
-            var line = find(redirects, suffix)
-            while (line in 0 until redirects.length && compare(redirects, line, suffix) == 0) {
+        for (key in keys) {
+            var line = find(redirects, key, 0)
+            while (line in 0 until redirects.length && compare(redirects, line, key) == 0) {
                 (found ?: ArrayList<Int>().also { found = it }).add(line)
                 line = lineEnd(redirects, line) + 1
             }
-            val dot = suffix.indexOf('.')
-            if (dot < 0) break
-            suffix = suffix.substring(dot + 1)
         }
         val lines = found ?: return Collections.emptyList()
         Collections.sort(lines)
@@ -307,8 +415,8 @@ class Cleaner(private val rules: String, private val redirects: String) {
         }
     }
 
-    private fun find(table: String, key: String): Int {
-        var low = 0
+    private fun find(table: String, key: String, from: Int): Int {
+        var low = from
         var high = table.length
         while (low < high) {
             var line = (low + high) / 2
@@ -558,8 +666,13 @@ class Cleaner(private val rules: String, private val redirects: String) {
     }
 
     private companion object {
-        val NONE = IntArray(0)
         const val MAX_DEPTH = 5
+        const val MAX_REGEX = 4096
+        const val UNKNOWN: Byte = 0
+        const val YES: Byte = 1
+        const val NO: Byte = 2
+        const val ALL = "!"
+        const val SECOND = " co com net org gov edu ac ne or go gob nom mil "
         const val ROTATING = ":tag4"
         const val ROTATING_MIN = 14
         const val ROTATING_MAX = 20

@@ -1,0 +1,8 @@
+adguard-general adblock AdguardTeam/AdguardFilters TrackParamFilter/sections/general_url.txt
+adguard-specific adblock AdguardTeam/AdguardFilters TrackParamFilter/sections/specific.txt
+adguard-allowlist adblock AdguardTeam/AdguardFilters TrackParamFilter/sections/allowlist.txt
+ublock-privacy adblock uBlockOrigin/uAssets filters/privacy.txt
+dandelion adblock DandelionSprout/adfilt LegitimateURLShortener.txt
+brave-query match brave/adblock-lists brave-lists/query-filter.json
+brave-clean match brave/adblock-lists brave-lists/clean-urls.json
+firefox firefox https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/query-stripping/records
