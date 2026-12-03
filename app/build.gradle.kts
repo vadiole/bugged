@@ -1,5 +1,8 @@
 import com.android.build.api.artifact.ArtifactTransformationRequest
 import com.android.build.api.artifact.SingleArtifact
+import java.security.MessageDigest
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import org.gradle.process.ExecOperations
 
@@ -173,8 +176,57 @@ abstract class RecompressApk : DefaultTask() {
     }
 }
 
+abstract class CheckRules : DefaultTask() {
+    @get:InputFile
+    abstract val lock: RegularFileProperty
+
+    @get:InputFiles
+    abstract val files: ConfigurableFileCollection
+
+    @get:Input
+    abstract val root: Property<String>
+
+    @get:Input
+    abstract val maxAge: Property<Long>
+
+    @get:Input
+    abstract val today: Property<String>
+
+    @TaskAction
+    fun run() {
+        val fix = "run python3 tools/rules/sync.py"
+        for (line in lock.get().asFile.readLines()) {
+            val parts = line.split(' ')
+            if (parts[0] == "file") {
+                val digest = MessageDigest.getInstance("SHA-256").digest(File(root.get(), parts[1]).readBytes())
+                if (digest.joinToString("") { byte -> "%02x".format(byte) } != parts[2]) throw GradleException("${parts[1]} changed since the rules were built; $fix pinned")
+            }
+            if (parts[0] == "synced" && maxAge.get() >= 0) {
+                val age = ChronoUnit.DAYS.between(LocalDate.parse(parts[1]), LocalDate.parse(today.get()))
+                if (age > maxAge.get()) throw GradleException("The rules were synced $age days ago; $fix, or pass -Pbugged.staleRules=true")
+            }
+        }
+    }
+}
+
+fun checkRules(name: String, age: Long) = tasks.register<CheckRules>(name) {
+    val base = rootProject.layout.projectDirectory
+    val entries = base.file("tools/rules/sources.lock").asFile.readLines().filter { it.startsWith("file ") }.map { it.split(' ')[1] }
+    lock.set(base.file("tools/rules/sources.lock"))
+    files.from(entries.map { base.file(it) })
+    root.set(base.asFile.path)
+    maxAge.set(age)
+    today.set(LocalDate.now().toString())
+}
+
+val checkRules = checkRules("checkRules", -1)
+val checkFreshRules = checkRules("checkFreshRules", if (providers.gradleProperty("bugged.staleRules").orNull == "true") -1 else 7)
+
+tasks.named("preBuild") { dependsOn(checkRules) }
+
 androidComponents {
     onVariants { variant ->
+        if (variant.buildType == "release") tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(checkFreshRules) }
         val signing = android.buildTypes.getByName(variant.buildType!!).signingConfig
         if (variant.buildType == "debug" || signing == null) return@onVariants
         val task = tasks.register<RecompressApk>("recompress${variant.name.replaceFirstChar(Char::uppercase)}Apk") {
