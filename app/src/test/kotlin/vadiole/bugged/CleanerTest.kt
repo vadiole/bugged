@@ -104,6 +104,7 @@ class CleanerTest {
             "https://example.com/?a=1&amp; x" to "https://example.com/?a=1&amp; x",
             "<a href=\"https://www.google.com/url?q=https://example.com/%22%3E%3Cb%3Ex&amp;sa=D\">x</a>" to "<a href=\"https://example.com/%22%3E%3Cb%3Ex\">x</a>",
             "<a href=\"https://www.bing.com/ck/a?p=1&amp;u=a1aHR0cHM6Ly9ldmlsLmV4YW1wbGUvIm9ubW91c2VvdmVyPSJhbGVydCgxKSA8Yj4\">x</a>" to "<a href=\"https://evil.example/%22onmouseover=%22alert(1)%20%3Cb%3E\">x</a>",
+            "<a href='https://www.bing.com/ck/a?p=1&amp;u=a1aHR0cHM6Ly9ldmlsLmV4YW1wbGUvJ29ubW91c2VvdmVyPSdhbGVydCgxKSd4&amp;ntb=1'>x</a>" to "<a href='https://evil.example/%27onmouseover=%27alert(1)%27x'>x</a>",
         )
         val failures = pairs.mapNotNull { (dirty, expected) ->
             val actual = cleaner.cleanHtml(dirty)
@@ -180,6 +181,17 @@ class CleanerTest {
             if (actual == expected) null else "$dirty\n  expected $expected\n  actual   $actual"
         }
         assertEquals("", failures.joinToString("\n"))
+    }
+
+    @Test(timeout = 5000)
+    fun craftedLongLinksCleanFast() {
+        val links = listOf(
+            "https://www.anrdoezrs.net/links/" + "a/links/".repeat(20000),
+            "https://outgoing.prod.mozaws.net/v1/" + "a/v1/".repeat(20000),
+            "https://x.cdn.ampproject.org/c/s/" + "a.b/c/s/".repeat(20000) + "\u2028x",
+            "https://www.google.com/amp/s/" + "a.b/amp/s/".repeat(20000) + "\u2028x",
+        )
+        for (link in links) assertEquals(link, cleaner.clean(link))
     }
 
     @Test

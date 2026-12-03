@@ -3108,8 +3108,8 @@ anonym.to		redirect ~^[^?#]*\?(https?%3[Aa][^#]*) -uri	own
 anonym.to		redirect ~^[^?#]*\?(https?:\/\/.+)	own
 anrdoezrs.net		sid	dandelion
 anrdoezrs.net	/click-	redirect ?url	own
-anrdoezrs.net	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-anrdoezrs.net	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+anrdoezrs.net	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+anrdoezrs.net	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 anrdoezrs.net	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?anrdoezrs\.net/links/.*/type/dlg/http	redirect ~\/dlg\/(http[^?]+)	ublock-privacy
 aoc.com		slug	dandelion
 aozorabank.co.jp		lid	adguard-specific
@@ -3655,6 +3655,7 @@ bing.com		sk	dandelion
 bing.com		~^sh[b-np-z0-9]	dandelion
 bing.com	/?	^form	dandelion
 bing.com	/alink/link?url=http	redirect ?url	ublock-privacy
+bing.com	/maps	-sp	own
 bing.com	/rebates/welcome?url=http	redirect ?url	ublock-privacy
 bing.com	/search?	FPIG	dandelion
 bing.com	/search?	cvid	dandelion
@@ -3969,7 +3970,7 @@ cdc.gov		deliveryName	dandelion
 cdn-fck.tnaflix.com		-!	adguard-allowlist
 cdn.ampproject.org		usqp	dandelion
 cdn.ampproject.org	/c/s/	redirect :path ~^/c/s/(.*)$ -uri |https :cross	brave-debounce
-cdn.ampproject.org	/c/s/	redirect ~^[^?#]*?\/c\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https	own
+cdn.ampproject.org	/c/s/	redirect ~^(?>[^?#]*?\/c\/s\/)([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https	own
 cdn.modrinth.com	/data/	mr_download_reason	adguard-specific
 cdn.modrinth.com	/data/	mr_game_version	adguard-specific
 cdn.modrinth.com	/data/	mr_loader	adguard-specific
@@ -4523,8 +4524,8 @@ download.mozilla.org		attribution_sig	adguard-specific
 downloads.sourceforge.net		r	dandelion
 dpbolvw.net		sid	dandelion
 dpbolvw.net	/click-	redirect ?url	own
-dpbolvw.net	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-dpbolvw.net	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+dpbolvw.net	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+dpbolvw.net	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 dr.dk		h	dandelion
 dr.dk		w	dandelion
 dragonquest.jp		_bdld	adguard-specific
@@ -5583,7 +5584,7 @@ google.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?google\..*/websearch	visit_id	
 google.*	~(?i)^https?:\/\/[^\/?#]*\/url\?	redirect ?q	own
 google.*	~(?i)^https?:\/\/[^\/?#]*\/url\?	redirect ?url	own
 google.com	/aclk?	redirect ?adurl	own
-google.com	/amp/s/	redirect ~^[^?#]*?\/amp\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https	own
+google.com	/amp/s/	redirect ~^(?>[^?#]*?\/amp\/s\/)([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https	own
 google.com	/maps	entry	dandelion
 google.com	~(?i)/search\?	gs_lcrp	dandelion
 googleadservices.com		-!	firefox
@@ -6051,8 +6052,8 @@ jcrew.com		^siteid	dandelion
 jcrew.com		^srccode	dandelion
 jdoqocy.com		sid	dandelion
 jdoqocy.com	/click-	redirect ?url	own
-jdoqocy.com	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-jdoqocy.com	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+jdoqocy.com	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+jdoqocy.com	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 jdoqocy.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?jdoqocy\.com/click\-.*\&url=	redirect ?url -uri	ublock-privacy
 jdoqocy.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?jdoqocy\.com/click\-.*\?url=https%3A%2F%2Fwww\.gog\.com%2F	redirect ?url	ublock-privacy
 jetbrains.com		from	adguard-specific dandelion
@@ -6168,8 +6169,8 @@ kotiliesi.fi		shared	dandelion
 kotiliesi.fi		shared*	dandelion
 kqzyfj.com		sid	dandelion
 kqzyfj.com	/click-	redirect ?url	own
-kqzyfj.com	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-kqzyfj.com	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+kqzyfj.com	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+kqzyfj.com	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 kroger.com		cid	dandelion
 ksta.de		cb	adguard-specific
 ku.fi		ref	dandelion
@@ -7143,8 +7144,8 @@ ottoversand.at		campid	adguard-specific
 ouo.io	/qs/4uwmuczg?s=	redirect ?s	ublock-privacy
 ouo.today		redirect ?cr -base64 :cross	brave-debounce
 out.reddit.com		redirect ?url	own
-outgoing.prod.mozaws.net	~(?i)/v1/	redirect ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-outgoing.prod.mozaws.net	~(?i)/v1/	redirect ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+outgoing.prod.mozaws.net	~(?i)/v1/	redirect ~^(?>[^?#]*?\/v1\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+outgoing.prod.mozaws.net	~(?i)/v1/	redirect ~^(?>[^?#]*?\/v1\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 outnorth.fi		campaign	dandelion
 outnorth.fi		medium	dandelion
 outnorth.fi		term	dandelion
@@ -7331,8 +7332,8 @@ privatehomeclips.com	-googlevideo.com	source	dandelion
 privateinternetaccess.com		brand	dandelion
 privateinternetaccess.com		channel	dandelion
 prod.outgoing.prod.webservices.mozgcp.net	/v1/	redirect ~\/v1\/\w+\/(http.+)$ -uri +https	ublock-privacy
-prod.outgoing.prod.webservices.mozgcp.net	~(?i)/v1/	redirect ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-prod.outgoing.prod.webservices.mozgcp.net	~(?i)/v1/	redirect ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+prod.outgoing.prod.webservices.mozgcp.net	~(?i)/v1/	redirect ~^(?>[^?#]*?\/v1\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+prod.outgoing.prod.webservices.mozgcp.net	~(?i)/v1/	redirect ~^(?>[^?#]*?\/v1\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 productcatalog.channeladvisor.com		DeviceTypeId	adguard-specific
 productcatalog.channeladvisor.com		InteractionSessionId	adguard-specific
 productcatalog.channeladvisor.com		PCAT_vNextTracking_LocalWidget	adguard-specific
@@ -8609,8 +8610,8 @@ tkjf.net	/c/	redirect ?u :cross	brave-debounce
 tkqlhce.com		sdate	dandelion
 tkqlhce.com		sid	dandelion
 tkqlhce.com	/click-	redirect ?url	own
-tkqlhce.com	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
-tkqlhce.com	~(?i)/links/	redirect ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)	own
+tkqlhce.com	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri	own
+tkqlhce.com	~(?i)/links/	redirect ~^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?:\/\/.+)	own
 tmall.com		ali_refid	own
 tmall.com		ali_trackid	adguard-specific
 tmall.com		bxsign	adguard-specific
@@ -8803,6 +8804,11 @@ undressher.app		ref	adguard-specific
 unicredit.it		ucid	dandelion
 unieuro.it		dedup	dandelion
 universalorlando.com		__source	dandelion
+univis.th-koeln.de		-__s	own
+univis.uni-bamberg.de		-__s	own
+univis.uni-erlangen.de		-__s	own
+univis.uni-kiel.de		-__s	own
+univis.uni-luebeck.de		-__s	own
 unlockxh4.com		pb	dandelion
 untilgone.com		^publisher	dandelion
 upera.shop	/ref/	redirect %^\/ref\/[^\/]+%	ublock-privacy
@@ -13978,6 +13984,7 @@ xwrk.net	/c/	redirect ?u :cross	brave-debounce
 xxvidsx.com		ad	adguard-specific
 xxvidsx.com		site	adguard-specific
 y2u.be		redirect :path ~^/([^/]+)$ =https://www.youtube.com/watch?v=$1 -uri :cross	brave-debounce
+y2u.be		redirect ~^[^\/?#]*\/\/[^\/?#]*\/([^\/?#]+(?:[?#].*)?)$ =https://youtu.be/$1	own
 ya.ru		search_domain	adguard-specific
 ya.ru		search_source	adguard-specific
 yahoo-mbga.jp		_ref	adguard-specific

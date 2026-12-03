@@ -18,8 +18,9 @@ class ShareActivity : Activity() {
         if (resumed) finish() else resumed = true
     }
 
+    // The target's result goes back to the sender as it came, so lint.xml ignores UnsafeIntentLaunch here: https://googlesamples.github.io/android-custom-lint-rules/checks/UnsafeIntentLaunch.md.html
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        setResult(resultCode)
+        setResult(resultCode, data)
         finish()
     }
 

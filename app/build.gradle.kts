@@ -189,9 +189,6 @@ abstract class CheckRules : DefaultTask() {
     @get:Input
     abstract val maxAge: Property<Long>
 
-    @get:Input
-    abstract val today: Property<String>
-
     @TaskAction
     fun run() {
         val fix = "run python3 tools/rules/sync.py"
@@ -202,7 +199,7 @@ abstract class CheckRules : DefaultTask() {
                 if (digest.joinToString("") { byte -> "%02x".format(byte) } != parts[2]) throw GradleException("${parts[1]} changed since the rules were built; $fix pinned")
             }
             if (parts[0] == "synced" && maxAge.get() >= 0) {
-                val age = ChronoUnit.DAYS.between(LocalDate.parse(parts[1]), LocalDate.parse(today.get()))
+                val age = ChronoUnit.DAYS.between(LocalDate.parse(parts[1]), LocalDate.now())
                 if (age > maxAge.get()) throw GradleException("The rules were synced $age days ago; $fix, or pass -Pbugged.staleRules=true")
             }
         }
@@ -216,7 +213,6 @@ fun checkRules(name: String, age: Long) = tasks.register<CheckRules>(name) {
     files.from(entries.map { base.file(it) })
     root.set(base.asFile.path)
     maxAge.set(age)
-    today.set(LocalDate.now().toString())
 }
 
 val checkRules = checkRules("checkRules", -1)

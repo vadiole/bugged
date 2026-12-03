@@ -137,13 +137,14 @@ def emit(origins):
     return '\n'.join(lines) + '\n'
 
 
-def redirects(origins):
+def redirects(origins, order):
     lines = []
-    for (key, condition, keep, steps), names in origins.items():
+    for rule, names in origins.items():
+        key, condition, keep, steps = rule
         if keep is None:
             assert '\n' not in key + condition + steps and ' ' not in key, (key, condition, steps)
             headers = ['!'] * (OWN in names) + ['@' + header for header in condition.split(' ') if header]
-            lines.append((key, OWN not in names, len(lines), ' '.join([key] + headers + [steps])))
+            lines.append((key, OWN not in names, order.get(rule, len(lines)), ' '.join([key] + headers + [steps])))
     return '\n'.join(line[3] for line in sorted(lines)) + '\n'
 
 
@@ -174,12 +175,15 @@ def main():
     entries = []
     failures = []
     heads = {}
+    order = {}
 
     def take(name, parser, data):
         rules, skipped, errors = convert.PARSERS[parser](data.decode('utf-8', 'replace'))
         failures.extend('%s: %s' % (name, error) for error in errors)
         for rule, _ in rules:
             origins.setdefault(rule, set()).add(name)
+            if name == OWN:
+                order.setdefault(rule, len(order))
         return len(rules), skipped
 
     for name, parser, location in sources():
@@ -202,7 +206,7 @@ def main():
     rules = emit(origins)
     after = table(origins)
     report(read(ORIGINS).decode() if os.path.exists(ORIGINS) else '', after)
-    for path, text in ((RULES, rules), (REDIRECTS, redirects(origins)), (ORIGINS, after)):
+    for path, text in ((RULES, rules), (REDIRECTS, redirects(origins, order)), (ORIGINS, after)):
         with open(path, 'w') as file:
             file.write(text)
     synced = lock['synced'] if pinned and lock['synced'] else datetime.date.today().isoformat()

@@ -33,6 +33,10 @@ def quote(text):
     return re.escape(text).replace('\\ ', '\\x20').replace(' ', '\\x20')
 
 
+def compiled(regex):
+    return re.compile(regex.replace('(?>', '(?:'))
+
+
 def portable(body):
     out = []
     depth = 0
@@ -71,7 +75,7 @@ def portable(body):
             if not re.match(r'\{\d+(,\d*)?\}', body[at:]):
                 raise Unsupported('regex brace')
             out.append(char)
-        elif char == '(' and body[at + 1:at + 2] == '?' and body[at + 2:at + 3] not in (':', '=', '!', 'i'):
+        elif char == '(' and body[at + 1:at + 2] == '?' and body[at + 2:at + 3] not in (':', '=', '!', 'i', '>'):
             raise Unsupported('regex group ' + body[at:at + 4])
         elif char == ' ':
             out.append('\\x20')
@@ -80,7 +84,7 @@ def portable(body):
         at += 1
     text = ''.join(out)
     try:
-        re.compile(text)
+        compiled(text)
     except re.error as error:
         raise Unsupported('regex does not compile: %s' % error)
     return text
@@ -339,7 +343,7 @@ def ends(text, at):
 
 def capture(body):
     regex = portable(body)
-    if re.compile(regex).groups < 1:
+    if compiled(regex).groups < 1:
         raise Unsupported('regex captures nothing')
     return '~' + regex
 
@@ -347,12 +351,12 @@ def capture(body):
 def step(raw):
     if raw.startswith('/'):
         token = capture(raw[1:-1])
-        if re.compile(token[1:]).groups != 1:
+        if compiled(token[1:]).groups != 1:
             raise Unsupported('regex with several groups')
         return token
     if raw == '#' or re.fullmatch(r'&[1-9]\d*', raw) or raw == '+https':
         return raw
-    if raw.startswith('?') and len(raw) > 1:
+    if raw[0] in '?=' and len(raw) > 1:
         return raw
     if raw in ('-base64', '-safebase64'):
         return '-base64'

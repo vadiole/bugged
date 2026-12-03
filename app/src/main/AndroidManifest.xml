@@ -46,7 +46,7 @@
 
         <activity
             android:name=".ShareActivity"
-            android:excludeFromRecents="true"
+            android:autoRemoveFromRecents="true"
             android:exported="true"
             android:label="@string/clip_label"
             android:taskAffinity=""

@@ -94,7 +94,7 @@ https://www.google.com/maps/place/Eiffel+Tower/@48.85,2.29,17z?entry=ttu&g_ep=Eg
 https://play.google.com/store/apps/details?id=org.example.app&pcampaignid=web_share https://play.google.com/store/apps/details?id=org.example.app
 https://docs.google.com/document/d/1AbCdEf/edit?usp=sharing&tab=t.0 https://docs.google.com/document/d/1AbCdEf/edit?usp=sharing&tab=t.0
 https://www.bing.com/search?q=android&form=QBLH&sp=-1&pq=androi&sc=10-6&qs=n&cvid=ABC123 https://www.bing.com/search?q=android
-https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16&sp=point.48.8584_2.2945_Eiffel%20Tower&form=QBLH https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16
+https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16&sp=point.48.8584_2.2945_Eiffel%20Tower&form=QBLH https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16&sp=point.48.8584_2.2945_Eiffel%20Tower
 https://www.nytimes.com/2026/01/01/technology/ai.html?smid=nytcore-android-share&sgrp=c-cb https://www.nytimes.com/2026/01/01/technology/ai.html
 https://www.nytimes.com/2026/01/01/technology/ai.html?unlocked_article_code=1.AbC.dEf&smid=url-share https://www.nytimes.com/2026/01/01/technology/ai.html?unlocked_article_code=1.AbC.dEf
 https://medium.com/@someone/a-post-1a2b3c4d5e6f?source=social.tw https://medium.com/@someone/a-post-1a2b3c4d5e6f
@@ -128,7 +128,7 @@ https://youtube.com.example.net/watch?v=abc&si=xyz https://youtube.com.example.n
 https://example.com/page#utm_source=newsletter&fbclid=abc https://example.com/page#utm_source=newsletter&fbclid=abc
 https://example.com/?utm=1&utmsource=2 https://example.com/?utm=1&utmsource=2
 https://news.example.com/story?fb_comment_id=1234567890_987654 https://news.example.com/story
-https://univis.uni-erlangen.de/form?__s=2&dsc=anew/lecture_view https://univis.uni-erlangen.de/form?dsc=anew/lecture_view
+https://univis.uni-erlangen.de/form?__s=2&dsc=anew/lecture_view https://univis.uni-erlangen.de/form?__s=2&dsc=anew/lecture_view
 https://www.wikipedia.org/w/index.php?title=Kotlin&oldid=123456&action=history https://www.wikipedia.org/w/index.php?title=Kotlin&oldid=123456&action=history
 https://maps.google.com/?q=48.8584,2.2945&ll=48.8584,2.2945&z=17 https://maps.google.com/?q=48.8584,2.2945&ll=48.8584,2.2945&z=17
 https://example.com/redirect?url=https%3A%2F%2Fother.example%2F https://example.com/redirect?url=https%3A%2F%2Fother.example%2F
@@ -507,7 +507,9 @@ https://space.bilibili.com/?mid=12345 https://space.bilibili.com/?mid=12345
 https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER
 https://www.bing.com/ck/a?!&&p=abc&u=a1aHR0cHM6Ly9leGFtcGxlLmNvbS9hP2I9MQ&ntb=1 https://example.com/a?b=1
 https://www.bing.com/ck/a?!&&p=abc&u=a1not*base64&ntb=1 https://www.bing.com/ck/a?!&&p=abc&u=a1not*base64&ntb=1
-https://y2u.be/dQw4w9WgXcQ https://www.youtube.com/watch?v=dQw4w9WgXcQ
+https://y2u.be/dQw4w9WgXcQ https://youtu.be/dQw4w9WgXcQ
+https://y2u.be/dQw4w9WgXcQ?t=30&si=AbCdEf123 https://youtu.be/dQw4w9WgXcQ?t=30
+https://y2u.be/ https://y2u.be/
 https://tracking.cds.dmm.com/v1/tracking/click?ic_key=eyJh.eyJsaW5rX3VybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vcD94PTEifQ.sig https://example.com/p?x=1
 https://www.hs.fi/art-2000001.html#Echobox=1700000000 https://www.hs.fi/art-2000001.html
 https://www.hs.fi/art-2000001.html#comments https://www.hs.fi/art-2000001.html#comments

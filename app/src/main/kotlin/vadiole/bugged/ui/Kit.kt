@@ -58,11 +58,14 @@ internal fun View.onBars(apply: (Insets) -> Unit) {
 }
 
 @SuppressLint("AppBundleLocaleChanges")
-internal fun Context.systemString(resource: Int): String {
-    if (Build.VERSION.SDK_INT < 33) return getString(resource)
-    val configuration = Configuration(resources.configuration)
-    configuration.setLocales(getSystemService(LocaleManager::class.java).systemLocales)
-    return createConfigurationContext(configuration).getString(resource)
+internal fun Context.systemString(resource: Int, vararg arguments: Any): String {
+    var context = this
+    if (Build.VERSION.SDK_INT >= 33) {
+        val configuration = Configuration(resources.configuration)
+        configuration.setLocales(getSystemService(LocaleManager::class.java).systemLocales)
+        context = createConfigurationContext(configuration)
+    }
+    return if (arguments.isEmpty()) context.getString(resource) else context.getString(resource, *arguments)
 }
 
 internal fun Context.copy(text: String) {

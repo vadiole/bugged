@@ -324,7 +324,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
         while (at < text.length) {
             val point = text.codePointAt(at)
             val size = Character.charCount(point)
-            if (plain(point) || point == '\''.code) {
+            if (plain(point)) {
                 result.append(text, at, at + size)
             } else {
                 for (byte in text.substring(at, at + size).toByteArray(StandardCharsets.UTF_8)) {
