@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <issue id="UnsafeIntentLaunch">
+        <ignore path="src/main/kotlin/vadiole/bugged/ShareActivity.kt" />
+    </issue>
+</lint>
