@@ -72,13 +72,11 @@
 *		^gbraid	firefox
 *		^gclid	firefox
 *		^hsctatracking	firefox
-*		^li_fat_id	own
 *		^mc_eid	firefox
 *		^mkt_tok	firefox
 *		^msclkid	firefox
 *		^oly_anon_id	firefox
 *		^oly_enc_id	firefox
-*		^rdt_cid	own
 *		^refsrc	dandelion
 *		^sharedid	dandelion
 *		^subid2	dandelion
@@ -803,6 +801,7 @@
 *		lctid	dandelion
 *		ldtag_cl	adguard-general dandelion
 *		lgw_code	dandelion
+*		li_fat_id	own
 *		li_medium	dandelion
 *		li_source	dandelion
 *		line_uid	adguard-general dandelion
@@ -1028,6 +1027,7 @@
 *		rbx_campaign	dandelion
 *		rbx_medium	dandelion
 *		rbx_source	dandelion
+*		rdt_cid	own
 *		recommended_by	adguard-general
 *		recommended_code	adguard-general
 *		recs_source	dandelion
@@ -1046,7 +1046,6 @@
 *		refd	dandelion
 *		refer_code	dandelion
 *		referralCode	dandelion
-*		referrer=appmetrica_tracking_id	adguard-general
 *		referringSource	dandelion
 *		relatedposts_hit	dandelion
 *		relatedposts_origin	dandelion
@@ -1420,6 +1419,7 @@
 *		~^ref=thediff\.co$	dandelion
 *		~^ref=underfl0w\.com$	dandelion
 *		~^ref=winstall$	dandelion
+*		~^referrer=appmetrica_tracking_id$	adguard-general
 *		~^refsource=webgains$	dandelion
 *		~^source=admitad$	dandelion
 *		~^source=cj$	dandelion
@@ -2129,9 +2129,9 @@ agentprovocateur.com		cmp	dandelion
 agentprovocateur.com		mid	dandelion
 agoda.com		tag	adguard-specific
 ai-porn.ai		ref	adguard-specific
-airbnb.com		^source_impression_id	own
-airbnb.com		^unique_share_id	own
-airbnb.com		^viralityentrypoint	own
+airbnb.com		source_impression_id	own
+airbnb.com		unique_share_id	own
+airbnb.com		viralityEntryPoint	own
 airplanes.live		ref	dandelion
 airvpn.org		referred_by	adguard-specific
 akakce.com	/r/?c=	u	adguard-specific
@@ -2149,22 +2149,22 @@ alibaba.com		categoryIds	dandelion
 alibi.fi		shared	dandelion
 alibi.fi		shared*	dandelion
 alice.yandex.ru		utm_to	adguard-specific
-aliexpress.*		^biztype	own
-aliexpress.*		^businesstype	own
-aliexpress.*		^cv	own
-aliexpress.*		^dp	own
-aliexpress.*		^gps-id	own
-aliexpress.*		^initiative_id	own
-aliexpress.*		^scm	own
-aliexpress.*		^shareid	own
-aliexpress.*		^social_params	own
-aliexpress.*		^spm	own
-aliexpress.*		^spreadtype	own
-aliexpress.*		^srcsns	own
-aliexpress.*		^terminal_id	own
-aliexpress.*		^utparam	own
+aliexpress.*		bizType	own
+aliexpress.*		businessType	own
+aliexpress.*		cv	own
+aliexpress.*		dp	own
+aliexpress.*		gps-id	own
+aliexpress.*		initiative_id	own
+aliexpress.*		scm	own
+aliexpress.*		shareid	own
 aliexpress.*		sk	dandelion
+aliexpress.*		social_params	own
+aliexpress.*		spm	own
+aliexpress.*		spreadType	own
 aliexpress.*		src	dandelion
+aliexpress.*		srcSns	own
+aliexpress.*		terminal_id	own
+aliexpress.*		utparam	own
 aliexpress.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?aliexpress\..*/item/	pvid	dandelion
 aliexpress.com		algo_exp_id	adguard-specific
 aliexpress.com		sourceType	dandelion
@@ -2199,13 +2199,8 @@ altcustoms.com		ref	dandelion
 alza.de	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?alza\.de/.*\.htm	kampan	adguard-specific
 am730.com.hk		ncid	adguard-specific
 amazon.*		AssociateTag	adguard-specific
-amazon.*		^_encoding	own
-amazon.*		^aaxitk	own
-amazon.*		^cv_ct_*	own
-amazon.*		^ms3_c	own
-amazon.*		^skiptwisterog	own
-amazon.*		^spia	own
-amazon.*		^starsleft	own
+amazon.*		_encoding	own
+amazon.*		aaxitk	own
 amazon.*		adgrpid	adguard-specific
 amazon.*		asc_*	dandelion
 amazon.*		asc_campaign	adguard-specific ublock-privacy
@@ -2216,6 +2211,7 @@ amazon.*		camp	adguard-specific dandelion
 amazon.*		channel	dandelion
 amazon.*		creative	adguard-specific
 amazon.*		creativeASIN	adguard-specific
+amazon.*		cv_ct_*	own
 amazon.*		dchild	adguard-specific
 amazon.*		field-lbr_brands_browse-bin	adguard-specific
 amazon.*		hvadid	adguard-specific
@@ -2231,6 +2227,7 @@ amazon.*		initialIssue	adguard-specific
 amazon.*		isDramIntegrated	adguard-specific
 amazon.*		linkCode	adguard-specific
 amazon.*		linkId	adguard-specific dandelion
+amazon.*		ms3_c	own
 amazon.*		newts	dandelion
 amazon.*		pd_rd_i	adguard-specific
 amazon.*		pd_rd_r	adguard-specific
@@ -2252,7 +2249,10 @@ amazon.*		refRID	adguard-specific
 amazon.*		ref_	dandelion
 amazon.*		returnFromLogin	dandelion
 amazon.*		shoppingPortalEnabled	adguard-specific
+amazon.*		skipTwisterOG	own
+amazon.*		spia	own
 amazon.*		sr	dandelion
+amazon.*		starsLeft	own
 amazon.*		tag	adguard-specific
 amazon.*		th	adguard-specific
 amazon.*		ts_id	adguard-specific
@@ -2261,7 +2261,6 @@ amazon.*		vtr	adguard-specific
 amazon.*		~^=$	dandelion
 amazon.*		~^\*Version\*(?:=|$)	dandelion
 amazon.*		~^\*entries\*(?:=|$)	dandelion
-amazon.*		-^th	own
 amazon.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?amazon\..*/.*dp/	dib	adguard-specific
 amazon.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?amazon\..*/.*dp/	dib_tag	adguard-specific
 amazon.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?amazon\..*/.*dp/	keywords	adguard-specific
@@ -3023,9 +3022,9 @@ amazon.sg		tag	brave-clean
 amazon.sg		th	brave-clean
 amazon.sg		ufe	brave-clean
 ambcrypto.com		wp_source	dandelion
-amc.yandex.ru		ad_type=banner	adguard-specific
 amc.yandex.ru		cmn_id	adguard-specific
 amc.yandex.ru		crv_id	adguard-specific
+amc.yandex.ru		~^ad_type=banner$	adguard-specific
 ameblo.jp		adxarea	adguard-specific
 ameblo.jp		frm_id	adguard-specific
 americanas.com.br		DCSext.recom	adguard-specific
@@ -3121,8 +3120,6 @@ app.snyk.io		from	dandelion
 app.snyk.io		page	dandelion
 app.startpage.com		source	adguard-specific
 appdownload.superhi-tech.com	-googlevideo.com	source	dandelion
-apple.com		^itscg	own
-apple.com		^itsct	own
 apple.com		afid	adguard-specific
 apple.com		cId	dandelion
 apple.com		cid	adguard-specific dandelion
@@ -3130,6 +3127,8 @@ apple.com		ct	adguard-specific dandelion
 apple.com		ctx_brand	dandelion
 apple.com		fnode	dandelion
 apple.com		ign-*	dandelion
+apple.com		itscg	own
+apple.com		itsct	own
 apple.com		lId	dandelion
 apple.com		mttn3pid	dandelion
 apple.com		mttnagencyid	dandelion
@@ -3562,15 +3561,14 @@ bindright.com		keyword	dandelion
 bing.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\..*/account/action	-cc	dandelion
 bing.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\..*/ws/redirect/	-!	dandelion
 bing.com		^form	own
-bing.com		^pq	own
-bing.com		^qs	own
 bing.com		cvid	adguard-specific
 bing.com		entrypoint	dandelion
+bing.com		pq	own
+bing.com		qs	own
 bing.com		ref	dandelion
 bing.com		sc	dandelion
 bing.com		sk	dandelion
 bing.com		~^sh[b-np-z0-9]	dandelion
-bing.com		-^sp	own
 bing.com	/?	^form	dandelion
 bing.com	/search?	FPIG	dandelion
 bing.com	/search?	cvid	dandelion
@@ -3615,7 +3613,6 @@ blogostoks.com		!	adguard-specific
 blogs.oracle.com		pcode	dandelion
 blogs.oracle.com	-googlevideo.com	source	dandelion
 blogtrottr.com		lctg	adguard-specific
-bloomberg.com		^cmpid=	dandelion
 bloomberg.com		amp;utm_campaign	adguard-specific
 bloomberg.com		amp;utm_medium	adguard-specific
 bloomberg.com		fromMostRead	dandelion
@@ -3625,6 +3622,7 @@ bloomberg.com		re_source	dandelion
 bloomberg.com		sref	adguard-specific dandelion
 bloomberg.com		srnd	adguard-specific brave-clean
 bloomberg.com		trk	brave-clean
+bloomberg.com		~(?i)^cmpid=$	dandelion
 bloomberglaw.com		in_source	brave-clean
 bloomberglaw.com		leadSource	brave-clean
 bloomberglaw.com		srnd	brave-clean
@@ -3657,8 +3655,8 @@ bookbang.jp		ui_source	adguard-specific
 bookdepository.com		qid	dandelion
 bookdepository.com		ref	dandelion
 bookdepository.com		sr	dandelion
-booking.com		^label	own
-booking.com		^srepoch	own
+booking.com		label	own
+booking.com		srepoch	own
 booklive.jp	/vcentry/landing?	-vc_lpp	adguard-allowlist
 bookoffonline.co.jp		xadid	adguard-specific
 booksamillion.com		PID	dandelion
@@ -4161,7 +4159,7 @@ dailyshincho.jp		ui_campaign	adguard-specific
 dailyshincho.jp		ui_medium	adguard-specific
 dailyshincho.jp		ui_source	adguard-specific
 daohang.qq.com		fr	adguard-specific
-daraz.*		^spm	own
+daraz.*		spm	own
 daraz.*		~spm=|scm=|from=|keyori=|sugg=|search=|mp=|c=|^abtest|^abbucket|pos=|themeID=|algArgs=|clickTrackInfo=|acm=|item_id=|version=|up_id=|pvid=	adguard-specific
 daraz.com.bd		channelLpJumpArgs	dandelion
 daraz.com.bd		fs_ab	dandelion
@@ -4414,20 +4412,19 @@ easyfundraising.org.uk		efr_source	adguard-specific dandelion
 easynotebooks.de		channable	adguard-specific
 easynotebooks.de		sPartner	adguard-specific
 ebay.*		MT_ID	dandelion
-ebay.*		^_trksid	own
-ebay.*		^campid	own
-ebay.*		^itmmeta	own
-ebay.*		^itmprp	own
-ebay.*		^mkrid	own
 ebay.*		^siteid	dandelion
-ebay.*		^sssrc	own
+ebay.*		_trksid	own
 ebay.*		amdata	dandelion
+ebay.*		campid	own
 ebay.*		cmpgn	dandelion
 ebay.*		crlp	dandelion
 ebay.*		device	dandelion
 ebay.*		geo_id	dandelion
 ebay.*		hash	dandelion
-ebay.*		-^epid	own
+ebay.*		itmmeta	own
+ebay.*		itmprp	own
+ebay.*		mkrid	own
+ebay.*		sssrc	own
 ebay.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?ebay\..*/itm	_skw	adguard-specific
 ebay.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?ebay\..*/itm	customid	adguard-specific
 ebay.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?ebay\..*/itm	toolid	adguard-specific
@@ -4512,9 +4509,9 @@ eodhistoricaldata.com		ref	dandelion
 eonline.com		content	dandelion
 eonline.com		medium	dandelion
 eonline.com	-googlevideo.com	source	dandelion
-epicgames.com		^epic_gameid	own
 epicgames.com		epic_affiliate	adguard-specific dandelion
 epicgames.com		epic_gameId	adguard-specific dandelion
+epicgames.com		epic_gameid	own
 epidemicsound.com		_us	dandelion
 epidemicsound.com		_usx	dandelion
 eplus.by		de_utm_source	adguard-specific
@@ -5098,7 +5095,6 @@ fiverr.com		ref_ctx_id	adguard-specific
 fiverr.com		source	adguard-specific
 fiverr.com	-googlevideo.com	source	dandelion
 flaticon.com	-platform.twitter.com	origin	dandelion
-flipkart.com		^qh	own
 flipkart.com		_refId	adguard-specific
 flipkart.com		affExtParam	adguard-specific
 flipkart.com		affExtParam*	adguard-specific
@@ -5114,11 +5110,10 @@ flipkart.com		pageUID	adguard-specific
 flipkart.com		ppn	dandelion
 flipkart.com		ppt	dandelion
 flipkart.com		pwsvid	adguard-specific
+flipkart.com		qH	own
 flipkart.com		srno	dandelion
 flipkart.com		ssid	adguard-specific dandelion
 flipkart.com		store	adguard-specific dandelion
-flipkart.com		-^lid	own
-flipkart.com		-^marketplace	own
 flugladen.de	/checkout/metalanding	af	adguard-specific
 flugladen.de	/checkout/metalanding	ci	adguard-specific
 flugladen.de	/checkout/metalanding	cmp	adguard-specific
@@ -5637,11 +5632,10 @@ instacart.com		ic_medium	dandelion
 instacart.com		ic_source	adguard-specific dandelion
 instacart.com		improvedParams	dandelion
 instagram.com		:tag4	own
-instagram.com		^cnvx	own
-instagram.com		^lqvp	own
 instagram.com		campaign	dandelion
 instagram.com		channel	dandelion
 instagram.com		click_source	adguard-specific dandelion
+instagram.com		cnvx	own
 instagram.com		content	dandelion
 instagram.com		cplk	adguard-specific dandelion
 instagram.com		dlrf	adguard-specific dandelion
@@ -5653,6 +5647,7 @@ instagram.com		igsh	adguard-specific brave-query dandelion
 instagram.com		igshid	adguard-specific brave-query ublock-privacy
 instagram.com		igsi	adguard-specific dandelion
 instagram.com		lid	dandelion
+instagram.com		lqvp	own
 instagram.com		mdxt	adguard-specific dandelion
 instagram.com		medium	dandelion
 instagram.com		mid	dandelion
@@ -6100,7 +6095,7 @@ mailtrack.io	/trace/link/	userId	adguard-specific
 mainichi.jp		inb	adguard-specific
 mainichikirei.jp		ext_m	adguard-specific
 make.com		fromImt	dandelion
-makemytrip.com		^cmp	own
+makemytrip.com		cmp	own
 mall.kinarino.jp		karea	adguard-specific
 mall.kinarino.jp		klay	adguard-specific
 malwarebytes.com		ADDITIONAL_AFFID	dandelion
@@ -6227,10 +6222,10 @@ merrell.com		^siteid	dandelion
 merrell.com		ref	dandelion
 messenger.com		Medium	dandelion
 messenger.com		Source	dandelion
-messenger.com		^rdid	own
 messenger.com		hc_*	dandelion
 messenger.com		lst	dandelion
 messenger.com		pn_*	dandelion
+messenger.com		rdid	own
 messenger.com		referral_code	dandelion
 messenger.com		referral_story_type	dandelion
 messenger.com		tracking	dandelion
@@ -6392,7 +6387,7 @@ naturalizer.com		^pubname	dandelion
 nautica.com	-googlevideo.com	source	dandelion
 navan.com		source	adguard-specific
 navan.com	-googlevideo.com	source	dandelion
-naver.com		^napm	own
+naver.com		NaPm	own
 nbcnews.com		cid	dandelion
 nbcnews.com		repost	dandelion
 ncctv.co.jp		ri	adguard-specific
@@ -6854,9 +6849,9 @@ photoshop.adobe.com		promoid	dandelion
 pieces.com		clickedFromCategory	dandelion
 pinkbike.com		pbref	dandelion
 pinterest.*	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?pinterest\..*/\?mt=login(?:[^\w\-.%]|$)	mt	dandelion
-pinterest.com		^invite_code	own
-pinterest.com		^sender	own
-pinterest.com		^sfo	own
+pinterest.com		invite_code	own
+pinterest.com		sender	own
+pinterest.com		sfo	own
 pitchfork.com		bxid	brave-clean
 pitchfork.com		cndid	brave-clean
 pitchfork.com		esrc	brave-clean
@@ -7329,7 +7324,6 @@ shein.co.uk		phone_code	adguard-specific
 shein.co.uk		ref	adguard-specific
 shein.co.uk		src_module	adguard-specific
 shein.co.uk		src_tab_page_id	adguard-specific
-shein.com		^src_identifier	own
 shein.com		_t	dandelion
 shein.com		adp	dandelion
 shein.com		from_country	adguard-specific dandelion
@@ -7343,6 +7337,7 @@ shein.com		ref	adguard-specific dandelion
 shein.com		rep	dandelion
 shein.com		ret	dandelion
 shein.com		scici	dandelion
+shein.com		src_identifier	own
 shein.com		src_module	adguard-specific
 shein.com		src_tab_page_id	adguard-specific
 shein.com		srctype	dandelion
@@ -7603,7 +7598,6 @@ spotfund.com		source	adguard-specific
 spotfund.com	-googlevideo.com	source	dandelion
 spotify.com		context	dandelion
 spotify.com		referral	dandelion
-spotify.com		-^context	own
 spreadprivacy.com		s	dandelion
 sprinklr.com	/api/livechat/event/	cursor	adguard-specific
 squarespace.com		channel	dandelion
@@ -7701,9 +7695,9 @@ stvkr.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?stvkr\.com/v.*/click\-	sa	adg
 stvkr.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?stvkr\.com/v.*/click\-	timezone	adguard-specific
 stvkr.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?stvkr\.com/v.*/click\-	widht	adguard-specific
 subscribe.gq.com	-googlevideo.com	source	dandelion
-substack.com		^showwelcomeonshare	own
 substack.com		r	dandelion
 substack.com		sd	dandelion
+substack.com		showWelcomeOnShare	own
 substack.com		triedRedirect	adguard-specific dandelion
 sunbasket.com		msb1	dandelion
 sunbasket.com		msb2	dandelion
@@ -7765,19 +7759,11 @@ tanabibliotek.no		~^.*arena_facet_queries=.*$	dandelion
 tanabibliotek.no		~^.*arena_search_query=.*$	dandelion
 tanabibliotek.no		~^.*arenaportlet_back_url=.*$	dandelion
 tandfonline.com		src	dandelion
-taobao.com		^ali_refid	own
-taobao.com		^ali_trackid	own
-taobao.com		^cpp	own
-taobao.com		^share_crt_v	own
-taobao.com		^shareurl	own
-taobao.com		^short_name	own
-taobao.com		^sourcetype	own
-taobao.com		^sp_tk	own
-taobao.com		^spm	own
-taobao.com		^suid	own
-taobao.com		^un	own
 taobao.com		activityId	adguard-specific
+taobao.com		ali_refid	own
+taobao.com		ali_trackid	own
 taobao.com		app_pvid	adguard-specific
+taobao.com		cpp	own
 taobao.com		fpChannel	dandelion
 taobao.com		fpChannelSig	dandelion
 taobao.com		maskChannel	dandelion
@@ -7786,9 +7772,17 @@ taobao.com		priceTId	dandelion
 taobao.com		ptl	adguard-specific
 taobao.com		pvid	adguard-specific
 taobao.com		scm	adguard-specific
+taobao.com		share_crt_v	own
+taobao.com		shareurl	own
+taobao.com		short_name	own
+taobao.com		sourceType	own
+taobao.com		sp_tk	own
+taobao.com		spm	own
+taobao.com		suid	own
 taobao.com		traceId	adguard-specific
 taobao.com		u_channel	dandelion
 taobao.com		umpChannel	dandelion
+taobao.com		un	own
 taobao.com		union_lens	adguard-specific
 taobao.com		utparam	adguard-specific dandelion
 taobao.com		xId	adguard-specific
@@ -8028,7 +8022,6 @@ ticketweb.uk		wt.mc_id	brave-clean
 tiendatec.es		src	dandelion
 tierlist.com		ref	dandelion
 tigerdirect.com		^srccode	dandelion
-tiktok.com		^timestamp	own
 tiktok.com		_d	adguard-specific dandelion
 tiktok.com		_r	adguard-specific dandelion
 tiktok.com		_t	adguard-specific brave-clean
@@ -8052,6 +8045,7 @@ tiktok.com		share_link_id	adguard-specific
 tiktok.com		share_region	adguard-specific
 tiktok.com		social_share_type	adguard-specific
 tiktok.com		t	dandelion
+tiktok.com		timestamp	own
 tiktok.com		trackParams	adguard-specific
 tiktok.com		tt_from	adguard-specific dandelion
 tiktok.com		u_code	adguard-specific
@@ -8074,10 +8068,7 @@ tix.axs.com		-!	adguard-allowlist
 tix.axs.com		-irclickid	adguard-allowlist
 tkqlhce.com		sdate	dandelion
 tkqlhce.com		sid	dandelion
-tmall.com		^ali_refid	own
-tmall.com		^pvid	own
-tmall.com		^scm	own
-tmall.com		^spm	own
+tmall.com		ali_refid	own
 tmall.com		ali_trackid	adguard-specific
 tmall.com		bxsign	adguard-specific
 tmall.com		fpChannel	dandelion
@@ -8085,6 +8076,9 @@ tmall.com		fpChannelSig	dandelion
 tmall.com		maskChannel	dandelion
 tmall.com		ns	dandelion
 tmall.com		priceTId	dandelion
+tmall.com		pvid	own
+tmall.com		scm	own
+tmall.com		spm	own
 tmall.com		u_channel	dandelion
 tmall.com		umpChannel	dandelion
 tmall.com		union_lens	adguard-specific
@@ -8564,8 +8558,8 @@ vultr.com		ref	dandelion
 walgreens.com		CID	dandelion
 walgreens.com		PID	dandelion
 walgreens.com		SID	dandelion
-walmart.com		^ath	own
-walmart.com		^ath*	own
+walmart.com		ath	own
+walmart.com		ath*	own
 walmart.com		from	adguard-specific
 walmart.com		mi_u	dandelion
 walmart.com		pid	dandelion
@@ -8706,7 +8700,6 @@ wsj.com		inttrackingcode	dandelion
 wsj.com		mod	adguard-specific
 wsj.com		reflink	adguard-specific dandelion
 wsj.com		trackingCode	dandelion
-wsj.com		-^st	own
 wuzhuiso.com		src	adguard-specific dandelion ublock-privacy
 wwe.com		PID	dandelion
 wwe.com		SID	dandelion
@@ -13299,13 +13292,13 @@ xhplanet2.com		pb	dandelion
 xhtab2.com		pb	dandelion
 xhwebsite.com		pb	dandelion
 xhwide1.com		pb	dandelion
-xiaohongshu.com		^author_share	own
-xiaohongshu.com		^ignoreengage	own
-xiaohongshu.com		^shareredid	own
 xiaohongshu.com		app_platform	adguard-specific dandelion
 xiaohongshu.com		app_version	adguard-specific dandelion
 xiaohongshu.com		apptime	dandelion
 xiaohongshu.com		appuid	dandelion
+xiaohongshu.com		author_share	own
+xiaohongshu.com		ignoreEngage	own
+xiaohongshu.com		shareRedId	own
 xiaohongshu.com		share_channel	adguard-specific dandelion
 xiaohongshu.com		share_from_user_hidden	dandelion
 xiaohongshu.com		share_id	adguard-specific dandelion
@@ -13371,10 +13364,10 @@ youtu.be		is	adguard-specific brave-clean dandelion ublock-privacy
 youtu.be		pp	brave-clean
 youtu.be		si	adguard-specific brave-clean brave-query dandelion ublock-privacy
 youtu.be		source_ve_path	brave-clean
-youtube-nocookie.com		^is	own
-youtube-nocookie.com		^si	own
 youtube-nocookie.com		embeds_referring_euri	adguard-specific
 youtube-nocookie.com		embeds_referring_origin	adguard-specific
+youtube-nocookie.com		is	own
+youtube-nocookie.com		si	own
 youtube-nocookie.com		source_ve_path	adguard-specific
 youtube.com		ab_channel	dandelion
 youtube.com		bp	dandelion

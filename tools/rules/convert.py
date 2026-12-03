@@ -93,6 +93,8 @@ def plain(raw, loose):
     name = re.sub(r'%([0-9A-Fa-f]{2})', decode, raw)
     if not name:
         raise Unsupported('empty parameter name')
+    if '=' in name:
+        return '~' + ('(?i)' if loose else '') + '^' + quote(name) + '$'
     if name[0] in SIGILS or '*' in name or ' ' in name:
         return '~' + ('(?i)' if loose else '') + '^' + quote(name) + '(?:=|$)'
     return '^' + name.lower() if loose else name
@@ -373,4 +375,4 @@ def firefox(text):
     return rules, {}, []
 
 
-PARSERS = {'adblock': adblock, 'own': lambda text: adblock(text, True), 'match': match, 'firefox': firefox}
+PARSERS = {'adblock': adblock, 'match': match, 'firefox': firefox}

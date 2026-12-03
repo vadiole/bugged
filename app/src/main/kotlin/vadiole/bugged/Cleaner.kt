@@ -18,12 +18,13 @@ class Cleaner(private val rules: String, private val redirects: String) {
         val loosePrefixes = ArrayList<String>()
         val patterns = ArrayList<Pattern>()
 
-        fun matches(name: String, lower: String, pair: String, regex: Boolean): Boolean {
+        fun matches(name: String, lower: String, pair: String, regex: Boolean, lenient: Boolean): Boolean {
             if (empty) return false
             if (all || name in exact || lower in loose) return true
             for (prefix in prefixes) if (name.length > prefix.length && name.startsWith(prefix)) return true
             for (prefix in loosePrefixes) if (lower.length > prefix.length && lower.startsWith(prefix)) return true
-            if (regex) for (pattern in patterns) if (pattern.matcher(pair).find()) return true
+            if (!regex || pair.length > MAX_REGEX) return lenient && patterns.size > 0
+            for (pattern in patterns) if (pattern.matcher(pair).find()) return true
             return false
         }
     }
@@ -37,12 +38,12 @@ class Cleaner(private val rules: String, private val redirects: String) {
         var pattern: Pattern? = null
         var excluded: List<String>? = null
 
-        fun applies(keys: ArrayList<String>, target: String, url: String, regex: Boolean): Boolean {
+        fun applies(keys: ArrayList<String>, target: String, start: String): Boolean {
             if (broken) return false
             val prefix = prefix
             if (prefix != null && !target.regionMatches(0, prefix, 0, prefix.length, ignoreCase = true)) return false
             val pattern = pattern
-            if (pattern != null && !(regex && pattern.matcher(url).find())) return false
+            if (pattern != null && !pattern.matcher(start).find()) return false
             val excluded = excluded
             if (excluded != null) for (key in keys) if (key in excluded) return false
             return true
@@ -176,7 +177,8 @@ class Cleaner(private val rules: String, private val redirects: String) {
         }
         val state = ByteArray(sections.size)
         val target = url.substring(pathAt, hashAt)
-        val regex = url.length <= MAX_REGEX
+        val start = if (url.length > MAX_REGEX) url.substring(0, MAX_REGEX) else url
+        val regex = pairs.size <= MAX_PAIRS
         val result = StringBuilder(url.length).append(base)
         var kept = 0
         var removed = false
@@ -191,16 +193,16 @@ class Cleaner(private val rules: String, private val redirects: String) {
             var strip = false
             for (at in 0 until sections.size) {
                 val section = sections[at]
-                val listed = section.strip.matches(name, lower, pair, regex) ||
+                val listed = section.strip.matches(name, lower, pair, regex, false) ||
                     section.rotating && rotating(lower, pair, glued && index == pairs.size - 1)
-                if (listed && applies(sections, state, at, keys, target, url, regex)) {
+                if (listed && applies(sections, state, at, keys, target, start)) {
                     strip = true
                     break
                 }
             }
             if (strip) {
                 for (at in 0 until sections.size) {
-                    if (sections[at].keep.matches(name, lower, pair, regex) && applies(sections, state, at, keys, target, url, regex)) {
+                    if (sections[at].keep.matches(name, lower, pair, regex, true) && applies(sections, state, at, keys, target, start)) {
                         strip = false
                         break
                     }
@@ -278,8 +280,8 @@ class Cleaner(private val rules: String, private val redirects: String) {
         return null
     }
 
-    private fun applies(sections: ArrayList<Section>, state: ByteArray, at: Int, keys: ArrayList<String>, target: String, url: String, regex: Boolean): Boolean {
-        if (state[at] == UNKNOWN) state[at] = if (sections[at].applies(keys, target, url, regex)) YES else NO
+    private fun applies(sections: ArrayList<Section>, state: ByteArray, at: Int, keys: ArrayList<String>, target: String, start: String): Boolean {
+        if (state[at] == UNKNOWN) state[at] = if (sections[at].applies(keys, target, start)) YES else NO
         return state[at] == YES
     }
 
@@ -668,6 +670,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
     private companion object {
         const val MAX_DEPTH = 5
         const val MAX_REGEX = 4096
+        const val MAX_PAIRS = 512
         const val UNKNOWN: Byte = 0
         const val YES: Byte = 1
         const val NO: Byte = 2

@@ -33,6 +33,14 @@ class CleanerTest {
     }
 
     @Test
+    fun longLinksKeepWhatRegexRulesProtect() {
+        val long = "https://example.com/unsub/?id=" + "x".repeat(5000) + "&utm_source=a"
+        assertEquals(long, cleaner.clean(long))
+        val plain = "https://example.com/page?id=" + "x".repeat(5000)
+        assertEquals(plain, cleaner.clean("$plain&fbclid=a"))
+    }
+
+    @Test
     fun textWithoutLinks() {
         assertEquals("utm_source=x is not a link", cleaner.cleanText("utm_source=x is not a link"))
     }

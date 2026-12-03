@@ -18,7 +18,7 @@ An Android app that removes tracking tags from links you copy and open. Many lin
 
 - Removes tracking tags such as `utm_source`, `fbclid` and `gclid`, and site-specific ones such as YouTube's `si`.
 - Unwraps redirect links such as `google.com/url?q=…` to their destination.
-- Bugged follows the tracker lists that millions of people use in their browsers: AdGuard, Brave, Firefox, uBlock Origin and Actually Legitimate URL Shortener Tool. It also follows their exceptions, because a broken link is worse than a missed tag.
+- The rules come from maintained open lists: AdGuard, Brave, Firefox and uBlock Origin.
 
 #### Stays running
 

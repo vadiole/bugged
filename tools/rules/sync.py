@@ -12,8 +12,9 @@ import convert
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CACHE = os.path.join(ROOT, 'build', 'rules')
+SNAPSHOTS = os.path.join(HERE, 'snapshots')
 LOCK = os.path.join(HERE, 'sources.lock')
-PROVENANCE = os.path.join(HERE, 'provenance.tsv')
+ORIGINS = os.path.join(HERE, 'origins.tsv')
 RULES = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'rules.txt')
 REDIRECTS = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'redirects.txt')
 INPUTS = ['sources.txt', 'local.txt', 'redirects.base', 'convert.py', 'sync.py']
@@ -69,7 +70,9 @@ def load(name, location, pinned, heads):
     os.makedirs(CACHE, exist_ok=True)
     if len(location) == 2:
         repo, path = location
-        commit = pinned[0] if pinned else heads.setdefault(repo, head(repo))
+        if not pinned and repo not in heads:
+            heads[repo] = head(repo)
+        commit = pinned[0] if pinned else heads[repo]
         cached = os.path.join(CACHE, '%s-%s' % (name, commit[:12]))
         if not os.path.exists(cached):
             data = fetch('https://raw.githubusercontent.com/%s/%s/%s' % (repo, commit, path))
@@ -78,12 +81,13 @@ def load(name, location, pinned, heads):
         data = read(cached)
     else:
         commit = '-'
-        cached = os.path.join(CACHE, '%s-%s' % (name, pinned[1][:12])) if pinned else None
-        if cached and os.path.exists(cached):
-            data = read(cached)
+        snapshot = os.path.join(SNAPSHOTS, name)
+        if pinned:
+            data = read(snapshot)
         else:
             data = fetch(location[0])
-            with open(os.path.join(CACHE, '%s-%s' % (name, digest(data)[:12])), 'wb') as file:
+            os.makedirs(SNAPSHOTS, exist_ok=True)
+            with open(snapshot, 'wb') as file:
                 file.write(data)
     if pinned and digest(data) != pinned[1]:
         sys.exit('%s no longer matches the lock; run sync without "pinned"' % name)
@@ -105,9 +109,9 @@ def covered(token, tokens):
     return False
 
 
-def emit(provenance):
+def emit(origins):
     keys = {}
-    for key, condition, keep, token in provenance:
+    for key, condition, keep, token in origins:
         assert ' ' not in token and ' ' not in key and '\n' not in key + condition + token, (key, condition, token)
         section = keys.setdefault(key, {}).setdefault(condition, (set(), set()))
         section[1 if keep else 0].add(token)
@@ -138,10 +142,10 @@ def redirects():
     return '\n'.join(lines) + '\n'
 
 
-def table(provenance):
+def table(origins):
     rows = []
-    for (key, condition, keep, token), origins in sorted(provenance.items()):
-        rows.append('\t'.join([key, condition, ('-' if keep else '') + token, ' '.join(sorted(origins))]))
+    for (key, condition, keep, token), names in sorted(origins.items()):
+        rows.append('\t'.join([key, condition, ('-' if keep else '') + token, ' '.join(sorted(names))]))
     return '\n'.join(rows) + '\n'
 
 
@@ -160,7 +164,7 @@ def main():
     pinned = 'pinned' in sys.argv[1:]
     force = 'force' in sys.argv[1:]
     lock = locked()
-    provenance = {}
+    origins = {}
     entries = []
     failures = []
     heads = {}
@@ -169,7 +173,7 @@ def main():
         rules, skipped, errors = convert.PARSERS[parser](data.decode('utf-8', 'replace'))
         failures.extend('%s: %s' % (name, error) for error in errors)
         for rule, _ in rules:
-            provenance.setdefault(rule, set()).add(name)
+            origins.setdefault(rule, set()).add(name)
         return len(rules), skipped
 
     for name, parser, location in sources():
@@ -184,15 +188,15 @@ def main():
         entries.append('source %s %s %s rules=%d skipped=%d' % (name, commit, digest(data), count, sum(skipped.values())))
         for reason, number in sorted(skipped.items()):
             print('%s: skipped %d, %s' % (name, number, reason))
-    take(OWN, 'own', read(os.path.join(HERE, 'local.txt')))
+    take(OWN, 'adblock', read(os.path.join(HERE, 'local.txt')))
     if failures:
         print('\n'.join(failures))
         sys.exit('%d rules could not be converted; nothing was written' % len(failures))
 
-    rules = emit(provenance)
-    after = table(provenance)
-    report(read(PROVENANCE).decode() if os.path.exists(PROVENANCE) else '', after)
-    for path, text in ((RULES, rules), (REDIRECTS, redirects()), (PROVENANCE, after)):
+    rules = emit(origins)
+    after = table(origins)
+    report(read(ORIGINS).decode() if os.path.exists(ORIGINS) else '', after)
+    for path, text in ((RULES, rules), (REDIRECTS, redirects()), (ORIGINS, after)):
         with open(path, 'w') as file:
             file.write(text)
     synced = lock['synced'] if pinned and lock['synced'] else datetime.date.today().isoformat()
@@ -200,7 +204,7 @@ def main():
     lines += ['file %s %s' % (relative(path), digest(read(path))) for path in [os.path.join(HERE, name) for name in INPUTS] + [RULES, REDIRECTS]]
     with open(LOCK, 'w') as file:
         file.write('\n'.join(lines) + '\n')
-    print('%d rules from %d sources, %d lines' % (len(provenance), len(entries) + 1, rules.count('\n')))
+    print('%d rules from %d sources, %d lines' % (len(origins), len(entries) + 1, rules.count('\n')))
 
 
 main()

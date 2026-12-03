@@ -15,14 +15,14 @@ Goal: `rules.txt` holds everything the trusted lists strip, with their scope and
 | `tools/rules/convert.py` | Turns each list format into rules |
 | `tools/rules/sync.py` | Fetches, pins, builds and reports |
 | `tools/rules/sources.lock` | Generated: sync date, each source's commit and hash, hashes of the inputs and assets |
-| `tools/rules/provenance.tsv` | Generated: `host, condition, parameter, sources` for every rule; search it with `rg` to see why a parameter is stripped or kept |
+| `tools/rules/origins.tsv` | Generated: `host, condition, parameter, sources` for every rule; search it with `rg` to see why a parameter is stripped or kept |
 | `app/src/main/assets/rules.txt`, `redirects.txt` | Generated; never edit |
 
 ## Steps
 
 1. `python3 tools/rules/sync.py` fetches the latest lists, rebuilds the assets and prints the rules added and removed since the last sync.
 2. When it stops on a rule it can't convert, extend `convert.py`, and `Cleaner` if the format needs a new token, until the rule is expressed. A rule is skipped only when it can never apply to a link: background requests, third-party requests, requests from another site, one app. When it stops because a source lost a fifth of its rules, check the source's format before passing `force`.
-3. `./gradlew testDebugUnitTest 2>&1 | tee /tmp/gradle-test.log | tail -40`. `CleanerTest` runs every `dirty clean` pair of `app/src/test/resources/cases.txt` and is the verdict on behavior. For each failing case find the rule in `provenance.tsv`:
+3. `./gradlew testDebugUnitTest 2>&1 | tee /tmp/gradle-test.log | tail -40`. `CleanerTest` runs every `dirty clean` pair of `app/src/test/resources/cases.txt` and is the verdict on behavior. For each failing case find the rule in `origins.tsv`:
    - The lists now clean more or less of a link that still works: update the case.
    - The link breaks: add an exception to `local.txt`, with the reason and a link to the report above it, and keep the case.
 4. After editing `local.txt`, `redirects.base` or the tools, run `python3 tools/rules/sync.py pinned`: it rebuilds from the commits in the lock without fetching. The build fails while an input or asset differs from the lock, and a release build fails when the sync is older than 7 days.
@@ -63,7 +63,7 @@ One line per key, sorted, `*` first: `key token token ...`. A key is a host (mat
 | `:tag4` | The rotating share tag |
 | `@/prefix`, `@~regex`, `@-host,host` | Start a section: the tokens after it apply only when the path and query start with the prefix, the regex finds a match in the URL, and the host is under none of the listed keys. Consecutive `@` tokens combine |
 
-Regexes run on Android's ICU engine, not the JVM's: `convert.portable` allows only constructs both accept, and `CleanerTest.everyRegexCompiles` checks the JVM side. Regex rules are skipped for links longer than 4096 characters, so a crafted link can't stall the cleaner.
+Regexes run on Android's ICU engine, not the JVM's: `convert.portable` allows only constructs both accept, and `CleanerTest.everyRegexCompiles` checks the JVM side. So a crafted link can't stall the cleaner, URL regexes see only the first 4096 characters of a link, and a `name=value` longer than that, or any in a link with more than 512 parameters, is never stripped by a regex and is kept when a keep regex exists.
 
 ## Redirects
 

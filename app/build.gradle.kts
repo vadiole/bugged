@@ -224,6 +224,8 @@ val checkFreshRules = checkRules("checkFreshRules", if (providers.gradleProperty
 
 tasks.named("preBuild") { dependsOn(checkRules) }
 
+tasks.withType<Test>().configureEach { inputs.dir("src/main/assets") }
+
 androidComponents {
     onVariants { variant ->
         if (variant.buildType == "release") tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(checkFreshRules) }

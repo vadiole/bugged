@@ -80,8 +80,8 @@ https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=1a2b3c4d5e6f https://op
 https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=abc&dlsi=def&go=1 https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?go=1
 https://www.amazon.com/dp/B08N5WRWNW?tag=affiliate-20&linkCode=ll1&linkId=abc123&ref_=as_li_ss_tl https://www.amazon.com/dp/B08N5WRWNW
 https://www.amazon.com/Some-Product/dp/B08N5WRWNW/ref=sr_1_3?crid=2ABC&keywords=usb+c+hub&qid=1700000000&sprefix=usb%2Caps%2C150&sr=8-3 https://www.amazon.com/Some-Product/dp/B08N5WRWNW/ref=sr_1_3
-https://www.amazon.co.uk/dp/B08N5WRWNW?pd_rd_w=Ab1&pf_rd_p=xyz&pd_rd_r=123&th=1&psc=1 https://www.amazon.co.uk/dp/B08N5WRWNW?th=1&psc=1
-https://www.amazon.de/dp/B08N5WRWNW?th=1&psc=1 https://www.amazon.de/dp/B08N5WRWNW?th=1&psc=1
+https://www.amazon.co.uk/dp/B08N5WRWNW?pd_rd_w=Ab1&pf_rd_p=xyz&pd_rd_r=123&th=1&psc=1 https://www.amazon.co.uk/dp/B08N5WRWNW?psc=1
+https://www.amazon.de/dp/B08N5WRWNW?th=1&psc=1 https://www.amazon.de/dp/B08N5WRWNW?psc=1
 https://www.amazon.com/s?k=usb+hub&rh=n%3A172282&ref=nb_sb_noss https://www.amazon.com/s?k=usb+hub&rh=n%3A172282
 https://www.amazon.com/dp/B08N5WRWNW?smid=ATVPDKIKX0DER https://www.amazon.com/dp/B08N5WRWNW?smid=ATVPDKIKX0DER
 https://www.ebay.com/itm/123456789012?hash=item1cbe991234&_trkparms=amclksrc%3DITM&_trksid=p2047675 https://www.ebay.com/itm/123456789012
@@ -93,8 +93,8 @@ https://www.google.com/search?q=kotlin&udm=14 https://www.google.com/search?q=ko
 https://www.google.com/maps/place/Eiffel+Tower/@48.85,2.29,17z?entry=ttu&g_ep=EgoyMDI1 https://www.google.com/maps/place/Eiffel+Tower/@48.85,2.29,17z
 https://play.google.com/store/apps/details?id=org.example.app&pcampaignid=web_share https://play.google.com/store/apps/details?id=org.example.app
 https://docs.google.com/document/d/1AbCdEf/edit?usp=sharing&tab=t.0 https://docs.google.com/document/d/1AbCdEf/edit?usp=sharing&tab=t.0
-https://www.bing.com/search?q=android&form=QBLH&sp=-1&pq=androi&sc=10-6&qs=n&cvid=ABC123 https://www.bing.com/search?q=android&sp=-1
-https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16&sp=point.48.8584_2.2945_Eiffel%20Tower&form=QBLH https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16&sp=point.48.8584_2.2945_Eiffel%20Tower
+https://www.bing.com/search?q=android&form=QBLH&sp=-1&pq=androi&sc=10-6&qs=n&cvid=ABC123 https://www.bing.com/search?q=android
+https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16&sp=point.48.8584_2.2945_Eiffel%20Tower&form=QBLH https://www.bing.com/maps?cp=48.8584~2.2945&lvl=16
 https://www.nytimes.com/2026/01/01/technology/ai.html?smid=nytcore-android-share&sgrp=c-cb https://www.nytimes.com/2026/01/01/technology/ai.html
 https://www.nytimes.com/2026/01/01/technology/ai.html?unlocked_article_code=1.AbC.dEf&smid=url-share https://www.nytimes.com/2026/01/01/technology/ai.html?unlocked_article_code=1.AbC.dEf
 https://medium.com/@someone/a-post-1a2b3c4d5e6f?source=social.tw https://medium.com/@someone/a-post-1a2b3c4d5e6f
@@ -135,9 +135,9 @@ https://example.com/redirect?url=https%3A%2F%2Fother.example%2F https://example.
 https://example.com/download?id=abc&token=XYZ&spm=a1b2&mc=1&cmpid=7 https://example.com/download?id=abc&token=XYZ&mc=1
 https://www.nytimes.com/2026/01/01/world/a.html?unlocked_article_code=1.AbC https://www.nytimes.com/2026/01/01/world/a.html?unlocked_article_code=1.AbC
 https://www.xiaohongshu.com/explore/abc?xsec_token=XYZ&xsec_source=pc_feed https://www.xiaohongshu.com/explore/abc?xsec_token=XYZ&xsec_source=pc_feed
-https://www.ebay.com/itm/123?epid=456 https://www.ebay.com/itm/123?epid=456
+https://www.ebay.com/itm/123?epid=456 https://www.ebay.com/itm/123
 https://www.reddit.com/r/a/comments/b/c/d/?context=3 https://www.reddit.com/r/a/comments/b/c/d/?context=3
-https://open.spotify.com/track/abc?context=spotify%3Aplaylist%3A1 https://open.spotify.com/track/abc?context=spotify%3Aplaylist%3A1
+https://open.spotify.com/track/abc?context=spotify%3Aplaylist%3A1 https://open.spotify.com/track/abc
 https://www.youtube.com/watch?v=abc&list=PL1&index=2&t=10s https://www.youtube.com/watch?v=abc&list=PL1&index=2&t=10s
 https://www.google.com/url?q=https://example.com/search?q%3Dc%2B%2B+tips https://example.com/search?q=c+++tips
 https://example.com/?utm_source=x& https://example.com/
@@ -254,7 +254,7 @@ https://example.us1.list-manage.com/subscribe/confirm?u=1a2b3c4d5e6f7a8b9c0d1e2f
 https://accounts.example.com/reset-password?token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.abc&utm_source=transactional&utm_medium=email https://accounts.example.com/reset-password?token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.abc
 https://www.notion.so/team/0123456789abcdef0123456789abcdef?v=fedcba9876543210fedcba9876543210&p=abcdefabcdefabcdefabcdefabcdefab&pm=s https://www.notion.so/team/0123456789abcdef0123456789abcdef?v=fedcba9876543210fedcba9876543210&p=abcdefabcdefabcdefabcdefabcdefab&pm=s
 https://shop.example.com/products/linen-shirt?variant=40123456789012&utm_source=instagram&utm_medium=social https://shop.example.com/products/linen-shirt?variant=40123456789012
-https://www.wsj.com/tech/ai/some-article-abc123?st=AbCdEf1234567 https://www.wsj.com/tech/ai/some-article-abc123?st=AbCdEf1234567
+https://www.wsj.com/tech/ai/some-article-abc123?st=AbCdEf1234567 https://www.wsj.com/tech/ai/some-article-abc123
 https://www.theatlantic.com/technology/archive/2026/01/some-story/680000/?gift=AbCdEfGh123_xyz&utm_source=copy-link&utm_medium=social&utm_campaign=share https://www.theatlantic.com/technology/archive/2026/01/some-story/680000/?gift=AbCdEfGh123_xyz
 https://accounts.binance.com/register?ref=ABC12345 https://accounts.binance.com/register
 https://duckduckgo.com/?q=kotlin+flow&ia=web https://duckduckgo.com/?q=kotlin+flow&ia=web
@@ -352,7 +352,7 @@ https://open.spotify.com/album/1A2GTWGtFfWp7KSQTwWOyo?si=Zx9Yw8Vu7Ts6Rq5P&nd=1&d
 https://apps.apple.com/app/apple-store/id375380948?pt=118193&ct=newsletter_nov&mt=8 https://apps.apple.com/app/apple-store/id375380948?mt=8
 https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=en_US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1 https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=en_US
 https://www.amazon.com/dp/B0CHX1W1XY?ref=cm_sw_r_cso_cp_apin_dp_1N8XR2H5QF3V0K7M9P4T&ref_=cm_sw_r_cso_cp_apin_dp_1N8XR2H5QF3V0K7M9P4T&social_share=cm_sw_r_cso_cp_apin_dp_1N8XR2H5QF3V0K7M9P4T&starsLeft=1&skipTwisterOG=1 https://www.amazon.com/dp/B0CHX1W1XY
-https://www.amazon.co.jp/gp/product/B0BDHWDR12?pf_rd_r=8KQZ1X2Y3W4V5U6T7S8R&pf_rd_p=3a1b2c3d-4e5f-6789-abcd-ef0123456789&th=1&_encoding=UTF8 https://www.amazon.co.jp/gp/product/B0BDHWDR12?th=1
+https://www.amazon.co.jp/gp/product/B0BDHWDR12?pf_rd_r=8KQZ1X2Y3W4V5U6T7S8R&pf_rd_p=3a1b2c3d-4e5f-6789-abcd-ef0123456789&th=1&_encoding=UTF8 https://www.amazon.co.jp/gp/product/B0BDHWDR12
 https://www.amazon.com.mx/dp/B0C1H26C46?pd_rd_w=Ab1Cd&content-id=amzn1.sym.7a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d&pf_rd_p=7a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d&pf_rd_r=Q1W2E3R4T5Y6U7I8O9P0&pd_rd_wg=Zx9Yw&pd_rd_r=1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d&pd_rd_i=B0C1H26C46&psc=1 https://www.amazon.com.mx/dp/B0C1H26C46?psc=1
 https://www.ebay.com/itm/266123456789?mkcid=16&mkevt=1&mkrid=711-127632-2357-0&ssspo=AbCdEfGhRm6&sssrc=2047675&ssuid=AbCdEfGhRm6&widget_ver=artemis&media=COPY https://www.ebay.com/itm/266123456789
 https://www.ebay.co.uk/itm/395123456789?itmmeta=01HQ8Z9X7Y6W5V4T3S2R1Q0P9N&hash=item5c0a1b2c3d:g:AbCAAOSwXyZlMnOp&itmprp=enc%3AAQAJAAAA4HoV3kP08IDx%2BKZ9MfhVJKmg https://www.ebay.co.uk/itm/395123456789
@@ -367,7 +367,7 @@ https://open.substack.com/pub/lenny/p/how-to-price-your-product?r=2abcd&utm_camp
 https://t.me/telegram/277?single https://t.me/telegram/277?single
 https://api.whatsapp.com/send/?phone=15551234567&text=Hi&type=phone_number&app_absent=0 https://api.whatsapp.com/send/?phone=15551234567&text=Hi&type=phone_number&app_absent=0
 https://www.theguardian.com/technology/2024/oct/15/google-pixel-9-review?CMP=Share_AndroidApp_Other https://www.theguardian.com/technology/2024/oct/15/google-pixel-9-review
-https://www.wsj.com/tech/ai/openai-funding-round-1a2b3c4d?st=AbCdEf1234&reflink=desktopwebshare_permalink https://www.wsj.com/tech/ai/openai-funding-round-1a2b3c4d?st=AbCdEf1234
+https://www.wsj.com/tech/ai/openai-funding-round-1a2b3c4d?st=AbCdEf1234&reflink=desktopwebshare_permalink https://www.wsj.com/tech/ai/openai-funding-round-1a2b3c4d
 https://www.bloomberg.com/news/articles/2024-10-15/apple-plans-new-ipad?sref=AbCdEf12 https://www.bloomberg.com/news/articles/2024-10-15/apple-plans-new-ipad
 https://www.reuters.com/technology/apple-plans-2024-10-15/?taid=670e1a2b3c4d5e0001a2b3c4&utm_campaign=trueAnthem&utm_medium=trueAnthem&utm_source=twitter https://www.reuters.com/technology/apple-plans-2024-10-15/
 https://youtube.com/shorts/m2oGDCvDmdE?si=0AlX8sgHDihXCED6 https://youtube.com/shorts/m2oGDCvDmdE
@@ -421,7 +421,7 @@ https://click.linksynergy.com/link?id=AbCdEfGh1Jk&offerid=1234567.890&type=2&mur
 https://www.lamoda.ru/p/mp002xw0abcd/clothes-zarina-plate/?utm_source=admitad&utm_medium=cpa&utm_campaign=1234567&admitad_uid=0a1b2c3d4e5f60718293a4b5c6d7e8f9 https://www.lamoda.ru/p/mp002xw0abcd/clothes-zarina-plate/
 https://www.anrdoezrs.net/links/9876543/type/dlg/sid/deal123/ https://www.anrdoezrs.net/links/9876543/type/dlg/sid/deal123/
 https://click.linksynergy.com/link?id=AbCdEfGh1Jk&offerid=1234567.890&type=2 https://click.linksynergy.com/link?offerid=1234567.890&type=2
-https://www.flipkart.com/boat-rockerz-450-bluetooth-headset/p/itmbbe1b9c2a7f10?pid=ACCFZGAQJGYCYDCM&lid=LSTACCFZGAQJGYCYDCMRAD6PV&marketplace=FLIPKART&q=boat+headphones&store=0pm%2Ffcn&srno=s_1_3&otracker=search&otracker1=search&fm=Search&iid=en_Xk2b7GmTq9pRZ1vYV3c%3D&ppt=sp&ppn=sp&ssid=8n3x6m1d2o0000001732700000000&qH=7d4c5a8c1e2b3f90 https://www.flipkart.com/boat-rockerz-450-bluetooth-headset/p/itmbbe1b9c2a7f10?pid=ACCFZGAQJGYCYDCM&lid=LSTACCFZGAQJGYCYDCMRAD6PV&marketplace=FLIPKART&q=boat+headphones
+https://www.flipkart.com/boat-rockerz-450-bluetooth-headset/p/itmbbe1b9c2a7f10?pid=ACCFZGAQJGYCYDCM&lid=LSTACCFZGAQJGYCYDCMRAD6PV&marketplace=FLIPKART&q=boat+headphones&store=0pm%2Ffcn&srno=s_1_3&otracker=search&otracker1=search&fm=Search&iid=en_Xk2b7GmTq9pRZ1vYV3c%3D&ppt=sp&ppn=sp&ssid=8n3x6m1d2o0000001732700000000&qH=7d4c5a8c1e2b3f90 https://www.flipkart.com/boat-rockerz-450-bluetooth-headset/p/itmbbe1b9c2a7f10?pid=ACCFZGAQJGYCYDCM&q=boat+headphones
 https://www.myntra.com/mailers/tshirts/roadster/roadster-men-black-cotton-pure-cotton-t-shirt/2436270/buy?utm_source=social_share_pdp&utm_medium=deeplink&utm_campaign=social_share_pdp_deeplink https://www.myntra.com/mailers/tshirts/roadster/roadster-men-black-cotton-pure-cotton-t-shirt/2436270/buy
 https://myntr.it/b9oPgm https://myntr.it/b9oPgm
 https://meesho.com/s/p/9t48pi?og_image_path=593102358%2F149.jpg&utm_source=share_9a9802c08fedaf4acf51eabe175fe47259313e59464fd0e3eb824f43ab249b77 https://meesho.com/s/p/9t48pi?og_image_path=593102358%2F149.jpg
@@ -431,7 +431,7 @@ https://www.ajio.com/dnmx-slim-fit-crew-neck-t-shirt/p/441132876_navy?gclid=Cj0K
 https://www.nykaa.com/lakme-9-to-5-primer-matte-lip-color/p/1065345?productId=1065345&skuId=1065350&utm_source=nykaa_app&utm_medium=share&utm_campaign=pdp_share https://www.nykaa.com/lakme-9-to-5-primer-matte-lip-color/p/1065345?productId=1065345&skuId=1065350
 https://www.snapdeal.com/product/sparx-navy-running-shoes/673987654321#bcrumbSearch:sparx%20shoes https://www.snapdeal.com/product/sparx-navy-running-shoes/673987654321#bcrumbSearch:sparx%20shoes
 https://www.croma.com/apple-iphone-16-128gb-black-/p/309727?srsltid=AfmBOop9xQ2vR7&gad_source=1 https://www.croma.com/apple-iphone-16-128gb-black-/p/309727
-https://www.amazon.in/dp/B0CHX1W1XY?ref=cm_sw_r_apan_dp_7QG3NB5K1ZXW0M2H8P4T&ref_=cm_sw_r_apan_dp_7QG3NB5K1ZXW0M2H8P4T&social_share=cm_sw_r_apan_dp_7QG3NB5K1ZXW0M2H8P4T&starsLeft=1&skipTwisterOG=1&th=1 https://www.amazon.in/dp/B0CHX1W1XY?th=1
+https://www.amazon.in/dp/B0CHX1W1XY?ref=cm_sw_r_apan_dp_7QG3NB5K1ZXW0M2H8P4T&ref_=cm_sw_r_apan_dp_7QG3NB5K1ZXW0M2H8P4T&social_share=cm_sw_r_apan_dp_7QG3NB5K1ZXW0M2H8P4T&starsLeft=1&skipTwisterOG=1&th=1 https://www.amazon.in/dp/B0CHX1W1XY
 https://www.amazon.in/Redmi-Note-13-5G-Stealth/dp/B0CQPGPN4S/?_encoding=UTF8&pd_rd_w=Xy12a&content-id=amzn1.sym.1f5a7b3c-2d4e-4f60-8a9b-0c1d2e3f4a5b&pf_rd_p=1f5a7b3c&pf_rd_r=8ZK3QW2M7N&pd_rd_wg=AbC12&pd_rd_r=9f8e7d6c&smid=A14CZOWI0VEHLG&psc=1 https://www.amazon.in/Redmi-Note-13-5G-Stealth/dp/B0CQPGPN4S/?smid=A14CZOWI0VEHLG&psc=1
 https://www.amazon.in/dp/B09G9HD6PD?tag=dealsindia0f-21&linkCode=sl1&linkId=3c4f8e2a1b7d6c5e9f0a&language=en_IN&ref_=as_li_ss_tl https://www.amazon.in/dp/B09G9HD6PD?language=en_IN
 https://link.zomato.com/xqzv/rshare?id=7208563830563ab8 https://link.zomato.com/xqzv/rshare?id=7208563830563ab8
@@ -454,7 +454,7 @@ https://inr.deals/track?id=sha731526&src=merchant-detail-backend&campaign=cps&ur
 https://track.vcommission.com/click?campaign_id=10364&pub_id=113115&url=https%3A%2F%2Fwww.ajio.com%2Fdnmx-women-floral-embroidered-relaxed-fit-top%2Fp%2F443066443_offwhite https://www.ajio.com/dnmx-women-floral-embroidered-relaxed-fit-top/p/443066443_offwhite
 https://ekaro.in/enkr20261127s58312946 https://ekaro.in/enkr20261127s58312946
 https://www.ajio.com/s/rd-tshirts-5488-65831?query=%3Arelevance%3Abrand%3AMarks%20%26%20Spencer&curated=true&curatedid=rd-tshirts-5488-65831&gridColumns=3&segmentIds=&utm_source=xyzdeal&utm_medium=affiliate&utm_campaign=4580060&utm_term=ENKR20250917A https://www.ajio.com/s/rd-tshirts-5488-65831?query=%3Arelevance%3Abrand%3AMarks%20%26%20Spencer&curated=true&curatedid=rd-tshirts-5488-65831&gridColumns=3&segmentIds=
-https://www.flipkart.com/nike-sb-heritage-vulc-skateboard-shoes-men/p/itme99d140ce96c2?pid=SHOHHAEDJCH4Z4TH&marketplace=FLIPKART&lid=LSTSHOHHAEDJCH4Z4THH7XZBW&q=heritage+vulc+nike&fm=Search&pageUID=1790432323277 https://www.flipkart.com/nike-sb-heritage-vulc-skateboard-shoes-men/p/itme99d140ce96c2?pid=SHOHHAEDJCH4Z4TH&marketplace=FLIPKART&lid=LSTSHOHHAEDJCH4Z4THH7XZBW&q=heritage+vulc+nike
+https://www.flipkart.com/nike-sb-heritage-vulc-skateboard-shoes-men/p/itme99d140ce96c2?pid=SHOHHAEDJCH4Z4TH&marketplace=FLIPKART&lid=LSTSHOHHAEDJCH4Z4THH7XZBW&q=heritage+vulc+nike&fm=Search&pageUID=1790432323277 https://www.flipkart.com/nike-sb-heritage-vulc-skateboard-shoes-men/p/itme99d140ce96c2?pid=SHOHHAEDJCH4Z4TH&q=heritage+vulc+nike
 https://flipkart.com/s/z!AFlVuuuN https://flipkart.com/s/z!AFlVuuuN
 http://fkrt.it/4ks1YRuuuN http://fkrt.it/4ks1YRuuuN
 https://amzn.in/d/76Ka5nB https://amzn.in/d/76Ka5nB
@@ -502,6 +502,6 @@ https://www.youtube.com/watch?v=dQw4w9WgXcQ&embeds_referring_euri=x&embeds_euri=
 https://github.com/owner/repo/pull/1?reference_location=feed https://github.com/owner/repo/pull/1
 https://www.google.com/search?q=test&sstk=Ac_x&visit_id=638 https://www.google.com/search?q=test
 https://www.tokopedia.com/shop/item?src=topads&trkid=f1&whid=12&refined=true https://www.tokopedia.com/shop/item
-https://www.flipkart.com/item/p/itm1?pid=ABC&lid=LST1&marketplace=FLIPKART&cid=x https://www.flipkart.com/item/p/itm1?pid=ABC&lid=LST1&marketplace=FLIPKART
+https://www.flipkart.com/item/p/itm1?pid=ABC&lid=LST1&marketplace=FLIPKART&cid=x https://www.flipkart.com/item/p/itm1?pid=ABC
 https://space.bilibili.com/?mid=12345 https://space.bilibili.com/?mid=12345
 https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER
