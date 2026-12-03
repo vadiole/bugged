@@ -19,7 +19,6 @@ class SpringSpec(val stiffness: Float, val damping: Float) {
 object Motion {
     val spatialFast = SpringSpec(800f, 0.6f)
     val spatialDefault = SpringSpec(380f, 0.8f)
-    val spatialSlow = SpringSpec(200f, 0.8f)
     val effectsFast = SpringSpec(3800f, 1f)
     val effectsDefault = SpringSpec(1600f, 1f)
     val effectsSlow = SpringSpec(800f, 1f)
