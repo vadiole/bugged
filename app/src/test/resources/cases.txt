@@ -479,7 +479,7 @@ https://s.daraz.com.np/s.d0qy https://s.daraz.com.np/s.d0qy
 https://sharechat.com/post/xgxNBqD?referrer=copyLink https://sharechat.com/post/xgxNBqD
 http://makemytrip.com/holidays-international/vietnam-vacation-tour-packages.html?cmp=SEM|D|Holiday|G|Generic|OBT_India_Vietnam|Non-Brand_Vietnam|RSA|Regular|667122355865&s_kwcid=AL!1631!3!667122355865!p!!g!!viet%20nam%20vacation&ef_id=Cj0KCQjw3OjGBhDYARIsADd-uX5BKwZmZDavco-P27RcXIOtPCferCSZLt70lW3IlZJvLKFtvasXjSIaAuGAEALw_wcB:G:s http://makemytrip.com/holidays-international/vietnam-vacation-tour-packages.html
 https://www.forbes.com/sites/someone/2026/01/02/a-story/?sh=5f3c2a1b7d8e https://www.forbes.com/sites/someone/2026/01/02/a-story/
-https://www.cnbc.com/2026/01/02/a-story.html?__source=sharebar|twitter&par=sharebar https://www.cnbc.com/2026/01/02/a-story.html?par=sharebar
+https://www.cnbc.com/2026/01/02/a-story.html?__source=sharebar|twitter&par=sharebar https://www.cnbc.com/2026/01/02/a-story.html
 https://github.com/torvalds/linux/pull/1?email_source=notifications&email_token=AAAA1234#issuecomment-2 https://github.com/torvalds/linux/pull/1#issuecomment-2
 https://github.com/search?q=kotlin&type=repositories https://github.com/search?q=kotlin&type=repositories
 https://www.newyorker.com/magazine/2026/01/05/a-story?esrc=bounceX&bxid=5be9d&cndid=123&mbid=social_twitter https://www.newyorker.com/magazine/2026/01/05/a-story
@@ -493,3 +493,15 @@ https://www.fiverr.com/someone/do-a-thing?context_referrer=search_gigs&source=to
 https://www.indeed.com/viewjob?jk=abc123def456&from=serp https://www.indeed.com/viewjob?jk=abc123def456
 https://www.wsj.com/articles/a-story-11670000000?mod=hp_lead_pos1 https://www.wsj.com/articles/a-story-11670000000
 https://www.bloomberg.com/news/articles/2026-01-02/a-story?srnd=homepage-americas&in_source=embedded-checkout-banner https://www.bloomberg.com/news/articles/2026-01-02/a-story
+https://www.ilsecoloxix.it/genova/2026/01/02/news/a-story-1.1/?ref=fbpp https://www.ilsecoloxix.it/genova/2026/01/02/news/a-story-1.1/
+https://www.wuzhuiso.com/s?q=test&src=360portal https://www.wuzhuiso.com/s?q=test
+https://www.tiktok.com/search?q=cats&t=1700000000000 https://www.tiktok.com/search?q=cats
+https://mp.weixin.qq.com/s?__biz=MzA5&mid=2650&idx=1&sn=ab12&key=ff00&uin=MTIz&devicetype=android-33&exportkey=n_Ch https://mp.weixin.qq.com/s?__biz=MzA5&mid=2650&idx=1&sn=ab12
+https://www.reddit.com/r/android/comments/1abc2d/a_post/?entry_point=share&post_fullname=t3_1abc2d&target_user=someone&st=abc https://www.reddit.com/r/android/comments/1abc2d/a_post/
+https://www.youtube.com/watch?v=dQw4w9WgXcQ&embeds_referring_euri=x&embeds_euri=https%3A%2F%2Fexample.com&embeds_referring_origin=https%3A%2F%2Fexample.com https://www.youtube.com/watch?v=dQw4w9WgXcQ&embeds_referring_euri=x
+https://github.com/owner/repo/pull/1?reference_location=feed https://github.com/owner/repo/pull/1
+https://www.google.com/search?q=test&sstk=Ac_x&visit_id=638 https://www.google.com/search?q=test
+https://www.tokopedia.com/shop/item?src=topads&trkid=f1&whid=12&refined=true https://www.tokopedia.com/shop/item
+https://www.flipkart.com/item/p/itm1?pid=ABC&lid=LST1&marketplace=FLIPKART&cid=x https://www.flipkart.com/item/p/itm1?pid=ABC&lid=LST1&marketplace=FLIPKART
+https://space.bilibili.com/?mid=12345 https://space.bilibili.com/?mid=12345
+https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER
