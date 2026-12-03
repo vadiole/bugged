@@ -275,7 +275,7 @@ billing.purevpn.com @/aff.php aff
 binaryfortress.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?binaryfortress\.com/Data/Download(?:[^\w\-.%]|$) Log
 bindright.com camp_id keyword
 bing.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\..*/account/action -cc @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\..*/ws/redirect/ -!
-bing.com ^form cvid entrypoint pq qs ref sc sk ~^sh[b-np-z0-9] @/search? FPIG pc @~(?i)/search\? gs_lcrp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\.com/apps(?:[^\w\-.%]|$) brand pc
+bing.com ^form cvid entrypoint pq qs ref sc sk ~^sh[b-np-z0-9] @/maps -sp @/search? FPIG pc @~(?i)/search\? gs_lcrp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\.com/apps(?:[^\w\-.%]|$) brand pc
 bipblog.com ref
 bitdefender.* cid
 bitlox.com ref
@@ -1952,6 +1952,11 @@ undressher.app ref
 unicredit.it ucid
 unieuro.it dedup
 universalorlando.com __source
+univis.th-koeln.de -__s
+univis.uni-bamberg.de -__s
+univis.uni-erlangen.de -__s
+univis.uni-kiel.de -__s
+univis.uni-luebeck.de -__s
 unlockxh4.com pb
 untilgone.com ^publisher
 upgrad.com UTM_MEDIUM

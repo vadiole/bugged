@@ -29,6 +29,8 @@ $removeparam=rdt_cid
 ||bing.com^$removeparam=/^form=/i
 ||bing.com^$removeparam=pq
 ||bing.com^$removeparam=qs
+! Bing Maps keeps the pin in sp: https://learn.microsoft.com/en-us/bingmaps/articles/create-a-custom-map-url
+@@||bing.com/maps$removeparam=sp
 ||booking.com^$removeparam=label
 ||booking.com^$removeparam=srepoch
 ||daraz.*^$removeparam=spm
@@ -67,6 +69,12 @@ $removeparam=rdt_cid
 ||tmall.com^$removeparam=pvid
 ||tmall.com^$removeparam=scm
 ||tmall.com^$removeparam=spm
+! UnivIS keeps its session in __s, and AdGuard leaves these hosts out of its own __s rule: https://github.com/AdguardTeam/AdguardFilters/blob/master/TrackParamFilter/sections/general_url.txt
+@@||univis.th-koeln.de^$removeparam=__s
+@@||univis.uni-bamberg.de^$removeparam=__s
+@@||univis.uni-erlangen.de^$removeparam=__s
+@@||univis.uni-kiel.de^$removeparam=__s
+@@||univis.uni-luebeck.de^$removeparam=__s
 ||walmart.com^$removeparam=/^ath/
 ||xiaohongshu.com^$removeparam=author_share
 ||xiaohongshu.com^$removeparam=ignoreEngage
@@ -268,15 +276,16 @@ $removeparam=rdt_cid
 ||livehindustan.com/s/deeplink?$urlskip=?targetUrl
 /^https?:\/\/[^\/?#]*\/url\?/$urlskip=?q,to=google.*
 /^https?:\/\/[^\/?#]*\/url\?/$urlskip=?url,to=google.*
-/links/*$urlskip=/^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)/,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
-/links/*$urlskip=/^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
-/v1/*$urlskip=/^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)/,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
-/v1/*$urlskip=/^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
+/links/*$urlskip=/^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?:\/\/.+)/,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
+/links/*$urlskip=/^(?>[^?#]*?\/links\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
+/v1/*$urlskip=/^(?>[^?#]*?\/v1\/)(?:[^?#]*?\/)?(https?:\/\/.+)/,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
+/v1/*$urlskip=/^(?>[^?#]*?\/v1\/)(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
 ||anonym.to/$urlskip=/^[^?#]*\?(https?:\/\/.+)/
 ||anonym.to/$urlskip=/^[^?#]*\?(https?%3[Aa][^#]*)/ -uricomponent
 ||href.li/$urlskip=/^[^?#]*\?(https?:\/\/.+)/
 ||href.li/$urlskip=/^[^?#]*\?(https?%3[Aa][^#]*)/ -uricomponent
 ||deviantart.com/users/outgoing$urlskip=/^[^?#]*\?(https?:\/\/.+)/
 ||deviantart.com/users/outgoing$urlskip=/^[^?#]*\?(https?%3[Aa][^#]*)/ -uricomponent
-||cdn.ampproject.org/c/s/$urlskip=/^[^?#]*?\/c\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
-||google.com/amp/s/$urlskip=/^[^?#]*?\/amp\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
+||y2u.be/$urlskip=/^[^\/?#]*\/\/[^\/?#]*\/([^\/?#]+(?:[?#].*)?)$/ =https://youtu.be/$1
+||cdn.ampproject.org/c/s/$urlskip=/^(?>[^?#]*?\/c\/s\/)([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
+||google.com/amp/s/$urlskip=/^(?>[^?#]*?\/amp\/s\/)([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
