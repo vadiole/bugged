@@ -17,7 +17,7 @@ LOCK = os.path.join(HERE, 'sources.lock')
 ORIGINS = os.path.join(HERE, 'origins.tsv')
 RULES = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'rules.txt')
 REDIRECTS = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'redirects.txt')
-INPUTS = ['sources.txt', 'local.txt', 'redirects.base', 'convert.py', 'sync.py']
+INPUTS = ['sources.txt', 'local.txt', 'convert.py', 'sync.py']
 OWN = 'own'
 DROP = 0.8
 
@@ -112,6 +112,8 @@ def covered(token, tokens):
 def emit(origins):
     keys = {}
     for key, condition, keep, token in origins:
+        if keep is None:
+            continue
         assert ' ' not in token and ' ' not in key and '\n' not in key + condition + token, (key, condition, token)
         section = keys.setdefault(key, {}).setdefault(condition, (set(), set()))
         section[1 if keep else 0].add(token)
@@ -135,18 +137,22 @@ def emit(origins):
     return '\n'.join(lines) + '\n'
 
 
-def redirects():
-    lines = [line for line in read(os.path.join(HERE, 'redirects.base')).decode().split('\n') if line]
-    lines.sort(key=lambda line: (line.split(' ')[0].split('/')[0], line))
-    assert len(lines) == len(set(lines))
-    return '\n'.join(lines) + '\n'
+def redirects(origins):
+    lines = []
+    for (key, condition, keep, steps), names in origins.items():
+        if keep is None:
+            assert '\n' not in key + condition + steps and ' ' not in key, (key, condition, steps)
+            headers = ['@' + header for header in condition.split(' ') if header]
+            lines.append((key, OWN not in names, ' '.join([key] + headers + [steps])))
+    return '\n'.join(line for _, _, line in sorted(lines)) + '\n'
 
 
 def table(origins):
     rows = []
-    for (key, condition, keep, token), names in sorted(origins.items()):
-        rows.append('\t'.join([key, condition, ('-' if keep else '') + token, ' '.join(sorted(names))]))
-    return '\n'.join(rows) + '\n'
+    for (key, condition, keep, token), names in origins.items():
+        shown = 'redirect ' + token if keep is None else ('-' if keep else '') + token
+        rows.append('\t'.join([key, condition, shown, ' '.join(sorted(names))]))
+    return '\n'.join(sorted(rows)) + '\n'
 
 
 def report(before, after):
@@ -196,7 +202,7 @@ def main():
     rules = emit(origins)
     after = table(origins)
     report(read(ORIGINS).decode() if os.path.exists(ORIGINS) else '', after)
-    for path, text in ((RULES, rules), (REDIRECTS, redirects()), (ORIGINS, after)):
+    for path, text in ((RULES, rules), (REDIRECTS, redirects(origins)), (ORIGINS, after)):
         with open(path, 'w') as file:
             file.write(text)
     synced = lock['synced'] if pinned and lock['synced'] else datetime.date.today().isoformat()

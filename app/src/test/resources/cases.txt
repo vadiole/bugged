@@ -79,7 +79,7 @@ https://www.reddit.com/r/androiddev/comments/1abc2de/title/abc123/?context=3&ref
 https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=1a2b3c4d5e6f https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT
 https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=abc&dlsi=def&go=1 https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?go=1
 https://www.amazon.com/dp/B08N5WRWNW?tag=affiliate-20&linkCode=ll1&linkId=abc123&ref_=as_li_ss_tl https://www.amazon.com/dp/B08N5WRWNW
-https://www.amazon.com/Some-Product/dp/B08N5WRWNW/ref=sr_1_3?crid=2ABC&keywords=usb+c+hub&qid=1700000000&sprefix=usb%2Caps%2C150&sr=8-3 https://www.amazon.com/Some-Product/dp/B08N5WRWNW/ref=sr_1_3
+https://www.amazon.com/Some-Product/dp/B08N5WRWNW/ref=sr_1_3?crid=2ABC&keywords=usb+c+hub&qid=1700000000&sprefix=usb%2Caps%2C150&sr=8-3 https://www.amazon.com/Some-Product/dp/B08N5WRWNW
 https://www.amazon.co.uk/dp/B08N5WRWNW?pd_rd_w=Ab1&pf_rd_p=xyz&pd_rd_r=123&th=1&psc=1 https://www.amazon.co.uk/dp/B08N5WRWNW?psc=1
 https://www.amazon.de/dp/B08N5WRWNW?th=1&psc=1 https://www.amazon.de/dp/B08N5WRWNW?psc=1
 https://www.amazon.com/s?k=usb+hub&rh=n%3A172282&ref=nb_sb_noss https://www.amazon.com/s?k=usb+hub&rh=n%3A172282
@@ -505,3 +505,17 @@ https://www.tokopedia.com/shop/item?src=topads&trkid=f1&whid=12&refined=true htt
 https://www.flipkart.com/item/p/itm1?pid=ABC&lid=LST1&marketplace=FLIPKART&cid=x https://www.flipkart.com/item/p/itm1?pid=ABC
 https://space.bilibili.com/?mid=12345 https://space.bilibili.com/?mid=12345
 https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER https://www.linkedin.com/search/results/all/?keywords=android&origin=GLOBAL_SEARCH_HEADER
+https://www.bing.com/ck/a?!&&p=abc&u=a1aHR0cHM6Ly9leGFtcGxlLmNvbS9hP2I9MQ&ntb=1 https://example.com/a?b=1
+https://www.bing.com/ck/a?!&&p=abc&u=a1not*base64&ntb=1 https://www.bing.com/ck/a?!&&p=abc&u=a1not*base64&ntb=1
+https://y2u.be/dQw4w9WgXcQ https://www.youtube.com/watch?v=dQw4w9WgXcQ
+https://tracking.cds.dmm.com/v1/tracking/click?ic_key=eyJh.eyJsaW5rX3VybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vcD94PTEifQ.sig https://example.com/p?x=1
+https://www.hs.fi/art-2000001.html#Echobox=1700000000 https://www.hs.fi/art-2000001.html
+https://www.hs.fi/art-2000001.html#comments https://www.hs.fi/art-2000001.html#comments
+https://www.bhphotovideo.com/c/product/123-REG/some_item.html/BI/1234/KBID/5678 https://www.bhphotovideo.com/c/product/123-REG/some_item.html
+https://www.shareasale.com/r.cfm?b=1&u=2&m=3&urllink=www.example.com%2Fpage https://www.example.com/page
+https://www.shareasale.com/r.cfm?b=1&u=2&m=3&urllink=www.shareasale.com%2Fpage https://www.shareasale.com/page
+https://lit.link/redirects/link-ad?redirectUrl=aHR0cDovL2E https://lit.link/redirects/link-ad?redirectUrl=aHR0cDovL2E
+https://link.theverge.com/click/123.456/aHR0cHM6Ly9leGFtcGxlLmNvbS9hP2I9MQ/abc https://example.com/a?b=1
+https://www.amazon.de/gp/product/B08N5WRWNW/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1 https://www.amazon.de/gp/product/B08N5WRWNW?ie=UTF8&psc=1
+https://pvn.mediamarkt.de/trck/eclick/abc?url64fb=aHR0cHM6Ly9leGFtcGxlLmNvbS_DvA https://example.com/ü
+https://www.primevideo.com/detail/0ABC/ref=atv_hm_hom_c_1 https://www.primevideo.com/detail/0ABC

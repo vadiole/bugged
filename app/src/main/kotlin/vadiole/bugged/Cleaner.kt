@@ -1,11 +1,14 @@
 package vadiole.bugged
 
+import java.nio.charset.StandardCharsets
 import java.util.Collections
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
 
 class Cleaner(private val rules: String, private val redirects: String) {
-    private class Wrapper(val path: String, val params: List<String>)
+    private class Step(val kind: Char, val text: String, val pattern: Pattern?, val replacement: String)
+
+    private class Wrapper(val scope: Section, val steps: ArrayList<Step>, val whole: Boolean)
 
     class Cleaned(val text: String, val links: Int)
 
@@ -51,6 +54,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
     }
 
     private val parsed = HashMap<Int, ArrayList<Section>>()
+    private val wrappers = HashMap<Int, Wrapper>()
     private val hosts = if (rules.startsWith("* ")) lineEnd(rules, 0) + 1 else 0
     private val global: ArrayList<Section> = if (hosts > 0) sections(0) else ArrayList()
 
@@ -144,28 +148,19 @@ class Cleaner(private val rules: String, private val redirects: String) {
 
         val keys = keys(host)
 
+        val target = url.substring(pathAt, hashAt)
+        val start = if (url.length > MAX_REGEX) url.substring(0, MAX_REGEX) else url
+
         if (depth < MAX_DEPTH && "/.." !in path && '\\' !in path) {
             for (wrapper in candidates(keys)) {
-                if (!under(path, wrapper.path)) continue
-                val rest = path.substring(wrapper.path.length)
-                for (name in wrapper.params) {
-                    var hit: String? = null
-                    val target = when (name) {
-                        QUERY -> if (hasScheme(query)) query else target(query)
-                        SEGMENT -> rest.splitBy('/').firstNotNullOfOrNull { part -> target(part)?.takeIf(::hasScheme) }
-                        SEGMENT_HTTPS -> bare(target(rest.substringBefore('/')))?.let { "https://$it" }
-                        SEGMENT_HTTP -> bare(target(rest.substringBefore('/')))?.let { "http://$it" }
-                        REST -> embedded(rest, url.substring(queryAt))
-                        REST_HTTPS -> bare(rest)?.let { "https://$it" + url.substring(queryAt) }
-                        else -> pairs.firstOrNull { named(it, name) }?.also { hit = it }?.substringAfter('=', "")?.let(::target)
-                    }
-                    if (target != null && hasHost(target)) {
-                        val inherit = fragment.isNotEmpty() && '#' !in target
-                        val clean = clean(if (inherit) target + fragment else target, depth + 1, text)
-                        val last = if (hit == null) null else pairs[pairs.size - 1]
-                        return if (text && last != null && last !== hit && fragment.isEmpty()) clean + glued(last) else clean
-                    }
-                }
+                if (!wrapper.scope.applies(keys, target, start)) continue
+                val found = follow(wrapper, url, host, path, pathAt, pairs) ?: continue
+                val first = wrapper.steps[0]
+                val hit = if (first.kind == '?') pairs.firstOrNull { named(it, first.text) } else null
+                val inherit = fragment.isNotEmpty() && !wrapper.whole && '#' !in found
+                val clean = clean(if (inherit) found + fragment else found, depth + 1, text)
+                val last = if (hit == null) null else pairs[pairs.size - 1]
+                return if (text && last != null && last !== hit && fragment.isEmpty()) clean + glued(last) else clean
             }
         }
 
@@ -176,8 +171,6 @@ class Cleaner(private val rules: String, private val redirects: String) {
             if (line >= 0) sections.addAll(sections(line))
         }
         val state = ByteArray(sections.size)
-        val target = url.substring(pathAt, hashAt)
-        val start = if (url.length > MAX_REGEX) url.substring(0, MAX_REGEX) else url
         val regex = pairs.size <= MAX_PAIRS
         val result = StringBuilder(url.length).append(base)
         var kept = 0
@@ -262,22 +255,123 @@ class Cleaner(private val rules: String, private val redirects: String) {
         return -1
     }
 
-    private fun bare(value: String?): String? = value?.takeIf { HOST.matcher(it).find() }
-
-    private fun embedded(rest: String, tail: String): String? {
-        var at = 0
-        while (at < rest.length) {
-            if (rest.startsWith("http", at, ignoreCase = true)) {
-                val raw = rest.substring(at)
-                if (hasScheme(raw)) return raw + tail
-                val decoded = target(raw)
-                if (decoded != null && hasScheme(decoded)) return decoded
+    private fun follow(wrapper: Wrapper, url: String, host: String, path: String, pathAt: Int, pairs: List<String>): String? {
+        var current = url
+        var groups: ArrayList<String>? = null
+        var cross = false
+        for (step in wrapper.steps) {
+            val text = step.text
+            val next: String? = when (step.kind) {
+                '?' -> (if (current === url) pairs else query(current)).firstOrNull { named(it, text) }?.substringAfter('=', "")?.let(::target)
+                '&' -> {
+                    val names = query(current)
+                    val at = position(text)
+                    if (at < 1 || at > names.size) null else target(names[at - 1].substringBefore('='))
+                }
+                '#' -> current.substringAfter('#', "")
+                ':' -> {
+                    cross = cross || text == CROSS
+                    if (text == CROSS) current else path
+                }
+                '~' -> {
+                    val matcher = if (current.length > MAX_REGEX) null else step.pattern?.matcher(current)
+                    if (matcher == null || !matcher.find()) return null
+                    val found = ArrayList<String>()
+                    val joined = StringBuilder()
+                    for (group in 1..matcher.groupCount()) {
+                        val part = matcher.group(group) ?: ""
+                        found.add(part)
+                        joined.append(part)
+                    }
+                    groups = found
+                    joined.toString()
+                }
+                '=' -> {
+                    val built = StringBuilder()
+                    var at = 0
+                    while (at < text.length) {
+                        val group = if (text[at] == '$' && at + 1 < text.length) text[at + 1] - '1' else -1
+                        val held = groups
+                        if (held != null && group >= 0 && group < held.size) {
+                            built.append(held[group])
+                            at += 2
+                        } else {
+                            built.append(text[at++])
+                        }
+                    }
+                    built.toString()
+                }
+                '+' -> text + "://" + if (hasScheme(current)) current.substring(current.indexOf("://") + 3) else current
+                '|' -> if (hasScheme(current)) null else "$text://$current"
+                '-' -> if (text == BASE64) base64(current) else target(current)
+                '%' -> {
+                    val tail = url.substring(pathAt)
+                    val matcher = if (tail.length > MAX_REGEX) null else step.pattern?.matcher(tail)
+                    if (matcher == null || !matcher.find()) return null
+                    url.substring(0, pathAt) + tail.substring(0, matcher.start()) + step.replacement + tail.substring(matcher.end())
+                }
+                else -> null
             }
-            val next = rest.indexOf('/', at)
-            if (next < 0) break
-            at = next + 1
+            current = next ?: return null
         }
-        return null
+        if (current == url || !hasHost(current)) return null
+        for (char in current) if (char.code < 0x20 || char.code == 0x7F || char == '\uFFFD') return null
+        val from = current.indexOf("://") + 3
+        var to = from
+        while (to < current.length && "/\\?#".indexOf(current[to]) < 0) to++
+        val other = host(current.substring(from, to))
+        if (other == null || '.' !in other && other[0] != '[') return null
+        return if (cross && site(other) == site(host)) null else current
+    }
+
+    private fun position(text: String): Int =
+        try {
+            Integer.parseInt(text)
+        } catch (_: NumberFormatException) {
+            0
+        }
+
+    private fun query(url: String): List<String> {
+        val hash = url.indexOf('#').let { if (it < 0) url.length else it }
+        val at = url.indexOf('?')
+        return if (at < 0 || at >= hash - 1) Collections.emptyList() else url.substring(at + 1, hash).splitBy('&')
+    }
+
+    private fun site(host: String): String {
+        val last = host.lastIndexOf('.')
+        if (last <= 0) return host
+        var at = host.lastIndexOf('.', last - 1)
+        if (at >= 0 && SECOND.indexOf(" " + host.substring(at + 1, last) + " ") >= 0) at = host.lastIndexOf('.', at - 1)
+        return host.substring(at + 1)
+    }
+
+    private fun six(char: Char): Int = when {
+        char >= 'A' && char <= 'Z' -> char - 'A'
+        char >= 'a' && char <= 'z' -> char - 'a' + 26
+        char >= '0' && char <= '9' -> char - '0' + 52
+        char == '-' || char == '+' -> 62
+        char == '_' || char == '/' -> 63
+        else -> -1
+    }
+
+    private fun base64(value: String): String? {
+        var end = value.length
+        while (end > 0 && value[end - 1] == '=') end--
+        val bytes = ByteArray(end * 3 / 4)
+        var size = 0
+        var held = 0
+        var bits = 0
+        for (at in 0 until end) {
+            val six = six(value[at])
+            if (six < 0) return null
+            held = held shl 6 or six and 0xFFFF
+            bits += 6
+            if (bits >= 8) {
+                bits -= 8
+                bytes[size++] = (held shr bits).toByte()
+            }
+        }
+        return String(bytes, 0, size, StandardCharsets.UTF_8)
     }
 
     private fun applies(sections: ArrayList<Section>, state: ByteArray, at: Int, keys: ArrayList<String>, target: String, start: String): Boolean {
@@ -306,13 +400,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
                         sections.add(section)
                         header = true
                     }
-                    val body = if (token.length > 2) token.substring(2) else ""
-                    when (if (token.length > 1) token[1] else ' ') {
-                        '/' -> section.prefix = token.substring(1)
-                        '-' -> section.excluded = body.splitBy(',')
-                        '~' -> section.pattern = compile(body).also { section.broken = section.broken || it == null }
-                        else -> section.broken = true
-                    }
+                    narrow(section, token)
                     continue
                 }
                 header = false
@@ -334,6 +422,56 @@ class Cleaner(private val rules: String, private val redirects: String) {
             }
             parsed[line] = sections
             return sections
+        }
+    }
+
+    private fun narrow(section: Section, token: String) {
+        val body = if (token.length > 2) token.substring(2) else ""
+        when (if (token.length > 1) token[1] else ' ') {
+            '/' -> section.prefix = token.substring(1)
+            '-' -> section.excluded = body.splitBy(',')
+            '~' -> section.pattern = compile(body).also { section.broken = section.broken || it == null }
+            else -> section.broken = true
+        }
+    }
+
+    private fun wrapper(line: Int): Wrapper {
+        synchronized(wrappers) {
+            wrappers[line]?.let { return it }
+            val scope = Section()
+            val steps = ArrayList<Step>()
+            var whole = false
+            val parts = redirects.substring(line, lineEnd(redirects, line)).splitBy(' ')
+            for (index in 1 until parts.size) {
+                val token = parts[index]
+                if (token.isEmpty()) continue
+                val kind = token[0]
+                var body = token.substring(1)
+                var pattern: Pattern? = null
+                var replacement = ""
+                when {
+                    kind == '@' -> {
+                        narrow(scope, token)
+                        continue
+                    }
+                    kind == '%' -> {
+                        val cut = body.lastIndexOf('%')
+                        if (cut >= 0) replacement = body.substring(cut + 1)
+                        body = body.substring(0, if (cut < 0) 0 else cut)
+                        pattern = compile(body)
+                        whole = true
+                    }
+                    kind == '~' -> pattern = compile(body)
+                    kind == '#' -> whole = true
+                    kind == ':' -> if (body != CROSS && body != PATH_ONLY) scope.broken = true
+                    kind == '-' -> if (body != BASE64 && body != URI) scope.broken = true
+                    STEPS.indexOf(kind) < 0 -> scope.broken = true
+                }
+                if ((kind == '~' || kind == '%') && pattern == null) scope.broken = true
+                steps.add(Step(kind, body, pattern, replacement))
+            }
+            if (steps.size == 0) scope.broken = true
+            return Wrapper(scope, steps, whole).also { wrappers[line] = it }
         }
     }
 
@@ -380,14 +518,8 @@ class Cleaner(private val rules: String, private val redirects: String) {
         var bits = 0
         for (at in start until end) {
             val char = pair[at]
-            val six = when {
-                char >= 'A' && char <= 'Z' -> char - 'A'
-                char >= 'a' && char <= 'z' -> char - 'a' + 26
-                char >= '0' && char <= '9' -> char - '0' + 52
-                char == '-' -> 62
-                char == '_' -> 63
-                else -> return false
-            }
+            val six = if (char == '+' || char == '/') -1 else six(char)
+            if (six < 0) return false
             held = held shl 6 or six and 0xFFFF
             bits += 6
             if (bits >= 8) {
@@ -400,21 +532,16 @@ class Cleaner(private val rules: String, private val redirects: String) {
     }
 
     private fun candidates(keys: ArrayList<String>): List<Wrapper> {
-        var found: ArrayList<Int>? = null
-        for (key in keys) {
+        var found: ArrayList<Wrapper>? = null
+        for (index in 0..keys.size) {
+            val key = if (index < keys.size) keys[index] else EVERYWHERE
             var line = find(redirects, key, 0)
             while (line in 0 until redirects.length && compare(redirects, line, key) == 0) {
-                (found ?: ArrayList<Int>().also { found = it }).add(line)
+                (found ?: ArrayList<Wrapper>().also { found = it }).add(wrapper(line))
                 line = lineEnd(redirects, line) + 1
             }
         }
-        val lines = found ?: return Collections.emptyList()
-        Collections.sort(lines)
-        return lines.mapTo(ArrayList(lines.size)) { line ->
-            val parts = redirects.substring(line, lineEnd(redirects, line)).splitBy(' ')
-            val slash = parts[0].indexOf('/')
-            Wrapper(if (slash < 0) "/" else parts[0].substring(slash), parts.subList(1, parts.size))
-        }
+        return found ?: Collections.emptyList()
     }
 
     private fun find(table: String, key: String, from: Int): Int {
@@ -691,14 +818,13 @@ class Cleaner(private val rules: String, private val redirects: String) {
         const val LENGTH_SHIFT = 21
         const val POINT_MASK = 0x1FFFFF
         const val LEGACY = " amp lt gt quot nbsp copy reg "
-        const val QUERY = ":query"
-        const val SEGMENT = ":segment"
-        const val SEGMENT_HTTPS = ":segment-https"
-        const val SEGMENT_HTTP = ":segment-http"
-        const val REST = ":rest"
-        const val REST_HTTPS = ":rest-https"
+        const val EVERYWHERE = "*"
+        const val STEPS = "?&=+|"
+        const val CROSS = "cross"
+        const val PATH_ONLY = "path"
+        const val BASE64 = "base64"
+        const val URI = "uri"
         const val IGNORE_CASE = Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE
-        val HOST: Pattern = Pattern.compile("^[a-z0-9-]+(\\.[a-z0-9-]+)+(:\\d+)?([/?#]|$)", IGNORE_CASE)
         val START: Pattern = Pattern.compile("https?://", IGNORE_CASE)
     }
 }

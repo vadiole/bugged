@@ -6,3 +6,4 @@ dandelion adblock DandelionSprout/adfilt LegitimateURLShortener.txt
 brave-query match brave/adblock-lists brave-lists/query-filter.json
 brave-clean match brave/adblock-lists brave-lists/clean-urls.json
 firefox firefox https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/query-stripping/records
+brave-debounce debounce brave/adblock-lists brave-lists/debounce.json
