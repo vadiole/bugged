@@ -1,10 +1,10 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
+import android.annotation.SuppressLint
+import android.annotation.TargetApi
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
-import android.annotation.SuppressLint
-import android.annotation.TargetApi
 
 class Colors(
     val primary: Int,

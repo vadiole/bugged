@@ -14,6 +14,24 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import vadiole.bugged.R
+import vadiole.bugged.ui.common.ActionButton
+import vadiole.bugged.ui.common.AppIcon
+import vadiole.bugged.ui.common.Colors
+import vadiole.bugged.ui.common.Column
+import vadiole.bugged.ui.common.CookieDrawable
+import vadiole.bugged.ui.common.Host
+import vadiole.bugged.ui.common.Icon
+import vadiole.bugged.ui.common.Loop
+import vadiole.bugged.ui.common.Motion
+import vadiole.bugged.ui.common.RoundDrawable
+import vadiole.bugged.ui.common.Screen
+import vadiole.bugged.ui.common.Scroller
+import vadiole.bugged.ui.common.Type
+import vadiole.bugged.ui.common.dp
+import vadiole.bugged.ui.common.linear
+import vadiole.bugged.ui.common.mixColor
+import vadiole.bugged.ui.common.onSystemBars
+import vadiole.bugged.ui.common.text
 import kotlin.math.min
 
 class WelcomeScreen(context: Context, host: Host) : Screen(context, host.colors, R.string.welcome_title) {
@@ -60,7 +78,7 @@ class WelcomeScreen(context: Context, host: Host) : Screen(context, host.colors,
             lift.snapTo(if (lifted) 1f else 0f)
             fill.color = if (lifted) colors.surfaceContainer else colors.surface
         }
-        onBars { bars ->
+        onSystemBars { bars ->
             root.setPadding(0, bars.top, 0, 0)
             footer.setPadding(0, 0, 0, bars.bottom)
         }

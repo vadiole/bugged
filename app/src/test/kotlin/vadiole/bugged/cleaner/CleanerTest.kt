@@ -1,4 +1,4 @@
-package vadiole.bugged
+package vadiole.bugged.cleaner
 
 import java.io.File
 import org.junit.Assert.assertEquals

@@ -1,4 +1,4 @@
-package vadiole.bugged
+package vadiole.bugged.cleaner
 
 import android.content.ComponentName
 import android.content.Context

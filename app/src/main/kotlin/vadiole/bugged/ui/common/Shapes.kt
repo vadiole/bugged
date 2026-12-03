@@ -1,4 +1,4 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.content.res.ColorStateList
 import android.graphics.Canvas

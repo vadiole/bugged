@@ -1,4 +1,4 @@
-package vadiole.bugged
+package vadiole.bugged.cleaner
 
 import android.app.role.RoleManager
 import android.content.ComponentName
@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageInstaller
 import android.os.Build
 import android.provider.Settings
+import vadiole.bugged.ClipboardService
 
 class Setup(private val context: Context) {
     private val preferences = context.getSharedPreferences("setup", Context.MODE_PRIVATE)

@@ -1,6 +1,7 @@
-package vadiole.bugged
+package vadiole.bugged.cleaner
 
 import android.os.Build
+import vadiole.bugged.R
 
 class Guide(val name: String?, private val page: String, vararg val steps: Int) {
     val url get() = "https://dontkillmyapp.com/$page"

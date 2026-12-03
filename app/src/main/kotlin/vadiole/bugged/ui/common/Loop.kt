@@ -1,4 +1,4 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.animation.ValueAnimator
 import android.view.animation.LinearInterpolator

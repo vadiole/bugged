@@ -1,8 +1,8 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
-import vadiole.bugged.Browsers
-import vadiole.bugged.Setup
-import vadiole.bugged.Watchdog
+import vadiole.bugged.cleaner.Browsers
+import vadiole.bugged.cleaner.Setup
+import vadiole.bugged.cleaner.Watchdog
 
 interface Host {
     val colors: Colors

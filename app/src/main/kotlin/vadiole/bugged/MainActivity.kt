@@ -27,16 +27,16 @@ import android.window.OnBackAnimationCallback
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import vadiole.bugged.ui.AboutScreen
-import vadiole.bugged.ui.Colors
 import vadiole.bugged.ui.CopySheet
 import vadiole.bugged.ui.FixSheet
 import vadiole.bugged.ui.HomeScreen
-import vadiole.bugged.ui.Host
-import vadiole.bugged.ui.Nav
 import vadiole.bugged.ui.OpenSheet
-import vadiole.bugged.ui.Route
 import vadiole.bugged.ui.WelcomeScreen
-import vadiole.bugged.ui.copy
+import vadiole.bugged.ui.common.Colors
+import vadiole.bugged.ui.common.Host
+import vadiole.bugged.ui.common.Nav
+import vadiole.bugged.ui.common.Route
+import vadiole.bugged.ui.common.copy
 
 class MainActivity : Activity(), Host {
     override lateinit var colors: Colors

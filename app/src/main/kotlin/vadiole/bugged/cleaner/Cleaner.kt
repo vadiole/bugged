@@ -1,4 +1,4 @@
-package vadiole.bugged
+package vadiole.bugged.cleaner
 
 import java.nio.charset.StandardCharsets
 import java.util.Collections
