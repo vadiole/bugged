@@ -11,6 +11,10 @@ import android.os.Process
 import android.os.SystemClock
 import android.view.textclassifier.TextClassifier
 import android.widget.Toast
+import vadiole.bugged.cleaner.Browsers
+import vadiole.bugged.cleaner.Cleaner
+import vadiole.bugged.cleaner.Setup
+import vadiole.bugged.cleaner.Watchdog
 import java.io.InputStreamReader
 
 class App : Application() {

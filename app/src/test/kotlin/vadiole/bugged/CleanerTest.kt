@@ -3,6 +3,7 @@ package vadiole.bugged
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import vadiole.bugged.cleaner.Cleaner
 
 class CleanerTest {
     private val cleaner = Cleaner(

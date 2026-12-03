@@ -11,6 +11,20 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import vadiole.bugged.BuildConfig
 import vadiole.bugged.R
+import vadiole.bugged.ui.common.AppIcon
+import vadiole.bugged.ui.common.Column
+import vadiole.bugged.ui.common.Host
+import vadiole.bugged.ui.common.IconButton
+import vadiole.bugged.ui.common.ListGroup
+import vadiole.bugged.ui.common.Screen
+import vadiole.bugged.ui.common.Scroller
+import vadiole.bugged.ui.common.TopBar
+import vadiole.bugged.ui.common.Type
+import vadiole.bugged.ui.common.copy
+import vadiole.bugged.ui.common.dp
+import vadiole.bugged.ui.common.linear
+import vadiole.bugged.ui.common.onSystemBars
+import vadiole.bugged.ui.common.text
 
 class AboutScreen(context: Context, private val host: Host) : Screen(context, host.colors, R.string.about) {
     private val version = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
@@ -48,7 +62,7 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
         root.addView(bar, linear())
         root.addView(scroll, linear(height = 0, weight = 1f))
         addView(root, MATCH_PARENT, MATCH_PARENT)
-        scroll.onBars { bars -> scroll.setPadding(0, 0, 0, bars.bottom) }
+        scroll.onSystemBars { bars -> scroll.setPadding(0, 0, 0, bars.bottom) }
     }
 
     private fun info(): String {

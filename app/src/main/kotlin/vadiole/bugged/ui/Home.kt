@@ -10,6 +10,31 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import vadiole.bugged.R
+import vadiole.bugged.ui.common.ActionButton
+import vadiole.bugged.ui.common.Badge
+import vadiole.bugged.ui.common.Colors
+import vadiole.bugged.ui.common.Column
+import vadiole.bugged.ui.common.Host
+import vadiole.bugged.ui.common.IconButton
+import vadiole.bugged.ui.common.Motion
+import vadiole.bugged.ui.common.Reveal
+import vadiole.bugged.ui.common.RoundDrawable
+import vadiole.bugged.ui.common.Route
+import vadiole.bugged.ui.common.Row
+import vadiole.bugged.ui.common.Screen
+import vadiole.bugged.ui.common.Scroller
+import vadiole.bugged.ui.common.Split
+import vadiole.bugged.ui.common.TopBar
+import vadiole.bugged.ui.common.Type
+import vadiole.bugged.ui.common.actionRow
+import vadiole.bugged.ui.common.browserMenu
+import vadiole.bugged.ui.common.dp
+import vadiole.bugged.ui.common.lerp
+import vadiole.bugged.ui.common.linear
+import vadiole.bugged.ui.common.mixColor
+import vadiole.bugged.ui.common.onSystemBars
+import vadiole.bugged.ui.common.text
+import vadiole.bugged.ui.common.withBold
 import java.text.NumberFormat
 
 class HomeScreen(context: Context, private val host: Host) : Screen(context, host.colors, R.string.app_name) {
@@ -52,7 +77,7 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         root.addView(bar, linear())
         root.addView(scroll, linear(height = 0, weight = 1f))
         addView(root, MATCH_PARENT, MATCH_PARENT)
-        scroll.onBars { bars -> scroll.setPadding(0, 0, 0, bars.bottom) }
+        scroll.onSystemBars { bars -> scroll.setPadding(0, 0, 0, bars.bottom) }
     }
 
     override fun arrange(short: Boolean) {
@@ -125,7 +150,7 @@ class FeatureCard(
     private val warning = context.getDrawable(R.drawable.ic_warning)!!.mutate()
     private val alertLabel = text(context, Type.bodyMedium, colors.onErrorContainer)
     private val alertAction = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.fix)
-    private val alertRow = browserRow(alertLabel, alertAction, colors.errorContainer)
+    private val alertRow = actionRow(alertLabel, alertAction, colors.errorContainer)
     private val alert = Reveal(context, alertRow, dp(14))
     private var alertClick: () -> Unit = {}
     private var alertShown = 0
@@ -134,7 +159,7 @@ class FeatureCard(
     private val off = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.turn_off)
     private val browserLabel = text(context, Type.bodyMedium, colors.onPrimaryContainer)
     private val change = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.change)
-    private val browserRow = browserRow(
+    private val browserRow = actionRow(
         browserLabel,
         change,
         Color.argb(ROW_ALPHA, Color.red(colors.surface), Color.green(colors.surface), Color.blue(colors.surface)),

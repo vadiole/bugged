@@ -13,7 +13,7 @@ import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import vadiole.bugged.ui.Notice
+import vadiole.bugged.ui.common.Notice
 
 class ClipboardService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())

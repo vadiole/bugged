@@ -7,8 +7,22 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
 import android.widget.TextView
-import vadiole.bugged.Guide
 import vadiole.bugged.R
+import vadiole.bugged.cleaner.Guide
+import vadiole.bugged.ui.common.ActionButton
+import vadiole.bugged.ui.common.Colors
+import vadiole.bugged.ui.common.Host
+import vadiole.bugged.ui.common.RoundDrawable
+import vadiole.bugged.ui.common.Sheet
+import vadiole.bugged.ui.common.Type
+import vadiole.bugged.ui.common.actionRow
+import vadiole.bugged.ui.common.browserMenu
+import vadiole.bugged.ui.common.dp
+import vadiole.bugged.ui.common.linear
+import vadiole.bugged.ui.common.setTextWithLink
+import vadiole.bugged.ui.common.systemString
+import vadiole.bugged.ui.common.text
+import vadiole.bugged.ui.common.withBold
 
 private fun Sheet.step(colors: Colors, number: Int, label: CharSequence) = LinearLayout(context).apply {
     orientation = LinearLayout.HORIZONTAL
@@ -61,7 +75,7 @@ class OpenSheet(context: Context, private val host: Host) : Sheet(context, host.
         header(R.drawable.ic_open_in_new, R.string.open_sheet_title, R.string.open_sheet_what, R.string.open_sheet_never)
         change.setOnClickListener { browserMenu(it, host, colors.surfaceContainerHigh) { refresh() } }
         change.contentDescription = context.getString(R.string.change_browser)
-        detail.addView(browserRow(label, change, colors.surfaceContainerHigh), linear(top = dp(20)))
+        detail.addView(actionRow(label, change, colors.surfaceContainerHigh), linear(top = dp(20)))
         actions(R.string.open_sheet_action) { host.requestBrowser() }
     }
 

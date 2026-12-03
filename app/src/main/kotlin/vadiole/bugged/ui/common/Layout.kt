@@ -1,15 +1,7 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapShader
-import android.graphics.Canvas
 import android.graphics.Insets
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.RectF
-import android.graphics.Shader
-import android.graphics.drawable.AdaptiveIconDrawable
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -30,7 +22,7 @@ class Column(context: Context) : LinearLayout(context) {
 
     init {
         orientation = VERTICAL
-        onBars {
+        onSystemBars {
             bars = it
             requestLayout()
         }
@@ -71,37 +63,6 @@ class Scroller(context: Context, child: View) : ScrollView(context) {
     }
 
     override fun shouldDelayChildPressedState() = false
-}
-
-class AppIcon(context: Context) : View(context) {
-    private val icon = context.getDrawable(R.mipmap.ic_launcher) as? AdaptiveIconDrawable
-    private val path = Path()
-    private val rect = RectF()
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        if (w <= 0 || h <= 0) return
-        rect.set(0f, 0f, w.toFloat(), h.toFloat())
-        path.rewind()
-        path.addSquircle(rect, w * 0.25f)
-        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        for (layer in listOf(icon?.background, icon?.foreground)) {
-            layer?.setBounds(-w / 4, -h / 4, w * 5 / 4, h * 5 / 4)
-            layer?.draw(canvas)
-        }
-        paint.shader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        canvas.drawPath(path, paint)
-    }
-}
-
-fun browserRow(label: View, change: View, fill: Int) = Split(label.context, label, change, label.dp(8)).apply {
-    minimumHeight = dp(52)
-    background = RoundDrawable(fill, dp(20f))
-    setPaddingRelative(dp(16), dp(2), dp(6), dp(2))
 }
 
 class Split(context: Context, private val lead: View, private val trail: View, private val gap: Int) : android.view.ViewGroup(context) {
@@ -195,4 +156,21 @@ class Reveal(context: Context, private val child: View, private val gap: Int) : 
         spring.snapTo(settled)
         place(settled)
     }
+}
+
+internal fun linear(
+    width: Int = MATCH_PARENT,
+    height: Int = WRAP_CONTENT,
+    weight: Float = 0f,
+    gravity: Int = -1,
+    start: Int = 0,
+    top: Int = 0,
+    end: Int = 0,
+    bottom: Int = 0,
+) = LinearLayout.LayoutParams(width, height, weight).apply {
+    this.gravity = gravity
+    marginStart = start
+    marginEnd = end
+    topMargin = top
+    bottomMargin = bottom
 }

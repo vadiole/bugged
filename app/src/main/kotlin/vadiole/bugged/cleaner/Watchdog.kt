@@ -1,4 +1,4 @@
-package vadiole.bugged
+package vadiole.bugged.cleaner
 
 import android.annotation.SuppressLint
 import android.annotation.TargetApi

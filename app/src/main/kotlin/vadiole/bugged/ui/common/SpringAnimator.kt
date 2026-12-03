@@ -1,4 +1,4 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.view.Choreographer
 import kotlin.math.abs

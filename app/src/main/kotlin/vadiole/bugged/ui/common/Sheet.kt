@@ -1,4 +1,4 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -127,7 +127,7 @@ abstract class Sheet(context: Context, protected val colors: Colors, title: Int)
         isClickable = true
         addView(scrim, MATCH_PARENT, MATCH_PARENT)
         addView(panel, LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL))
-        onBars {
+        onSystemBars {
             bars = it
             pad()
         }

@@ -1,4 +1,4 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -290,17 +290,4 @@ class Menu(private val anchor: View, private val colors: Colors, title: Int, con
         const val HOLD = 150L
         const val STATE_LAYER = 0x1A000000
     }
-}
-
-fun browserMenu(anchor: View, host: Host, container: Int, onPick: () -> Unit) {
-    val all = host.browsers.all()
-    val selected = host.browsers.selected(all)?.packageName
-    val menu = Menu(anchor, host.colors, R.string.browser_title, container)
-    for (browser in all) {
-        menu.item(browser.label, browser.packageName == selected) {
-            host.browsers.select(browser)
-            onPick()
-        }
-    }
-    menu.show()
 }

@@ -1,7 +1,9 @@
-package vadiole.bugged.ui
+package vadiole.bugged.ui.common
 
 import android.animation.TimeInterpolator
+import android.animation.ValueAnimator
 import android.graphics.Path
+import android.os.Build
 import android.view.animation.PathInterpolator
 
 class SpringSpec(val stiffness: Float, val damping: Float) {
@@ -30,3 +32,15 @@ object Motion {
         },
     )
 }
+
+internal val animatorDurationScale: Float
+    get() = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> ValueAnimator.getDurationScale()
+        ValueAnimator.areAnimatorsEnabled() -> 1f
+        else -> 0f
+    }
+
+internal val animatorsEnabled: Boolean
+    get() = ValueAnimator.areAnimatorsEnabled()
+
+internal fun lerp(from: Float, to: Float, fraction: Float) = from + (to - from) * fraction
