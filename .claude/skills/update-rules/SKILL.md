@@ -68,7 +68,7 @@ Regexes run on Android's ICU engine, not the JVM's: `convert.portable` allows on
 
 A redirect rule turns a link into the link it leads to, without the network: uBlock Origin's `urlskip` and `uritransform` rules, Brave's `debounce.json`, and our own `urlskip` rules in `local.txt` (`||host/path?$urlskip=?name`). Base64 payloads are decoded; a short link that needs a network lookup is out of scope.
 
-`redirects.txt` has one rule per line, sorted by key, own rules first within a key: `key @condition ... step step ...`. Keys and `@` conditions are those of `rules.txt`. The steps run in order on a current string that starts as the link; the first rule whose steps all succeed and end in an `http(s)` link with a dotted host wins, and the result is cleaned again.
+`redirects.txt` has one rule per line, sorted by key: `key ! @condition ... step step ...`, where `!` marks an own rule. Own rules are tried first, then the lists' rules in the order of `sources.txt` and of each list. Keys and `@` conditions are those of `rules.txt`. The steps run in order on a current string that starts as the link; the first rule whose steps all succeed and end in an `http(s)` link with a dotted host wins, and the result is cleaned again.
 
 | Step | Meaning |
 |---|---|
@@ -84,5 +84,7 @@ A redirect rule turns a link into the link it leads to, without the network: uBl
 | `:cross` | Fail when the result is on the same site as the link (Brave never debounces within a site) |
 | `%regex%text` | Replace the first match in the link's path, query and fragment with the text |
 
-- A regex step fails on a string longer than 4096 characters.
-- `local.txt`: write the path up to its `?` so `/url?` doesn't match `/urls`. Every own redirect gets a case that unwraps and a case that must stay unchanged.
+- A list's regex step fails on a string longer than 4096 characters; own regexes have no limit, so anchor them (`^[^?#]*…`) and keep them linear.
+- A result decoded from base64 gets every character a link can't carry raw (quotes, spaces, `<`, `>`) percent-encoded.
+- An order in `local.txt` is a priority: `awin1.com` tries `ued` before `p`.
+- `local.txt`: write the path up to its `?` so `/url?` doesn't match `/urls`; for a `host.*` key use a regex pattern anchored to the path with `to=host.*`, because `||host.*/path` matches the path anywhere in the link. Every own redirect gets a case that unwraps and a case that must stay unchanged.

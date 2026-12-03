@@ -142,9 +142,9 @@ def redirects(origins):
     for (key, condition, keep, steps), names in origins.items():
         if keep is None:
             assert '\n' not in key + condition + steps and ' ' not in key, (key, condition, steps)
-            headers = ['@' + header for header in condition.split(' ') if header]
-            lines.append((key, OWN not in names, ' '.join([key] + headers + [steps])))
-    return '\n'.join(line for _, _, line in sorted(lines)) + '\n'
+            headers = ['!'] * (OWN in names) + ['@' + header for header in condition.split(' ') if header]
+            lines.append((key, OWN not in names, len(lines), ' '.join([key] + headers + [steps])))
+    return '\n'.join(line[3] for line in sorted(lines)) + '\n'
 
 
 def table(origins):

@@ -266,17 +266,17 @@ $removeparam=rdt_cid
 ||hindustantimes.com/s/deeplink?$urlskip=?targetUrl
 ||livemint.com/s/deeplink?$urlskip=?targetUrl
 ||livehindustan.com/s/deeplink?$urlskip=?targetUrl
-||google.*/url?$urlskip=?q
-||google.*/url?$urlskip=?url
-/links/*$urlskip=/\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)/,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
-/links/*$urlskip=/\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
-/v1/*$urlskip=/\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)/,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
-/v1/*$urlskip=/\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
+/^https?:\/\/[^\/?#]*\/url\?/$urlskip=?q,to=google.*
+/^https?:\/\/[^\/?#]*\/url\?/$urlskip=?url,to=google.*
+/links/*$urlskip=/^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)/,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
+/links/*$urlskip=/^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=anrdoezrs.net|dpbolvw.net|jdoqocy.com|kqzyfj.com|tkqlhce.com
+/v1/*$urlskip=/^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)/,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
+/v1/*$urlskip=/^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*)/ -uricomponent,to=outgoing.prod.mozaws.net|prod.outgoing.prod.webservices.mozgcp.net
 ||anonym.to/$urlskip=/^[^?#]*\?(https?:\/\/.+)/
 ||anonym.to/$urlskip=/^[^?#]*\?(https?%3[Aa][^#]*)/ -uricomponent
 ||href.li/$urlskip=/^[^?#]*\?(https?:\/\/.+)/
 ||href.li/$urlskip=/^[^?#]*\?(https?%3[Aa][^#]*)/ -uricomponent
 ||deviantart.com/users/outgoing$urlskip=/^[^?#]*\?(https?:\/\/.+)/
 ||deviantart.com/users/outgoing$urlskip=/^[^?#]*\?(https?%3[Aa][^#]*)/ -uricomponent
-||cdn.ampproject.org/c/s/$urlskip=/\/c\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
-||google.com/amp/s/$urlskip=/\/amp\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
+||cdn.ampproject.org/c/s/$urlskip=/^[^?#]*?\/c\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https
+||google.com/amp/s/$urlskip=/^[^?#]*?\/amp\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$/ +https

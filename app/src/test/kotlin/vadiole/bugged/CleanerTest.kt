@@ -38,6 +38,7 @@ class CleanerTest {
         assertEquals(long, cleaner.clean(long))
         val plain = "https://example.com/page?id=" + "x".repeat(5000)
         assertEquals(plain, cleaner.clean("$plain&fbclid=a"))
+        assertEquals(plain, cleaner.clean("https://href.li/?$plain"))
     }
 
     @Test
@@ -102,6 +103,7 @@ class CleanerTest {
             "https://example.com/?a=1&amp;utm_source=x&amp;" to "https://example.com/?a=1",
             "https://example.com/?a=1&amp; x" to "https://example.com/?a=1&amp; x",
             "<a href=\"https://www.google.com/url?q=https://example.com/%22%3E%3Cb%3Ex&amp;sa=D\">x</a>" to "<a href=\"https://example.com/%22%3E%3Cb%3Ex\">x</a>",
+            "<a href=\"https://www.bing.com/ck/a?p=1&amp;u=a1aHR0cHM6Ly9ldmlsLmV4YW1wbGUvIm9ubW91c2VvdmVyPSJhbGVydCgxKSA8Yj4\">x</a>" to "<a href=\"https://evil.example/%22onmouseover=%22alert(1)%20%3Cb%3E\">x</a>",
         )
         val failures = pairs.mapNotNull { (dirty, expected) ->
             val actual = cleaner.cleanHtml(dirty)

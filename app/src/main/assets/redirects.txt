@@ -1,32 +1,32 @@
-* @~(?i)/Prod/link\-tracker\?.*redirectUrl=aHR0c ?redirectUrl -base64 -uri
 * @~(?i)/Proxy\.ashx\?.*\&GR_URL=http ?GR_URL
+* @~(?i)/Prod/link\-tracker\?.*redirectUrl=aHR0c ?redirectUrl -base64 -uri
 * @~(?i)/tradetracker/\?tt=.*\&r=http ?r
-* @~(?i)/vp/download/goto/\?u=http ?u
-* @~(?i)/vp/player/to/\?u=http ?u
 * @~(?i)^https:\/\/link\.theverge\.com\/click\/[0-9]+\.[0-9]+\/aHR0c ~(aHR0c[a-zA-Z0-9%_-]+) -base64
+* @~(?i)/vp/player/to/\?u=http ?u
+* @~(?i)/vp/download/goto/\?u=http ?u
 1shortlink.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?1shortlink\.com/api/v1/full\-pages\?api_key=.*\&url= ?url -base64
-3anx.net @/c/ ?u
+3anx.net ! @/c/ ?u
 3anx.net @/c/ ?u :cross
-3uu8.net @/c/ ?u
+3uu8.net ! @/c/ ?u
 3uu8.net @/c/ ?u :cross
 4pda.to @/stat/go?u=http ?u
-58dp.net @/c/ ?u
+58dp.net ! @/c/ ?u
 58dp.net @/c/ ?u :cross
-5ad6.net @/c/ ?u
+5ad6.net ! @/c/ ?u
 5ad6.net @/c/ ?u :cross
 5ch.io @/jump/to?url=http ?url
-7eer.net @/c/ ?u
+7eer.net ! @/c/ ?u
 7eer.net @/c/ ?u :cross
-7tiv.net @/c/ ?u
-7tiv.net @/c/ ?u :cross
+7tiv.net ! @/c/ ?u
 7tiv.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?7tiv\.net/.*(?:[^\w\-.%]|$)u=http ?u +https
-8ocm68.net @/c/ ?u
+7tiv.net @/c/ ?u :cross
+8ocm68.net ! @/c/ ?u
 8ocm68.net @/c/ ?u :cross
-a9yw.net @/c/ ?u
+a9yw.net ! @/c/ ?u
 a9yw.net @/c/ ?u :cross
-aaa.telekom.de @/trck/ ?deeplinkurl
+aaa.telekom.de ! @/trck/ ?deeplinkurl
 action.metaffiliation.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?action\.metaffiliation\.com/trk\.php.*(?:[^\w\-.%]|$)redir=http ?redir
-ad.admitad.com @/g/ ?ulp
+ad.admitad.com ! @/g/ ?ulp
 ad.atdmt.com @/s/go; ?h :cross
 ad2.trafficgate.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?ad2\.trafficgate\.net/t/r/.*/\-/https: ~\/-\/(https:\/\/.+)
 adj.st @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?adj\.st/.*(?:[^\w\-.%]|$)url=http ?url
@@ -37,156 +37,156 @@ affiliate.suruga-ya.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?affiliate\.suru
 affportal.bhphoto.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?affportal\.bhphoto\.com/dl/redventures/.*(?:[^\w\-.%]|$)u=http ?u
 al.dmm.com @/?lurl= ?lurl
 al.fanza.co.jp @/?lurl= ?lurl
-alabout.com ?url
-am3t9s.net ?u
+alabout.com ! ?url
+am3t9s.net ! ?u
 am3t9s.net ?u :cross
-amazon.com @/s/ref= %\/ref=[^\/?#]+%
 amazon.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?amazon\.com/gp/redirect\.html\?.*\&location=http ?location
-anonym.to ~^[^?#]*\?(https?%3[Aa][^#]*) -uri
-anonym.to ~^[^?#]*\?(https?:\/\/.+)
-anrdoezrs.net @/click- ?url
-anrdoezrs.net @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-anrdoezrs.net @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+amazon.com @/s/ref= %\/ref=[^\/?#]+%
+anonym.to ! ~^[^?#]*\?(https?:\/\/.+)
+anonym.to ! ~^[^?#]*\?(https?%3[Aa][^#]*) -uri
+anrdoezrs.net ! @/click- ?url
+anrdoezrs.net ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+anrdoezrs.net ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
 anrdoezrs.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?anrdoezrs\.net/links/.*/type/dlg/http ~\/dlg\/(http[^?]+)
-api.bam-x.com @/api/v1/clickmate/ ?url
-api.bam-x.com @/api/v1/clickmate/ ?url :cross
+api.bam-x.com ! @/api/v1/clickmate/ ?url
 api.bam-x.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?api\.bam\-x\.com/api/v1/clickmate/.*(?:[^\w\-.%]|$)url=http ?url
+api.bam-x.com @/api/v1/clickmate/ ?url :cross
 api2.zoomit.ir @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?api2\.zoomit\.ir/catalog/store\-links/.*/click\?url= ?url
-app.adjust.com ?redirect
-app.adjust.com ?redirect :cross
-app.adjust.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?app\.adjust\.com/.*(?:[^\w\-.%]|$)fallback=http ?fallback
+app.adjust.com ! ?redirect
 app.adjust.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?app\.adjust\.com/.*(?:[^\w\-.%]|$)redirect=http ?redirect
-app.hive.co @/email/elt/ ?next
-app.hive.co @/email/elt/ ?next :cross
+app.adjust.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?app\.adjust\.com/.*(?:[^\w\-.%]|$)fallback=http ?fallback
+app.adjust.com ?redirect :cross
+app.hive.co ! @/email/elt/ ?next
 app.hive.co @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?app\.hive\.co/email/elt/.*(?:[^\w\-.%]|$)next=http ?next
-artefact.com @/trck/ ?deeplinkurl
+app.hive.co @/email/elt/ ?next :cross
+artefact.com ! @/trck/ ?deeplinkurl
 arttrk.com @/p/ ~\/p\/[^\/]+\/([^?]+) +https
 atmedia.link @/product?url=http ?url
-atrrd.valuecommerce.com @/resolve/ ?vc_url
+atrrd.valuecommerce.com ! @/resolve/ ?vc_url
 atrrd.valuecommerce.com @/resolve/ ?vc_url :cross
-attfm2.net @/c/ ?u
+attfm2.net ! @/c/ ?u
 attfm2.net @/c/ ?u :cross
-avantlink.com @/click.php? ?url
-avantlink.com @/click.php? ?url :cross
+avantlink.com ! @/click.php? ?url
 avantlink.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?avantlink\.com/click\.php.*(?:[^\w\-.%]|$)url=http ?url
-awin1.com @/awclick.php? ?p
-awin1.com @/cread.php? ?p
-awin1.com @/cread.php? ?ued
+avantlink.com @/click.php? ?url :cross
+awin1.com ! @/cread.php? ?ued
+awin1.com ! @/cread.php? ?p
+awin1.com ! @/awclick.php? ?p
 awin1.com @~(?i)\.php\?.*\&p=http ?p
 awin1.com @~(?i)\.php\?.*\&ued=http ?ued
 awin1.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?awin1\.com/cread\.php\?awinmid=.*\&awinaffid=.*\&ued= ?ued
-awstrack.me @/l0/ :path ~^/L0/([^/]+)/.*$ -uri :cross
 awstrack.me @/l0/http ~\/L0\/(http[^\/?#]+) -uri
-backerkit.com @/ahoy/messages/ ?url
-backerkit.com @~(?i)^[a-z]+://[^/?#]*/ahoy/messages/.*/click\?.*$ ?url :cross
+awstrack.me @/l0/ :path ~^/L0/([^/]+)/.*$ -uri :cross
+backerkit.com ! @/ahoy/messages/ ?url
 backerkit.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?backerkit\.com/ahoy/messages/.*/click\?.*url=http ?url
+backerkit.com @~(?i)^[a-z]+://[^/?#]*/ahoy/messages/.*/click\?.*$ ?url :cross
 bestbuy.7tiv.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bestbuy\.7tiv\.net/c/.*(?:[^\w\-.%]|$)u=https%3A%2F%2Fwww\.bestbuy\.com ?u
 bhphotovideo.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bhphotovideo\.com/c/product/.*\.html/ %\.html\/[^?#]+%.html
-bing.com @/alink/link?url=http ?url
 bing.com @/rebates/welcome?url=http ?url
+bing.com @/alink/link?url=http ?url
 bing.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?bing\.com/ck/a.*u=a1 ?u ~^a1(.*)$ -base64
 bluelena.io @/prod/link-tracker? ?redirectUrl -base64 :cross
 buttondown.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?buttondown\.com/ladybird/subscribers/.*/archive/ %\/subscribers\/[-0-9a-f]+\/archive\/%/archive/
-buy.geni.us @/proxy.ashx? ?GR_URL
+buy.geni.us ! @/proxy.ashx? ?GR_URL
 buy.geni.us @/proxy.ashx? ?GR_URL :cross
 c.next2.io @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?c\.next2\.io/.*(?:[^\w\-.%]|$)link=http ?link
-c.pc.qq.com ?pfurl
 c.pc.qq.com ?url
-c.pepperjamnetwork.com @/click? ?url
-c.pepperjamnetwork.com @/click ?url :cross
+c.pc.qq.com ?pfurl
+c.pepperjamnetwork.com ! @/click? ?url
 c.pepperjamnetwork.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?c\.pepperjamnetwork\.com/click.*(?:[^\w\-.%]|$)url=http ?url
+c.pepperjamnetwork.com @/click ?url :cross
 c.vialoops.com @/cl0/http ~\/CL0\/(http[^\/?#]+) -uri
-c212.net @/c/link/ ?u
-c212.net @/c/link/? ?u :cross
+c212.net ! @/c/link/ ?u
 c212.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?c212\.net/c/link/.*(?:[^\w\-.%]|$)u=http ?u +https
-c9ftyd.net @/c/ ?u
+c212.net @/c/link/? ?u :cross
+c9ftyd.net ! @/c/ ?u
 c9ftyd.net @/c/ ?u :cross
-cat.criteo.com @/beacon? ?dest
+cat.criteo.com ! @/beacon? ?dest
 cat.criteo.com @/beacon? ?dest :cross
-cc.cnet.com @/v1/otc/ ?url
+cc.cnet.com ! @/v1/otc/ ?url
 cc.cnet.com @/v1/otc/ ?url :cross
-cc.loginfra.com ?u
-cc.mashable.com @/v1/ ?url
+cc.loginfra.com ! ?u
+cc.mashable.com ! @/v1/ ?url
 cc.mashable.com @/v1/ ?url :cross
-cc.techbargains.com @/v1/otc/ ?url
+cc.techbargains.com ! @/v1/otc/ ?url
 cc.techbargains.com @/v1/otc/ ?url :cross
-cc.zdnet.com @/v1/otc/ ?url
+cc.zdnet.com ! @/v1/otc/ ?url
 cc.zdnet.com @/v1/otc/ ?url :cross
-cdn.ampproject.org @/c/s/ ~\/c\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https
+cdn.ampproject.org ! @/c/s/ ~^[^?#]*?\/c\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https
 cdn.ampproject.org @/c/s/ :path ~^/c/s/(.*)$ -uri |https :cross
 chrt.fm @~(?i)/track/ ~\/track\/\w+\/([^?]+) +https
 chtbl.com @~(?i)/track/ ~\/track\/\w+\/([^?]+) +https
 cinefreak.net @/generate.php?id= ?id -base64
 cj.dotomi.com @~(?i)^https?:\/\/(?:www\.anrdoezrs\.net|cj\.dotomi\.com)\/links(?:-t)?\/\d+\/sid\/[^\/]+\/http ~\/sid\/[^\/]+\/(http[^?]+)
-ck.jp.ap.valuecommerce.com @/servlet/referral? ?vc_url
-ck.jp.ap.valuecommerce.com @/servlet/referral? ?vc_url :cross
+ck.jp.ap.valuecommerce.com ! @/servlet/referral? ?vc_url
 ck.jp.ap.valuecommerce.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?ck\.jp\.ap\.valuecommerce\.com/servlet/referral\?.*\&vc_url= ?vc_url
+ck.jp.ap.valuecommerce.com @/servlet/referral? ?vc_url :cross
 click.convertkit-mail4.com ~([^/]+$) -base64
-click.icptrack.com @/icp/relay.php? ?destination
-click.icptrack.com @/icp/relay.php ?destination :cross
+click.icptrack.com ! @/icp/relay.php? ?destination
 click.icptrack.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?click\.icptrack\.com/icp/relay\.php.*(?:[^\w\-.%]|$)destination=http ?destination
-click.linksynergy.com @/deeplink? ?murl
-click.linksynergy.com @/link? ?murl
-click.linksynergy.com @/deeplink ?murl :cross
+click.icptrack.com @/icp/relay.php ?destination :cross
+click.linksynergy.com ! @/deeplink? ?murl
+click.linksynergy.com ! @/link? ?murl
 click.linksynergy.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?click\.linksynergy\.com/.*(?:[^\w\-.%]|$)murl=http ?murl
 click.linksynergy.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?click\.linksynergy\.com/fs\-bin/click\?id=.*\&RD_PARM1=http% ?RD_PARM1 -uri
-click.pstmrk.it @/2/ :path ~^/[23]m?/([^/]+)/.*$ -uri |http :cross
-click.pstmrk.it @/2m/ :path ~^/[23]m?/([^/]+)/.*$ -uri |http :cross
+click.linksynergy.com @/deeplink ?murl :cross
+click.pstmrk.it @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?pstmrk\.it/.*/ ~\.pstmrk\.it\/[23][mst]{0,2}\/([^\/?#]+) -uri +https
 click.pstmrk.it @/2s/ :path ~^/[23]t?sm?/([^/]+)/.*$ -uri |https :cross
 click.pstmrk.it @/2sm/ :path ~^/[23]t?sm?/([^/]+)/.*$ -uri |https :cross
 click.pstmrk.it @/2ts/ :path ~^/[23]t?sm?/([^/]+)/.*$ -uri |https :cross
-click.pstmrk.it @/3/ :path ~^/[23]m?/([^/]+)/.*$ -uri |http :cross
 click.pstmrk.it @/3s/ :path ~^/[23]t?sm?/([^/]+)/.*$ -uri |https :cross
 click.pstmrk.it @/3ts/ :path ~^/[23]t?sm?/([^/]+)/.*$ -uri |https :cross
-click.pstmrk.it @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?pstmrk\.it/.*/ ~\.pstmrk\.it\/[23][mst]{0,2}\/([^\/?#]+) -uri +https
-click.redditmail.com ?url
-click.redditmail.com :path ~^/CL0/([^/]+)/.*$ -uri :cross
+click.pstmrk.it @/2/ :path ~^/[23]m?/([^/]+)/.*$ -uri |http :cross
+click.pstmrk.it @/2m/ :path ~^/[23]m?/([^/]+)/.*$ -uri |http :cross
+click.pstmrk.it @/3/ :path ~^/[23]m?/([^/]+)/.*$ -uri |http :cross
+click.redditmail.com ! ?url
 click.redditmail.com @/cl0/ ~\/CL0\/(http.*?)\/\d\/[a-f0-9-]+\/ -uri
+click.redditmail.com :path ~^/CL0/([^/]+)/.*$ -uri :cross
 click.trafficguard.ai @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?click\.trafficguard\.ai/.*(?:[^\w\-.%]|$)lpurl=http ?lpurl
-clicks.trx-hub.com @/xid/ ?q
-clicks.trx-hub.com @/xid/ ?q :cross
+clicks.trx-hub.com ! @/xid/ ?q
 clicks.trx-hub.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?clicks\.trx\-hub\.com/.*(?:[^\w\-.%]|$)q=http ?q
-clixgalore.com @/lead.aspx? ?AffDirectURL
-clixgalore.com @/lead.aspx? ?LP
-clixgalore.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?clixgalore\.com/Lead\.aspx.*(?:[^\w\-.%]|$)AffDirectURL= ?AffDirectURL -uri +https
+clicks.trx-hub.com @/xid/ ?q :cross
+clixgalore.com ! @/lead.aspx? ?AffDirectURL
+clixgalore.com ! @/lead.aspx? ?LP
 clixgalore.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?clixgalore\.com/Lead\.aspx.*(?:[^\w\-.%]|$)LP= ?LP -uri +https
-clk.tradedoubler.com @/click? ?url
+clixgalore.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?clixgalore\.com/Lead\.aspx.*(?:[^\w\-.%]|$)AffDirectURL= ?AffDirectURL -uri +https
+clk.tradedoubler.com ! @/click? ?url
 com @~(?i)/t/t\?a=.*\&url=http ?url
-com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?cc\..*\.com/v1/otc/.*(?:[^\w\-.%]|$)url=http ?url
 com @~(?i)^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/[a-zA-Z0-9]{6}\?subId1=[^&]+&u=http ?u
 com @~(?i)^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?u=http ?u
-com @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?URL=http ?URL
 com @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?url=http ?url
-com @~^https?:\/\/www\.[a-z]+\.(?:com|net)\/click-\d{6,9}-\d{8}\b.*?[?&]URL=http ?URL
+com @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?URL=http ?URL
 com @~^https?:\/\/www\.[a-z]+\.(?:com|net)\/click-\d{6,9}-\d{8}\b.*?[?&]url=http ?url
+com @~^https?:\/\/www\.[a-z]+\.(?:com|net)\/click-\d{6,9}-\d{8}\b.*?[?&]URL=http ?URL
+com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?cc\..*\.com/v1/otc/.*(?:[^\w\-.%]|$)url=http ?url
 comohoy.com @/view/out.html?url1=ahr0c ?url1 -base64
 cts.businesswire.com @/ct/ct?id=smartlink&url= ?url
-curseforge.com @/linkout? ?remoteurl
+curseforge.com ! @/linkout? ?remoteurl
 curseforge.com @/linkout ?remoteUrl -uri
-d.agkn.com @/pixel/ ?l1
-d.agkn.com @/pixel/ ?l1 :cross
+d.agkn.com ! @/pixel/ ?l1
 d.agkn.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?d\.agkn\.com/pixel/.*(?:[^\w\-.%]|$)l1=http ?l1
-deeplink-bh.datafeedfile.com @/sl? ?u
+d.agkn.com @/pixel/ ?l1 :cross
+deeplink-bh.datafeedfile.com ! @/sl? ?u
 deeplink-bh.datafeedfile.com @/sl/ ?u :cross
 deeplink-bh.datafeedfile.com @/sl? ?u :cross
 deeplink.musescore.com @/redirect?to=http ?to
 deeplink.trip.com @/forward/middlepages/?targeturl= ?targetUrl
-demdex.net ?d_rd
-demdex.net ?d_rd :cross
+demdex.net ! ?d_rd
 demdex.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?demdex\.net/.*(?:[^\w\-.%]|$)d_rd=http ?d_rd
-dev-pages.brave.software @/navigation-tracking/ :path ~^/navigation-tracking/(.*);.html$ -uri |https :cross
+demdex.net ?d_rd :cross
 dev-pages.brave.software @/navigation-tracking/error.html? ?brave_testing :cross
 dev-pages.brave.software @/navigation-tracking/error.html? ?brave_testing_base64 -base64 :cross
 dev-pages.brave.software @/navigation-tracking/regex-multiple-capture-groups/ :path ~^/navigation-tracking/regex-multiple-capture-groups/(.*)/test/(.*);.html$ -uri |https :cross
-dev-pages.bravesoftware.com @/navigation-tracking/ :path ~^/navigation-tracking/(.*);.html$ -uri |https :cross
+dev-pages.brave.software @/navigation-tracking/ :path ~^/navigation-tracking/(.*);.html$ -uri |https :cross
 dev-pages.bravesoftware.com @/navigation-tracking/error.html? ?brave_testing :cross
 dev-pages.bravesoftware.com @/navigation-tracking/error.html? ?brave_testing_base64 -base64 :cross
 dev-pages.bravesoftware.com @/navigation-tracking/regex-multiple-capture-groups/ :path ~^/navigation-tracking/regex-multiple-capture-groups/(.*)/test/(.*);.html$ -uri |https :cross
-deviantart.com @/users/outgoing ~^[^?#]*\?(https?%3[Aa][^#]*) -uri
-deviantart.com @/users/outgoing ~^[^?#]*\?(https?:\/\/.+)
-digidip.net @/visit? ?url
+dev-pages.bravesoftware.com @/navigation-tracking/ :path ~^/navigation-tracking/(.*);.html$ -uri |https :cross
+deviantart.com ! @/users/outgoing ~^[^?#]*\?(https?:\/\/.+)
+deviantart.com ! @/users/outgoing ~^[^?#]*\?(https?%3[Aa][^#]*) -uri
+digidip.net ! @/visit? ?url
 digidip.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?digidip\.net/visit\?.*url=http ?url
-disq.us @/url? ?url
+disq.us ! @/url? ?url
 dk @~(?i)/t/t\?a=.*\&url=http ?url
 dlaf.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlaf\.jp/home/dlaf/=/aid/.*/url/ ~\/url\/(http.+) -uri
 dlk.ivoox.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlk\.ivoox\.com/dlk/.*(?:[^\w\-.%]|$)link=http ?link
@@ -194,129 +194,129 @@ dlsite.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlsite\.com/maniax/dlaf/=/a
 dogdrip.net @/link.php?url=http ?url
 donanimhaber.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?donanimhaber\.com/ExternalLinkRedirect\?.*(?:[^\w\-.%]|$)url=http ?url
 douban.com @/link2/?url=http ?url
-dpbolvw.net @/click- ?url
-dpbolvw.net @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-dpbolvw.net @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+dpbolvw.net ! @/click- ?url
+dpbolvw.net ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+dpbolvw.net ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
 ds1.nl @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?ds1\.nl/redirect/.*(?:[^\w\-.%]|$)dai_url=http ?dai_url
-dttq.net @/c/ ?u
+dttq.net ! @/c/ ?u
 dttq.net @/c/ ?u :cross
-duckduckgo.com @/l/ ?uddg
+duckduckgo.com ! @/l/ ?uddg
 duckduckgo.com @/l/?uddg=http ?uddg
 email.stripe.com @/cl0/ ~\/CL0\/(http.*?)\/\d\/[a-f0-9-]+\/ -uri
-engage.squarespace-mail.com @/r? ?u
-engage.squarespace-mail.com @/r? ?u :cross
+engage.squarespace-mail.com ! @/r? ?u
 engage.squarespace-mail.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?engage\.squarespace\-mail\.com/r.*(?:[^\w\-.%]|$)u=http ?u
+engage.squarespace-mail.com @/r? ?u :cross
 events.laylo.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?events\.laylo\.com/r/redirect.*(?:[^\w\-.%]|$)link=http ?link
-evyy.net @/c/ ?u
+evyy.net ! @/c/ ?u
 evyy.net @/c/ ?u :cross
-exactag.com ?url
+exactag.com ! ?url
 exactag.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?exactag\.com/cl\.aspx\?.*url=http ?url
 f.gdeslon.ru @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?f\.gdeslon\.ru/cf/.*(?:[^\w\-.%]|$)goto=http ?goto
 f6s.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?f6s\.com/redirect\?url=http ?url
-flake.creditcable.info ?url
+flake.creditcable.info ! ?url
 flake.creditcable.info ?url :cross
-flexlinkspro.com ?url
-forocoches.com @/link.php? ?url
+flexlinkspro.com ! ?url
+forocoches.com ! @/link.php? ?url
 forums.socialmediagirls.com @/goto/link-confirmation?url=ahr0 ?url -base64
 fsx.i-run.fr @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?fsx\.i\-run\.fr/.*(?:[^\w\-.%]|$)redir=http ?redir
-fziv.net @/c/ ?u
+fziv.net ! @/c/ ?u
 fziv.net @/c/ ?u :cross
-g-o-media.digidip.net @/visit? ?url
+g-o-media.digidip.net ! @/visit? ?url
 g-o-media.digidip.net @/visit? ?url :cross
-gate.sc ?url
+gate.sc ! ?url
 gate.sc @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?gate\.sc(?:[^\w\-.%]|$).*url=http ?url
-getprice.com.au @/prodhits.aspx? ?link
-getprice.com.au @/prodhits.aspx? ?link :cross
+getprice.com.au ! @/prodhits.aspx? ?link
 getprice.com.au @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?getprice\.com\.au/prodhits\.aspx.*(?:[^\w\-.%]|$)link=http ?link
-glg9ob.net @/c/ ?u
+getprice.com.au @/prodhits.aspx? ?link :cross
+glg9ob.net ! @/c/ ?u
 glg9ob.net @/c/ ?u :cross
 go.bsky.app @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?go\.bsky\.app/redirect.*(?:[^\w\-.%]|$)u=http ?u
 go.isclix.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?go\.isclix\.com/deep_link/.*\?url=http ?url
-go.redirectingat.com ?url
-go.redirectingat.com ?url :cross
+go.redirectingat.com ! ?url
 go.redirectingat.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?go\.redirectingat\.com/.*(?:[^\w\-.%]|$)url=http ?url
-go.skimresources.com ?url
-go.skimresources.com ?url :cross
+go.redirectingat.com ?url :cross
+go.skimresources.com ! ?url
 go.skimresources.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?go\.skimresources\.com/.*(?:[^\w\-.%]|$)url=http ?url
+go.skimresources.com ?url :cross
 go.slate.me @/p/ ~\/p\/([^?]+) +https
 go.uncrate.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?go\.uncrate\.com/.*(?:[^\w\-.%]|$)url=http ?url
 golfbacksolutions.com @/prod/link-tracker? ?redirectUrl -base64 :cross
-google.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?google\..*/url\? ?q
-google.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?google\..*/url\? ?url
-google.com @/aclk? ?adurl
-google.com @/amp/s/ ~\/amp\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https
-googleadservices.com @/pagead/aclk? ?adurl
-gopjn.com @/t/ ?url
+google.* ! @~(?i)^https?:\/\/[^\/?#]*\/url\? ?q
+google.* ! @~(?i)^https?:\/\/[^\/?#]*\/url\? ?url
+google.com ! @/aclk? ?adurl
+google.com ! @/amp/s/ ~^[^?#]*?\/amp\/s\/([\w-]+(?:\.[\w-]+)+(?:[\/?#:].*)?)$ +https
+googleadservices.com ! @/pagead/aclk? ?adurl
+gopjn.com ! @/t/ ?url
 gopjn.com @~(?i)/t/.*(?:[^\w\-.%]|$)url=http ?url
-goto.carters.com @/c/ ?u
+goto.carters.com ! @/c/ ?u
 goto.carters.com @/c/ ?u :cross
-goto.target.com @/c/ ?u
+goto.target.com ! @/c/ ?u
 goto.target.com @/c/ ?u :cross
-goto.walmart.com @/c/ ?u
+goto.walmart.com ! @/c/ ?u
 goto.walmart.com @/c/ ?u :cross
 h.f1.impact-ad.jp @/pub_click/ ~\/\d{6}\/\d{6}\/(https.+) -uri
 hb.afl.rakuten.co.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?hb\.afl\.rakuten\.co\.jp/.*(?:[^\w\-.%]|$)pc=http ?pc
 hb.afl.rakuten.co.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?hb\.afl\.rakuten\.co\.jp/hgc/.*/\?pc= ?pc
-hindustantimes.com @/s/deeplink? ?targetUrl
-hlserve.com ?dest
+hindustantimes.com ! @/s/deeplink? ?targetUrl
+hlserve.com ! ?dest
 howl.link @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?howl\.link/link.*(?:[^\w\-.%]|$)url=http ?url
-howl.me @/link/ ?url
-howl.me @/link/? ?url :cross
+howl.me ! @/link/ ?url
 howl.me @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?howl\.me/link.*(?:[^\w\-.%]|$)url=http ?url
-href.li ~^[^?#]*\?(https?%3[Aa][^#]*) -uri
-href.li ~^[^?#]*\?(https?:\/\/.+)
+howl.me @/link/? ?url :cross
+href.li ! ~^[^?#]*\?(https?:\/\/.+)
+href.li ! ~^[^?#]*\?(https?%3[Aa][^#]*) -uri
 hs.fi %#Echobox=[\d]{10}$%
-i114863.net @/c/ ?u
+i114863.net ! @/c/ ?u
 i114863.net @/c/ ?u :cross
-i182465.net @/c/ ?u
+i182465.net ! @/c/ ?u
 i182465.net @/c/ ?u :cross
-i254217.net @/c/ ?u
+i254217.net ! @/c/ ?u
 i254217.net @/c/ ?u :cross
-i308314.net @/c/ ?u
+i308314.net ! @/c/ ?u
 i308314.net @/c/ ?u :cross
-i312864.net @/c/ ?u
+i312864.net ! @/c/ ?u
 i312864.net @/c/ ?u :cross
-idealo-partner.com ?trg
+idealo-partner.com ! ?trg
 igorslab.de @/?ilgha_jump= ~\?ilgha_jump=(ey[^.]+)\..+ -base64 ~"u":"(https?:[^"]+)"
-igs4ds.net @/c/ ?u
+igs4ds.net ! @/c/ ?u
 igs4ds.net @/c/ ?u :cross
 iltalehti.fi %#Echobox=[\d]{10}$%
-inr.deals @/track? ?url
+inr.deals ! @/track? ?url
 invol.co @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?invol\.co/aff_m\?.*url=http ?url
 io @~(?i)^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/[a-zA-Z0-9]{6}\?subId1=[^&]+&u=http ?u
 io @~(?i)^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?u=http ?u
-io @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?URL=http ?URL
 io @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?url=http ?url
-ioym.net @/c/ ?u
+io @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?URL=http ?URL
+ioym.net ! @/c/ ?u
 ioym.net @/c/ ?u :cross
-iyhh.net @/c/ ?u
+iyhh.net ! @/c/ ?u
 iyhh.net @/c/ ?u :cross
-jdoqocy.com @/click- ?url
-jdoqocy.com @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-jdoqocy.com @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+jdoqocy.com ! @/click- ?url
+jdoqocy.com ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+jdoqocy.com ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
 jdoqocy.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?jdoqocy\.com/click\-.*\&url= ?url -uri
 jdoqocy.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?jdoqocy\.com/click\-.*\?url=https%3A%2F%2Fwww\.gog\.com%2F ?url
-jsv3.recruitics.com @/redirect? ?rx_url
-jsv3.recruitics.com @/redirect? ?rx_url :cross
+jsv3.recruitics.com ! @/redirect? ?rx_url
 jsv3.recruitics.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?jsv3\.recruitics\.com/redirect.*(?:[^\w\-.%]|$)rx_url=http ?rx_url
+jsv3.recruitics.com @/redirect? ?rx_url :cross
 jump.5ch.io @/?http ~\/\?(https?.+)
 jump5.ch @/?http ~\/\?(https?.+)
 justwatch.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?justwatch\.com/a\?.*(?:[^\w\-.%]|$)r=http ?r
-kqzyfj.com @/click- ?url
-kqzyfj.com @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-kqzyfj.com @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
-l.facebook.com @/l.php? ?u
-l.instagram.com ?u
-l.messenger.com @/l.php? ?u
-l.threads.com ?u
-l.threads.net ?u
+kqzyfj.com ! @/click- ?url
+kqzyfj.com ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+kqzyfj.com ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
+l.facebook.com ! @/l.php? ?u
+l.instagram.com ! ?u
+l.messenger.com ! @/l.php? ?u
+l.threads.com ! ?u
+l.threads.net ! ?u
 landian.news @/go?url=http ?url
-laylo.co @/e/ ?url
-laylo.co @/e/ ?url :cross
+laylo.co ! @/e/ ?url
 laylo.co @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?laylo\.co/e/.*(?:[^\w\-.%]|$)url=http ?url
+laylo.co @/e/ ?url :cross
 lb.j-a-net.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?lb\.j\-a\-net\.jp/.*//https% ~\/\/(https%.+) -uri
 lb.j-a-net.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?lb\.j\-a\-net\.jp/.*//https: ~\/\/(https:.+)
-lcmspubcontact.lc.ca.gov @/publiclcms/linktracking.php? ?url
+lcmspubcontact.lc.ca.gov ! @/publiclcms/linktracking.php? ?url
 lcmspubcontact.lc.ca.gov @/publiclcms/linktracking.php? ?url :cross
 link.athome.fandango.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?link\.athome\.fandango\.com/click/.*/aHR0c ~\/click\/[^\/]+\/(aHR0c[^\/?#]+) -base64
 link.csdn.net ?target
@@ -325,17 +325,17 @@ link.fmkorea.org @/link.php?url=http ?url
 link.sylikes.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?link\.sylikes\.com/.*(?:[^\w\-.%]|$)url=http ?url
 link.theskimm.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?link\.theskimm\.com/click/.*/aHR0c ~\/click\/[^\/]+\/(aHR0c[^\/]+) -base64
 link.zhihu.com @/?target=http ?target
-linkedin.com @/redir/redirect? ?url
-linkedin.com @/safety/go? ?url
-linkredirect.in @/visitretailer/ ?dl
-linksredirect.com ?url
+linkedin.com ! @/redir/redirect? ?url
+linkedin.com ! @/safety/go? ?url
+linkredirect.in ! @/visitretailer/ ?dl
+linksredirect.com ! ?url
 lit.link @/redirects/link-ad?redirecturl=ahr0c ?redirectUrl -base64
-livehindustan.com @/s/deeplink? ?targetUrl
-livemint.com @/s/deeplink? ?targetUrl
-llo.to @/e/ ?url
-llo.to @/e/ ?url :cross
+livehindustan.com ! @/s/deeplink? ?targetUrl
+livemint.com ! @/s/deeplink? ?targetUrl
+llo.to ! @/e/ ?url
 llo.to @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?llo\.to/e/.*(?:[^\w\-.%]|$)url=http ?url
-lm.facebook.com @/l.php? ?u
+llo.to @/e/ ?url :cross
+lm.facebook.com ! @/l.php? ?u
 lt.acemlna.com @/prod/link-tracker? ?redirectUrl -base64 :cross
 lt.acemlnb.com @/prod/link-tracker? ?redirectUrl -base64 :cross
 lt.acemlnc.com @/prod/link-tracker? ?redirectUrl -base64 :cross
@@ -350,261 +350,261 @@ lt.emlnk6.com @/prod/link-tracker? ?redirectUrl -base64 :cross
 lt.emlnk7.com @/prod/link-tracker? ?redirectUrl -base64 :cross
 lt.emlnk8.com @/prod/link-tracker? ?redirectUrl -base64 :cross
 lt.emlnk9.com @/prod/link-tracker? ?redirectUrl -base64 :cross
-lvuv.net @/c/ ?u
+lvuv.net ! @/c/ ?u
 lvuv.net @/c/ ?u :cross
-mailchimp.com @/mctx/clicks? ?url
-mailchimp.com @/mctx/clicks? ?url :cross
+mailchimp.com ! @/mctx/clicks? ?url
 mailchimp.com @/mctx/clicks?url=http ?url
-mailpanion.com ?destination
-mailtrack.io ?url
-mcpedl.com @/leaving/ ?url
-mcpedl.com @/leaving/? ?url :cross
+mailchimp.com @/mctx/clicks? ?url :cross
+mailpanion.com ! ?destination
+mailtrack.io ! ?url
+mcpedl.com ! @/leaving/ ?url
 mcpedl.com @/leaving/?url=http ?url +https
+mcpedl.com @/leaving/? ?url :cross
 media.storiesig.info @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?media\.storiesig\.info/get\?__sig=.*\&uri= ?uri
 mgln.ai @/e/ ~\/e\/\w+\/([^?]+) +https
-microsoft.msafflnk.net @/c/ ?u
+microsoft.msafflnk.net ! @/c/ ?u
 microsoft.msafflnk.net @/c/ ?u :cross
 mjt.lu @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?mjt\.lu/lnk/.*/aHR0c ~\/lnk\/.+?\/(aHR0c[^\/?#]+) -base64
-mvvx.net @/c/ ?u
+mvvx.net ! @/c/ ?u
 mvvx.net @/c/ ?u :cross
-narrativ.com @/api/v0/client_redirect/ ?url
-narrativ.com @/api/v0/client_redirect/ ?url :cross
+narrativ.com ! @/api/v0/client_redirect/ ?url
 narrativ.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?narrativ\.com/api/v0/client_redirect/.*(?:[^\w\-.%]|$)url=http ?url
+narrativ.com @/api/v0/client_redirect/ ?url :cross
 net @~(?i)^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/[a-zA-Z0-9]{6}\?subId1=[^&]+&u=http ?u
 net @~(?i)^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?u=http ?u
-net @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?URL=http ?URL
 net @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?url=http ?url
-net @~^https?:\/\/www\.[a-z]+\.(?:com|net)\/click-\d{6,9}-\d{8}\b.*?[?&]URL=http ?URL
+net @~^https?:\/\/(?:[^.]+\.){2}(?:com|io|net)\/c(?:\/\d+){3}\/?\?.*?&?URL=http ?URL
 net @~^https?:\/\/www\.[a-z]+\.(?:com|net)\/click-\d{6,9}-\d{8}\b.*?[?&]url=http ?url
-njih.net @/c/ ?u
+net @~^https?:\/\/www\.[a-z]+\.(?:com|net)\/click-\d{6,9}-\d{8}\b.*?[?&]URL=http ?URL
+njih.net ! @/c/ ?u
 njih.net @/c/ ?u :cross
-nordstrom.com @/linkshare? ?url
-nordstrom.com @/linkshare? ?url :cross
+nordstrom.com ! @/linkshare? ?url
 nordstrom.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?nordstrom\.com/Linkshare.*(?:[^\w\-.%]|$)url=http ?url
-ntaf.net @/c/ ?u
+nordstrom.com @/linkshare? ?url :cross
+ntaf.net ! @/c/ ?u
 ntaf.net @/c/ ?u :cross
 nutribullet.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?nutribullet\.com/t/.*(?:[^\w\-.%]|$)url=http ?url
-obak77.net @/c/ ?u
+obak77.net ! @/c/ ?u
 obak77.net @/c/ ?u :cross
 offerdaily.ir @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?offerdaily\.ir/external(?:[^\w\-.%]|$) ~\/external\/(.*) -base64
-ojrq.net @/p/ ?return
+ojrq.net ! @/p/ ?return
 ojrq.net @/p/?return=http ?return
-onelink.me @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?onelink\.me/.*\&af_web_dp= ?af_web_dp
 onelink.me @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?onelink\.me/.*\&af_web_dp=http ?af_web_dp
+onelink.me @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?onelink\.me/.*\&af_web_dp= ?af_web_dp
 onlyfans.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?onlyfans\.com/away(?:[^\w\-.%]|$) ?url
 onual.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?onual\.com/.*(?:[^\w\-.%]|$)link_t= %#[^\/?]+%
 ouo.io @/qs/4uwmuczg?s= ?s
 ouo.today ?cr -base64 :cross
-out.reddit.com ?url
-outgoing.prod.mozaws.net @~(?i)/v1/ ~\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-outgoing.prod.mozaws.net @~(?i)/v1/ ~\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)
-page.link @/? ?ofl :cross
-page.link @/?link=http ?link
+out.reddit.com ! ?url
+outgoing.prod.mozaws.net ! @~(?i)/v1/ ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)
+outgoing.prod.mozaws.net ! @~(?i)/v1/ ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
 page.link @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?page\.link/.*(?:[^\w\-.%]|$)ofl=http ?ofl
-partner-ads.com ?htmlurl
+page.link @/?link=http ?link
+page.link @/? ?ofl :cross
+partner-ads.com ! ?htmlurl
 pdrl.fm ~pdrl\.fm\/\w+\/([^?]+) +https
 pdst.fm @/e/ ~\/e\/([^?]+) +https
-pdy5.net @/c/ ?u
+pdy5.net ! @/c/ ?u
 pdy5.net @/c/ ?u :cross
-pfm4.net @/c/ ?u
+pfm4.net ! @/c/ ?u
 pfm4.net @/c/ ?u :cross
-pj.nutribullet.com @/t/ ?url
+pj.nutribullet.com ! @/t/ ?url
 pj.nutribullet.com @/t/ ?url :cross
-pjatr.com @/t/ ?url
-pjatr.com @/t/ ?url :cross
+pjatr.com ! @/t/ ?url
 pjatr.com @~(?i)/t/.*(?:[^\w\-.%]|$)url=http ?url
-pjtra.com @/t/ ?url
+pjatr.com @/t/ ?url :cross
+pjtra.com ! @/t/ ?url
 pjtra.com @~(?i)/t/.*(?:[^\w\-.%]|$)url=http ?url
 pntra.com @~(?i)/t/.*(?:[^\w\-.%]|$)url=http ?url
-pntrac.com @/t/ ?url
+pntrac.com ! @/t/ ?url
 pntrac.com @~(?i)/t/.*(?:[^\w\-.%]|$)url=http ?url
-pntrs.com @/t/ ?url
+pntrs.com ! @/t/ ?url
 pntrs.com @~(?i)/t/.*(?:[^\w\-.%]|$)url=http ?url
 podtrac.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?podtrac\.com(?:[^\w\-.%]|$).*redirect\.mp3/ ~\/redirect\.mp3\/([^?]+\.mp3\b) +https
 prf.hn @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?prf\.hn/click/.*/destination:http ~\/destination:([^\/]+) -uri
 primevideo.com @~(?i)^https:\/\/www\.primevideo\.com\/(?:detail|help|offers)[^=]*?\/ref= %\/ref=[^\/?#]+%
-prod.outgoing.prod.webservices.mozgcp.net @~(?i)/v1/ ~\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-prod.outgoing.prod.webservices.mozgcp.net @~(?i)/v1/ ~\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)
+prod.outgoing.prod.webservices.mozgcp.net ! @~(?i)/v1/ ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?:\/\/.+)
+prod.outgoing.prod.webservices.mozgcp.net ! @~(?i)/v1/ ~^[^?#]*?\/v1\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
 prod.outgoing.prod.webservices.mozgcp.net @/v1/ ~\/v1\/\w+\/(http.+)$ -uri +https
 prospect2.com @/prod/link-tracker? ?redirectUrl -base64 :cross
-prsm1.com @/r? ?url
-prsm1.com @/r? ?url :cross
+prsm1.com ! @/r? ?url
 prsm1.com @/r?url=http ?url
+prsm1.com @/r? ?url :cross
 pscrb.fm @/rss/p/ ~\/rss\/p\/([^?]+) +https
 pscrb.fm @/shadow/ipv4/ ~\/ipv4\/([^?]+) +https
 pub.a8.net @/cgi-bin/redirect?ar=http ?ar
-pvn.mediamarkt.de @/trck/eclick/ ?url
+pvn.mediamarkt.de ! @/trck/eclick/ ?url
+pvn.mediamarkt.de @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?de/trck/eclick/.*(?:[^\w\-.%]|$)url=http ?url
 pvn.mediamarkt.de @/trck/eclick/ ?url :cross
 pvn.mediamarkt.de @/trck/eclick/ ?url64fb -base64 :cross
-pvn.mediamarkt.de @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?de/trck/eclick/.*(?:[^\w\-.%]|$)url=http ?url
-pvn.saturn.de @/trck/eclick/ ?url
-pvn.saturn.de @/trck/eclick/ ?url :cross
+pvn.saturn.de ! @/trck/eclick/ ?url
 pvn.saturn.de @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?de/trck/eclick/.*(?:[^\w\-.%]|$)url=http ?url
+pvn.saturn.de @/trck/eclick/ ?url :cross
 px.a8.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?px\.a8\.net/svt/ejp\?.*\&a8ejpredirect= ?a8ejpredirect -uri
-pxf.io @/c/ ?u
+pxf.io ! @/c/ ?u
 pxf.io @/c/ ?u :cross
-q77h.net @/c/ ?u
+q77h.net ! @/c/ ?u
 q77h.net @/c/ ?u :cross
-qflm.net @/c/ ?u
+qflm.net ! @/c/ ?u
 qflm.net @/c/ ?u :cross
 queue.ulta.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?queue\.ulta\.com/.*(?:[^\w\-.%]|$)t=http ?t
-r.bttn.io ?btn_url
-r.bttn.io ?btn_url :cross
-r.bttn.io @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?r\.bttn\.io/\?.*\&btn_pub_ref=.*\&btn_desktop_url=http ?btn_desktop_url
+r.bttn.io ! ?btn_url
 r.bttn.io @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?r\.bttn\.io/\?.*\&btn_pub_ref=.*\&btn_url=http ?btn_url
-rd.bizrate.com @/rd2? ?t
-rd.bizrate.com @/rd? ?t
+r.bttn.io @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?r\.bttn\.io/\?.*\&btn_pub_ref=.*\&btn_desktop_url=http ?btn_desktop_url
+r.bttn.io ?btn_url :cross
+rd.bizrate.com ! @/rd? ?t
+rd.bizrate.com ! @/rd2? ?t
+rd.bizrate.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?rd\.bizrate\.com/rd.*(?:[^\w\-.%]|$)t=http ?t
 rd.bizrate.com @/rd2? ?t :cross
 rd.bizrate.com @/rd? ?t :cross
-rd.bizrate.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?rd\.bizrate\.com/rd.*(?:[^\w\-.%]|$)t=http ?t
-rd.connexity.net @/rd? ?t
+rd.connexity.net ! @/rd? ?t
 rd.connexity.net @/rd? ?t :cross
 rd.remove.bg @/cl0/http ~\/CL0\/(http.*?)\/\d\/[a-f0-9-]+\/ -uri
 redir.me @/?http ~\?(http.+)
-redir.tradedoubler.com ?_td_deeplink
+redir.tradedoubler.com ! ?_td_deeplink
 redir.tradedoubler.com ?_td_deeplink :cross
-redirect.viglink.com ?u
-redirect.viglink.com ?u :cross
+redirect.viglink.com ! ?u
 redirect.viglink.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?redirect\.viglink\.com/.*(?:[^\w\-.%]|$)ourl=http ?ourl
 redirect.viglink.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?redirect\.viglink\.com/.*(?:[^\w\-.%]|$)u=http ?u
+redirect.viglink.com ?u :cross
 ref.gamer.com.tw @/redir.php?url=http ?url
-refer.ccbill.com ?HTML
-rfvk.net @/c/ ?u
+refer.ccbill.com ! ?HTML
+rfvk.net ! @/c/ ?u
 rfvk.net @/c/ ?u :cross
-rg35.net ?u
+rg35.net ! ?u
 rg35.net ?u :cross
-rover.ebay.com @/rover/ ?mpre
+rover.ebay.com ! @/rover/ ?mpre
 royalroad.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?royalroad\.com/a/r\?campaign=.*\&url=http ?url
-rrmo.net @/c/ ?u
+rrmo.net ! @/c/ ?u
 rrmo.net @/c/ ?u :cross
-ryvx.net @/c/ ?u
+ryvx.net ! @/c/ ?u
 ryvx.net @/c/ ?u :cross
 s.click.aliexpress.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?s\.click\.aliexpress\.com/deep_link\..*(?:[^\w\-.%]|$)dl_target_url=http ?dl_target_url
 s.ppomppu.co.kr @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?s\.ppomppu\.co\.kr/.*(?:[^\w\-.%]|$)target=aHR0c ?target -base64
-safelinks.protection.outlook.com ?url
+safelinks.protection.outlook.com ! ?url
 safelinks.protection.outlook.com @/?url= ?url
-search.app ?link
-search.app @/? ?link :cross
+search.app ! ?link
 search.app @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?search\.app(?:[^\w\-.%]|$).*link=http ?link
+search.app @/? ?link :cross
 securepaste.top @/?url= ?url -base64
 sephora.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?sephora\.com/affiliates\.jsp.*(?:[^\w\-.%]|$)url=http ?url
-shareasale-analytics.com @/r.cfm? ?urllink
-shareasale-analytics.com @/r.cfm? ?urllink |https :cross
+shareasale-analytics.com ! @/r.cfm? ?urllink
 shareasale-analytics.com @~(?i)/r\.cfm.*(?:[^\w\-.%]|$)urllink= ?urllink +https
-shareasale.com @/r.cfm? ?urllink
-shareasale.com @/r.cfm? ?urllink |https :cross
+shareasale-analytics.com @/r.cfm? ?urllink |https :cross
+shareasale.com ! @/r.cfm? ?urllink
 shareasale.com @~(?i)/r\.cfm.*(?:[^\w\-.%]|$)urllink= ?urllink +https
-sherlock.scribblelive.com @/r? ?u
+shareasale.com @/r.cfm? ?urllink |https :cross
+sherlock.scribblelive.com ! @/r? ?u
 sherlock.scribblelive.com @/r? ?u :cross
-shop-links.co @/link? ?url
-shop-links.co @/link ?url :cross
+shop-links.co ! @/link? ?url
 shop-links.co @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?shop\-links\.co/link.*(?:[^\w\-.%]|$)url=http ?url
+shop-links.co @/link ?url :cross
 shopee.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?shopee\..*/universal\-link\?redir=http ?redir
-shopping.yahoo.com @/rdlw? ?gcReferrer
-shopping.yahoo.com @/rdlw? ?gcReferrer :cross
+shopping.yahoo.com ! @/rdlw? ?gcReferrer
 shopping.yahoo.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?shopping\.yahoo\.com/rdlw.*(?:[^\w\-.%]|$)gcReferrer=http ?gcReferrer
+shopping.yahoo.com @/rdlw? ?gcReferrer :cross
 shp.ee @/open/noti_email?redir=http ?redir
 shrinkearn.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?shrinkearn\.com/full\?.*\&type=1 ?url -base64 +https
-signtr.website ?redirect
-sjv.io @/c/ ?u
+signtr.website ! ?redirect
+sjv.io ! @/c/ ?u
 sjv.io @/c/ ?u :cross
-slack-redir.net @/link? ?url
+slack-redir.net ! @/link? ?url
 slickdeals.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?slickdeals\.net/i\.php\?.*\&u2=http ?u2
-smartredirect.de ?url
+smartredirect.de ! ?url
 sofi.com @/atr/p/v1/a?u=http ?u
-sopasti.com @/anime.php? ?url
+sopasti.com ! @/anime.php? ?url
 sourceforge.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?sourceforge\.net/software/link\?.*__oadest=http ~__oadest=(http[^#&]+) -uri
 spreaker.onelink.me @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?spreaker\.onelink\.me/.*\&af_web_dp=http ?af_web_dp
-srvtrck.com ?url
+srvtrck.com ! ?url
 sspai.com @/link?target=http ?target
-steamcommunity.com @/linkfilter/ ?u
-steamcommunity.com @/linkfilter/ ?url
-streak-link.com :path ~^/[^/]+/(.*)$ -uri :cross
+steamcommunity.com ! @/linkfilter/ ?u
+steamcommunity.com ! @/linkfilter/ ?url
 streak-link.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?streak\-link\.com/.*/http ~\bstreak-link\.com\/[^\/]+\/https?%3A%2F%2F([^\/?#]+) -uri +https
-streaklinks.com :path ~^/[^/]+/(.*)$ -uri :cross
+streak-link.com :path ~^/[^/]+/(.*)$ -uri :cross
 streaklinks.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?streaklinks\.com/.*/http ~\bstreaklinks\.com\/[^\/]+\/https?%3A%2F%2F([^\/?#]+) -uri +https
+streaklinks.com :path ~^/[^/]+/(.*)$ -uri :cross
 support.theguardian.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?support\.theguardian\.com/.*/guardian\-ad\-lite\?returnAddress=http ?returnAddress
-t.cfjump.com ?url
-t.cfjump.com ?Url :cross
+t.cfjump.com ! ?url
 t.cfjump.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?t\.cfjump\.com/.*(?:[^\w\-.%]|$)Url=http ?Url
-t.lever-analytics.com @/email-link? ?dest
+t.cfjump.com ?Url :cross
+t.lever-analytics.com ! @/email-link? ?dest
 t.lever-analytics.com @~(?i)^[a-z]+://[^/?#]*/email\-link\?$ ?dest :cross
-t.mailpgn.com @/l/ ?fl
+t.mailpgn.com ! @/l/ ?fl
 t.mailpgn.com @/l/ ?fl :cross
-t.umblr.com @/redirect? ?z
-target.georiot.com ?GR_URL
+t.umblr.com ! @/redirect? ?z
+target.georiot.com ! ?GR_URL
 target.georiot.com ?GR_URL :cross
 tatrck.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?tatrck\.com/.*(?:[^\w\-.%]|$)url=http ?url
 tc.tradetracker.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?tc\.tradetracker\.net/.*(?:[^\w\-.%]|$)u=http ?u
-tkjf.net @/c/ ?u
+tkjf.net ! @/c/ ?u
 tkjf.net @/c/ ?u :cross
-tkqlhce.com @/click- ?url
-tkqlhce.com @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
-tkqlhce.com @~(?i)/links/ ~\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
-tmfhgn.net @/c/ ?u
+tkqlhce.com ! @/click- ?url
+tkqlhce.com ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?:\/\/.+)
+tkqlhce.com ! @~(?i)/links/ ~^[^?#]*?\/links\/(?:[^?#]*?\/)?(https?%3[Aa][^?#]*) -uri
+tmfhgn.net ! @/c/ ?u
 tmfhgn.net @/c/ ?u :cross
-tokopedia.com @/promo? ?r
+tokopedia.com ! @/promo? ?r
 tonordersitye.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?tonordersitye\.com/s.*\&r ?r -base64
 touchgal.ink @/redirect?url=http ?url
-track.adform.net @/c/ ?ckurl
-track.adtraction.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.adtraction\.com/.*(?:[^\w\-.%]|$)url=http://www\.gog\.com/ ?url
+track.adform.net ! @/c/ ?ckurl
 track.adtraction.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.adtraction\.com/.*(?:[^\w\-.%]|$)url=https://www\.gog\.com/ ?url
-track.effiliation.com @/servlet/effi.redir? ?url
-track.effiliation.com @/servlet/effi.redir ?url :cross
+track.adtraction.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.adtraction\.com/.*(?:[^\w\-.%]|$)url=http://www\.gog\.com/ ?url
+track.effiliation.com ! @/servlet/effi.redir? ?url
 track.effiliation.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.effiliation\.com/servlet/effi\.redir.*(?:[^\w\-.%]|$)url=http ?url
-track.flexlinks.com @/a.ashx? ?url
-track.flexlinks.com @/a.ashx? ?url :cross
+track.effiliation.com @/servlet/effi.redir ?url :cross
+track.flexlinks.com ! @/a.ashx? ?url
 track.flexlinks.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.flexlinks\.com/.*(?:[^\w\-.%]|$)url=http ?url
+track.flexlinks.com @/a.ashx? ?url :cross
 track.flexlinkspro.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.flexlinkspro\.com/.*(?:[^\w\-.%]|$)url=http ?url
 track.pstmrk.it @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?pstmrk\.it/.*/ ~\.pstmrk\.it\/[23][mst]{0,2}\/([^\/?#]+) -uri +https
-track.vcommission.com @/click? ?url
+track.vcommission.com ! @/click? ?url
 track.webgains.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?track\.webgains\.com/click\.html.*(?:[^\w\-.%]|$)wgtarget=http ?wgtarget
 tracking.agoda.com @/click?redirecturl= ?redirectUrl
 tracking.cds.dmm.co.jp @/v1/tracking/click?ic_key= ~\?ic_key=ey[^.]+\.(ey[^.]+)\. -base64 ~"link_url":"([^"]+)"
 tracking.cds.dmm.com @/v1/tracking/click?ic_key= ~\?ic_key=ey[^.]+\.(ey[^.]+)\. -base64 ~"link_url":"([^"]+)"
 tracking.inflection.io @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?tracking\.inflection\.io/.*/redirect\?redirect= ?redirect
 tracking.swap.fm @~(?i)/track/ ~\/track\/\w+\/([^?]+) +https
-tradedoubler.com @/click? ?url
-tradedoubler.com @/click? ?url :cross
+tradedoubler.com ! @/click? ?url
 tradedoubler.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?tradedoubler\.com/click.*(?:[^\w\-.%]|$)url=http ?url
+tradedoubler.com @/click? ?url :cross
 tradeinn.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?tradeinn\.com/ts/.*(?:[^\w\-.%]|$)trg=http ?trg
 trendmicro.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?trendmicro\.com/wis/clicktime/v.*/query\?url=http ?url
 triplink.trip.com @/forward/middlepages/channel/edm?targeturl= ?targetUrl
-trk.pm-srv.co @/v2/trk? ?rurl
+trk.pm-srv.co ! @/v2/trk? ?rurl
 trk.pm-srv.co @/v2/trk? ?rurl :cross
-trk.pmsrv.co @/v2/trk? ?rurl
+trk.pmsrv.co ! @/v2/trk? ?rurl
 trk.pmsrv.co @/v2/trk? ?rurl :cross
 turbopages.org @~(?i)^[a-z]+://[^/?#]*/.*/s/.*$ :path ~^/([^/]+)/s(/.*)$ -uri |https :cross
-uikc.net @/c/ ?u
+uikc.net ! @/c/ ?u
 uikc.net @/c/ ?u :cross
 upera.shop @/ref/ %^\/ref\/[^\/]+%
-uqhv.net @/c/ ?u
+uqhv.net ! @/c/ ?u
 uqhv.net @/c/ ?u :cross
-uvwgb9.net @/c/ ?u
+uvwgb9.net ! @/c/ ?u
 uvwgb9.net @/c/ ?u :cross
-uxsi.net @/c/ ?u
+uxsi.net ! @/c/ ?u
 uxsi.net @/c/ ?u :cross
-valuecommerce.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?valuecommerce\.com/resolve/.*(?:[^\w\-.%]|$)u=http ?u
 valuecommerce.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?valuecommerce\.com/servlet/.*(?:[^\w\-.%]|$)vc_url=http ?vc_url
-valuecommerce.ne.jp @/cgi-bin/ ?vc_url
-valuecommerce.ne.jp @/cgi-bin/ ?vc_url :cross
+valuecommerce.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?valuecommerce\.com/resolve/.*(?:[^\w\-.%]|$)u=http ?u
+valuecommerce.ne.jp ! @/cgi-bin/ ?vc_url
 valuecommerce.ne.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?valuecommerce\.ne\.jp/cgi\-bin/.*(?:[^\w\-.%]|$)vc_url=http ?vc_url
+valuecommerce.ne.jp @/cgi-bin/ ?vc_url :cross
 verifi.podscribe.com @/rss/p/ ~\/rss\/p\/([^?]+) +https
-visit.ws @/visit/ ?url
-visit.ws @/visit/ ?url :cross
+visit.ws ! @/visit/ ?url
 visit.ws @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?visit\.ws/visit/.*(?:[^\w\-.%]|$)url=http ?url
-vk.com @/away.php? ?to
-vthnbx.net @/c/ ?u
+visit.ws @/visit/ ?url :cross
+vk.com ! @/away.php? ?to
+vthnbx.net ! @/c/ ?u
 vthnbx.net @/c/ ?u :cross
-vzew.net @/c/ ?u
+vzew.net ! @/c/ ?u
 vzew.net @/c/ ?u :cross
 wattpad.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?wattpad\.com/et.*(?:[^\w\-.%]|$)l=http ?l
-webgains.com ?wgtarget
-wordseed.com @/go/ ?url
+webgains.com ! ?wgtarget
+wordseed.com ! @/go/ ?url
 wordseed.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?wordseed\.com/go/.*(?:[^\w\-.%]|$)url=http ?url
+www.amazon.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?www\.amazon\..*/gp/.*\.html\?.*\&U=http ?U
 www.amazon.* @~(?i)/dp/.*/ref= %\/ref=[^\/?#]+%
 www.amazon.* @~(?i)/gp/.*/ref= %\/ref=[^\/?#]+%
-www.amazon.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?www\.amazon\..*/gp/.*\.html\?.*\&U=http ?U
 www.amazon.ae @~(?i)/dp/.*/ref= %\/ref=[^\/?#]+%
 www.amazon.ae @~(?i)/gp/.*/ref= %\/ref=[^\/?#]+%
 www.amazon.ca @~(?i)/dp/.*/ref= %\/ref=[^\/?#]+%
@@ -631,19 +631,19 @@ www.amazon.nl @~(?i)/dp/.*/ref= %\/ref=[^\/?#]+%
 www.amazon.nl @~(?i)/gp/.*/ref= %\/ref=[^\/?#]+%
 www.amazon.sg @~(?i)/dp/.*/ref= %\/ref=[^\/?#]+%
 www.amazon.sg @~(?i)/gp/.*/ref= %\/ref=[^\/?#]+%
-www.anrdoezrs.net @/click- ?url :cross
 www.anrdoezrs.net @~(?i)^https?:\/\/(?:www\.anrdoezrs\.net|cj\.dotomi\.com)\/links(?:-t)?\/\d+\/sid\/[^\/]+\/http ~\/sid\/[^\/]+\/(http[^?]+)
-www.awin1.com @/awclick.php? ?p :cross
-www.awin1.com @/cread.php? ?p :cross
+www.anrdoezrs.net @/click- ?url :cross
 www.awin1.com @/cread.php? ?ued :cross
+www.awin1.com @/cread.php? ?p :cross
+www.awin1.com @/awclick.php? ?p :cross
 www.clixgalore.com @/lead.aspx ?AffDirectURL |http :cross
 www.clixgalore.com @/lead.aspx ?LP |http :cross
 www.dpbolvw.net @/click- ?url :cross
 www.forocoches.com @/link.php? ?url :cross
 www.google.* @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?www\.google\..*/url\?sa=.*\&source=.*\&cd=\&ved=.*\&url= ?url
-www.google.com @/amp/s/ :path ~^/amp/s/(.*)$ -uri |https :cross
 www.google.com @/url?q= ?q
 www.google.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?www\.google\.com/url\?.*q= ?q
+www.google.com @/amp/s/ :path ~^/amp/s/(.*)$ -uri |https :cross
 www.googleadservices.com @/pagead/aclk? ?adurl :cross
 www.gopjn.com @/t/ ?url :cross
 www.jdoqocy.com @/click- ?url :cross
@@ -658,24 +658,24 @@ www.sopasti.com @/anime.php? ?url :cross
 www.tkqlhce.com @~(?i)^[a-z]+://[^/?#]*/click\-$ ?url :cross
 www.wordseed.com @/go/ ?url :cross
 www.zenaps.com @/rclick.php ?pr :cross
-x.chip.de @/linktrack/button/ ?url
-x.chip.de @/linktrack/button/ ?url :cross
+x.chip.de ! @/linktrack/button/ ?url
 x.chip.de @/linktrack/button/?url=http ?url
+x.chip.de @/linktrack/button/ ?url :cross
 xg4ken.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?xg4ken\.com/trk/.*(?:[^\w\-.%]|$)url=http ?url
-xibx.net @/c/ ?u
+xibx.net ! @/c/ ?u
 xibx.net @/c/ ?u :cross
-xovt.net @/c/ ?u
+xovt.net ! @/c/ ?u
 xovt.net @/c/ ?u :cross
-xwrk.net @/c/ ?u
+xwrk.net ! @/c/ ?u
 xwrk.net @/c/ ?u :cross
 y2u.be :path ~^/([^/]+)$ =https://www.youtube.com/watch?v=$1 -uri :cross
-youtube.com @/redirect? ?q
+youtube.com ! @/redirect? ?q
 youtube.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?youtube\.com/redirect\?.*(?:[^\w\-.%]|$)q=http ?q +https
-yvzx.net @/c/ ?u
+yvzx.net ! @/c/ ?u
 yvzx.net @/c/ ?u :cross
-zenaps.com @/rclick.php? ?pr
-zlwlj8.net @/c/ ?u
+zenaps.com ! @/rclick.php? ?pr
+zlwlj8.net ! @/c/ ?u
 zlwlj8.net @/c/ ?u :cross
 zsp1.ah.nl @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?zsp1\.ah\.nl/.*/URhttp ~\/UR(http.+)
-ztk5.net ?u
+ztk5.net ! ?u
 ztk5.net ?u :cross

@@ -8,7 +8,7 @@ import java.util.regex.PatternSyntaxException
 class Cleaner(private val rules: String, private val redirects: String) {
     private class Step(val kind: Char, val text: String, val pattern: Pattern?, val replacement: String)
 
-    private class Wrapper(val scope: Section, val steps: ArrayList<Step>, val whole: Boolean)
+    private class Wrapper(val scope: Section, val steps: ArrayList<Step>, val whole: Boolean, val own: Boolean, val binary: Boolean)
 
     class Cleaned(val text: String, val links: Int)
 
@@ -148,7 +148,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
 
         val keys = keys(host)
 
-        val target = url.substring(pathAt, hashAt)
+        val target = path + url.substring(queryAt, hashAt)
         val start = if (url.length > MAX_REGEX) url.substring(0, MAX_REGEX) else url
 
         if (depth < MAX_DEPTH && "/.." !in path && '\\' !in path) {
@@ -226,13 +226,6 @@ class Cleaner(private val rules: String, private val redirects: String) {
         return host
     }
 
-    private fun under(path: String, prefix: String): Boolean {
-        if (!path.startsWith(prefix)) return false
-        if (path.length == prefix.length || path[prefix.length] == '/') return true
-        val last = prefix[prefix.length - 1]
-        return last == '/' || last == '-'
-    }
-
     private fun named(pair: String, name: String): Boolean {
         val raw = pair.substringBefore('=')
         return raw == name || '%' in raw && decode(raw) == name
@@ -274,7 +267,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
                     if (text == CROSS) current else path
                 }
                 '~' -> {
-                    val matcher = if (current.length > MAX_REGEX) null else step.pattern?.matcher(current)
+                    val matcher = if (current.length > MAX_REGEX && !wrapper.own) null else step.pattern?.matcher(current)
                     if (matcher == null || !matcher.find()) return null
                     val found = ArrayList<String>()
                     val joined = StringBuilder()
@@ -314,14 +307,33 @@ class Cleaner(private val rules: String, private val redirects: String) {
             }
             current = next ?: return null
         }
-        if (current == url || !hasHost(current)) return null
         for (char in current) if (char.code < 0x20 || char.code == 0x7F || char == '\uFFFD') return null
+        if (wrapper.binary) current = escape(current)
+        if (current == url || !hasHost(current)) return null
         val from = current.indexOf("://") + 3
         var to = from
         while (to < current.length && "/\\?#".indexOf(current[to]) < 0) to++
         val other = host(current.substring(from, to))
         if (other == null || '.' !in other && other[0] != '[') return null
         return if (cross && site(other) == site(host)) null else current
+    }
+
+    private fun escape(text: String): String {
+        val result = StringBuilder(text.length)
+        var at = 0
+        while (at < text.length) {
+            val point = text.codePointAt(at)
+            val size = Character.charCount(point)
+            if (plain(point) || point == '\''.code) {
+                result.append(text, at, at + size)
+            } else {
+                for (byte in text.substring(at, at + size).toByteArray(StandardCharsets.UTF_8)) {
+                    result.append('%').append(HEX[byte.toInt() shr 4 and 0xF]).append(HEX[byte.toInt() and 0xF])
+                }
+            }
+            at += size
+        }
+        return result.toString()
     }
 
     private fun position(text: String): Int =
@@ -441,6 +453,8 @@ class Cleaner(private val rules: String, private val redirects: String) {
             val scope = Section()
             val steps = ArrayList<Step>()
             var whole = false
+            var own = false
+            var binary = false
             val parts = redirects.substring(line, lineEnd(redirects, line)).splitBy(' ')
             for (index in 1 until parts.size) {
                 val token = parts[index]
@@ -463,15 +477,19 @@ class Cleaner(private val rules: String, private val redirects: String) {
                     }
                     kind == '~' -> pattern = compile(body)
                     kind == '#' -> whole = true
+                    token == OWN -> {
+                        own = true
+                        continue
+                    }
                     kind == ':' -> if (body != CROSS && body != PATH_ONLY) scope.broken = true
-                    kind == '-' -> if (body != BASE64 && body != URI) scope.broken = true
+                    kind == '-' -> if (body == BASE64) binary = true else if (body != URI) scope.broken = true
                     STEPS.indexOf(kind) < 0 -> scope.broken = true
                 }
                 if ((kind == '~' || kind == '%') && pattern == null) scope.broken = true
                 steps.add(Step(kind, body, pattern, replacement))
             }
             if (steps.size == 0) scope.broken = true
-            return Wrapper(scope, steps, whole).also { wrappers[line] = it }
+            return Wrapper(scope, steps, whole, own, binary).also { wrappers[line] = it }
         }
     }
 
@@ -541,7 +559,11 @@ class Cleaner(private val rules: String, private val redirects: String) {
                 line = lineEnd(redirects, line) + 1
             }
         }
-        return found ?: Collections.emptyList()
+        val all = found ?: return Collections.emptyList()
+        val ordered = ArrayList<Wrapper>(all.size)
+        all.filterTo(ordered) { it.own }
+        all.filterNotTo(ordered) { it.own }
+        return ordered
     }
 
     private fun find(table: String, key: String, from: Int): Int {
@@ -819,6 +841,8 @@ class Cleaner(private val rules: String, private val redirects: String) {
         const val POINT_MASK = 0x1FFFFF
         const val LEGACY = " amp lt gt quot nbsp copy reg "
         const val EVERYWHERE = "*"
+        const val OWN = "!"
+        const val HEX = "0123456789ABCDEF"
         const val STEPS = "?&=+|"
         const val CROSS = "cross"
         const val PATH_ONLY = "path"

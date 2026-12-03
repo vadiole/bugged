@@ -406,6 +406,8 @@ def redirect_rule(line):
         raise Unsupported('no options')
     pattern, text = parts
     found = re.search(r'(?:^|,)%s=' % REDIRECT, text)
+    if not found:
+        raise Unsupported('redirect without steps')
     steps, end = (skip_steps if found.group(1) == 'urlskip' else transform)(text, found.end())
     if not steps or any(' ' in item for item in steps):
         raise Unsupported('redirect steps')
@@ -421,7 +423,7 @@ def adblock(text, loose=False):
         if not line or line[0] in '![' or re.search(r'#[@$?%]?#', line):
             continue
         try:
-            if re.search(r'[$,]%s=' % REDIRECT, line):
+            if re.search(r'[$,]%s(=|,|$)' % REDIRECT, line):
                 rules += [(rule, line) for rule in redirect_rule(line)]
             elif re.search(r'[$,]%s(=|,|$)' % STRIP, line):
                 rules += [(rule, line) for rule in adblock_rule(line, loose)]
@@ -497,7 +499,7 @@ def debounce(text):
             for pattern in entry['include']:
                 key, condition = match_scope(pattern)
                 rules.append(((key, condition, None, ' '.join(steps)), origin))
-        except Unsupported as reason:
+        except (Unsupported, KeyError) as reason:
             errors.append('%s: %s' % (reason, origin))
     return rules, {}, errors
 

@@ -160,7 +160,7 @@ https://www.google.com/amp/s/ https://www.google.com/amp/s/
 https://href.li/?ref=1 https://href.li/?ref=1
 https://click.pstmrk.it/3s/notahost/abcd https://click.pstmrk.it/3s/notahost/abcd
 https://www.deviantart.com/users/outgoing?q=art https://www.deviantart.com/users/outgoing?q=art
-https://click.pstmrk.it/2/example.com%2Fdocs%2Fstart/abcd/efgh http://example.com/docs/start
+https://click.pstmrk.it/2/example.com%2Fdocs%2Fstart/abcd/efgh https://example.com/docs/start
 https://click.redditmail.com/CL0/unsubscribe/1/0100018abc https://click.redditmail.com/CL0/unsubscribe/1/0100018abc
 https://abc123.r.us-east-1.awstrack.me/L0/not-a-link/1/0100018a https://abc123.r.us-east-1.awstrack.me/L0/not-a-link/1/0100018a
 https://outgoing.prod.mozaws.net/v1/0123456789abcdef/about https://outgoing.prod.mozaws.net/v1/0123456789abcdef/about
@@ -169,8 +169,8 @@ https://click.pstmrk.it/2s/example.com%2Fa/abcd https://example.com/a
 https://click.pstmrk.it/2sm/example.com%2Fa/abcd https://example.com/a
 https://click.pstmrk.it/2ts/example.com%2Fa/abcd https://example.com/a
 https://click.pstmrk.it/3ts/example.com%2Fa/abcd https://example.com/a
-https://click.pstmrk.it/2m/example.com%2Fa/abcd http://example.com/a
-https://click.pstmrk.it/3/example.com%2Fa/abcd http://example.com/a
+https://click.pstmrk.it/2m/example.com%2Fa/abcd https://example.com/a
+https://click.pstmrk.it/3/example.com%2Fa/abcd https://example.com/a
 https://anonym.to/?https://example.com/page https://example.com/page
 https://anonym.to/?page=2 https://anonym.to/?page=2
 https://prod.outgoing.prod.webservices.mozgcp.net/v1/0123456789abcdef/https%3A//example.com/addon https://example.com/addon
@@ -519,3 +519,9 @@ https://link.theverge.com/click/123.456/aHR0cHM6Ly9leGFtcGxlLmNvbS9hP2I9MQ/abc h
 https://www.amazon.de/gp/product/B08N5WRWNW/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1 https://www.amazon.de/gp/product/B08N5WRWNW?ie=UTF8&psc=1
 https://pvn.mediamarkt.de/trck/eclick/abc?url64fb=aHR0cHM6Ly9leGFtcGxlLmNvbS_DvA https://example.com/ü
 https://www.primevideo.com/detail/0ABC/ref=atv_hm_hom_c_1 https://www.primevideo.com/detail/0ABC
+https://www.google.com/amp/s/blog.example.com/?p=123 https://blog.example.com/?p=123
+https://www.google.com/search?q=https://example.com/url?a=1 https://www.google.com/search?q=https://example.com/url?a=1
+https://www.awin1.com/cread.php?awinmid=1&awinaffid=2&p=https%3A%2F%2Fold.example.com%2F&ued=https%3A%2F%2Fnew.example.com%2Fitem https://new.example.com/item
+https://x.cdn.ampproject.org/c/s/localhost/a?next=/c/s/evil.com/p https://x.cdn.ampproject.org/c/s/localhost/a?next=/c/s/evil.com/p
+https://link.zhihu.com?target=https%3A//example.com/a https://example.com/a
+https://www.bing.com/ck/a?p=abc&u=a1aHR0cHM6Ly9ldmlsLmV4YW1wbGUvIm9ubW91c2VvdmVyPSJhbGVydCgxKSA8Yj4&ntb=1 https://evil.example/%22onmouseover=%22alert(1)%20%3Cb%3E
