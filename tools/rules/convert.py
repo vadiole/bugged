@@ -15,6 +15,10 @@ SEPARATOR = r'(?:[^\w\-.%]|$)'
 ANYWHERE = r'^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?'
 HOST = re.compile(r'[a-z0-9_\-]+(?:\.[a-z0-9_\-]+)*\.?', re.I)
 NAME = r'(?:[\w\-%]|\\[.\-_$\[\]])+'
+STRIP = '(removeparam|queryprune)'
+REDIRECT = '(urlskip|uritransform|urltransform)'
+OPTION = r'~?[a-z0-9\-]+(=|,|$)'
+DEBOUNCE = {'include', 'exclude', 'action', 'param', 'prepend_scheme', 'pref', 'redirect_url_template'}
 
 
 class Unsupported(Exception):
@@ -211,10 +215,10 @@ def hosts(value):
     return include, exclude
 
 
-def split_rule(line):
+def split_rule(line, wanted=STRIP):
     for found in re.finditer(r'\$', line):
         options = line[found.end():]
-        if re.match(r'~?[a-z0-9\-]+(=|,|$)', options) and re.search(r'(^|,)(removeparam|queryprune)(=|,|$)', options):
+        if re.match(r'~?[a-z0-9\-]+(=|,|$)', options) and re.search(r'(^|,)%s(=|,|$)' % wanted, options):
             return line[:found.start()], options
     return None
 
@@ -243,18 +247,9 @@ def split_options(text):
     return value, options
 
 
-def adblock_rule(line, loose=False):
-    keep = line.startswith('@@')
-    parts = split_rule(line[2:] if keep else line)
-    if parts is None:
-        raise Unsupported('no options')
-    pattern, text = parts
-    value, options = split_options(text)
-    if value is None:
-        raise Unsupported('no removeparam')
+def targets(pattern, options):
     positive, negative = set(), set()
     include, exclude, deny = [], [], []
-    target = False
     exact = False
     for option in options:
         name, _, argument = option.partition('=')
@@ -264,7 +259,6 @@ def adblock_rule(line, loose=False):
                 raise Unsupported('two host lists')
             include += added
             exclude += removed
-            target = target or name == 'to'
         elif name == 'denyallow':
             deny += hosts(argument)[0]
         elif name == 'app':
@@ -285,16 +279,32 @@ def adblock_rule(line, loose=False):
         raise Skipped('background requests only')
     host, condition = scope(pattern, exact)
     if host is None:
-        keys = include or ['*']
-        excluded = exclude + deny
-    else:
-        if include and not any(covers(item, host) or covers(host, item) for item in include):
-            raise Skipped('requests from another site only')
-        narrow = [item for item in include if covers(host, item) and item != host]
-        keys = narrow if narrow and not any(covers(item, host) for item in include) else [host]
-        excluded = [item for item in exclude + deny if covers(host, item)]
-        if any(covers(item, host) for item in exclude):
-            raise Skipped('requests from another site only')
+        return include or ['*'], condition, exclude + deny
+    if include and not any(covers(item, host) or covers(host, item) for item in include):
+        raise Skipped('requests from another site only')
+    if any(covers(item, host) for item in exclude):
+        raise Skipped('requests from another site only')
+    narrow = [item for item in include if covers(host, item) and item != host]
+    keys = narrow if narrow and not any(covers(item, host) for item in include) else [host]
+    return keys, condition, [item for item in exclude + deny if covers(host, item)]
+
+
+def without(condition, excluded):
+    if not excluded:
+        return condition
+    return (condition + ' ' if condition else '') + '-' + ','.join(sorted(set(excluded)))
+
+
+def adblock_rule(line, loose=False):
+    keep = line.startswith('@@')
+    parts = split_rule(line[2:] if keep else line)
+    if parts is None:
+        raise Unsupported('no options')
+    pattern, text = parts
+    value, options = split_options(text)
+    if value is None:
+        raise Unsupported('no removeparam')
+    keys, condition, excluded = targets(pattern, options)
     if value.startswith('~'):
         strip, kept = ['!'], matchers(value[1:], loose)
     else:
@@ -303,32 +313,124 @@ def adblock_rule(line, loose=False):
         if kept or excluded:
             raise Unsupported('exception with exclusions')
         return [(key, condition, True, token) for key in keys for token in strip]
-    if excluded:
-        condition = (condition + ' ' if condition else '') + '-' + ','.join(sorted(set(excluded)))
+    condition = without(condition, excluded)
     rules = [(key, condition, False, token) for key in keys for token in strip]
     rules += [(key, condition, True, token) for key in keys for token in kept]
     return rules
 
 
+def slashes(text, start):
+    found = []
+    at = start
+    while at < len(text):
+        if text[at] == '\\':
+            at += 2
+            continue
+        if text[at] == '/':
+            found.append(at)
+        at += 1
+    return found
+
+
+def ends(text, at):
+    after = text[at + 1:]
+    return after == '' or after[0] == ' ' or after[0] == ',' and re.match(OPTION, after[1:])
+
+
+def capture(body):
+    regex = portable(body)
+    if re.compile(regex).groups < 1:
+        raise Unsupported('regex captures nothing')
+    return '~' + regex
+
+
+def step(raw):
+    if raw.startswith('/'):
+        token = capture(raw[1:-1])
+        if re.compile(token[1:]).groups != 1:
+            raise Unsupported('regex with several groups')
+        return token
+    if raw == '#' or re.fullmatch(r'&[1-9]\d*', raw) or raw == '+https':
+        return raw
+    if raw.startswith('?') and len(raw) > 1:
+        return raw
+    if raw in ('-base64', '-safebase64'):
+        return '-base64'
+    if raw == '-uricomponent':
+        return '-uri'
+    if raw == '-blocked':
+        return ''
+    raise Unsupported('redirect step ' + raw)
+
+
+def skip_steps(text, at):
+    steps = []
+    while True:
+        if text[at:at + 1] == '/':
+            close = [end for end in slashes(text, at + 1) if ends(text, end)]
+            if not close:
+                raise Unsupported('unterminated regex')
+            end = close[0] + 1
+        else:
+            end = at + len(re.match(r'[^ ,]*', text[at:]).group(0))
+        if end == at:
+            raise Unsupported('empty redirect step')
+        steps.append(step(text[at:end]))
+        at = end
+        if text[at:at + 1] != ' ':
+            break
+        at += 1
+    return [item for item in steps if item], at
+
+
+def transform(text, at):
+    if text[at:at + 1] != '/':
+        raise Unsupported('transform without a regex')
+    found = [end for end in slashes(text, at + 1)]
+    close = [index for index, end in enumerate(found) if re.match(r'[a-z]*(,%s|$)' % OPTION, text[end + 1:])]
+    if not close or close[-1] < 1:
+        raise Unsupported('unterminated transform')
+    middle, last = found[close[-1] - 1], found[close[-1]]
+    flags = re.match(r'[a-z]*', text[last + 1:]).group(0)
+    replacement = text[middle + 1:last].replace('\\/', '/')
+    if flags or re.search(r'[%$\\\s]', replacement):
+        raise Unsupported('transform ' + text[at:last + 1 + len(flags)])
+    return ['%' + portable(text[at + 1:middle]) + '%' + replacement], last + 1
+
+
+def redirect_rule(line):
+    if line.startswith('@@'):
+        raise Unsupported('redirect exception')
+    parts = split_rule(line, REDIRECT)
+    if parts is None:
+        raise Unsupported('no options')
+    pattern, text = parts
+    found = re.search(r'(?:^|,)%s=' % REDIRECT, text)
+    if not found:
+        raise Unsupported('redirect without steps')
+    steps, end = (skip_steps if found.group(1) == 'urlskip' else transform)(text, found.end())
+    if not steps or any(' ' in item for item in steps):
+        raise Unsupported('redirect steps')
+    options = [option for option in (text[:found.start()] + text[end:]).split(',') if option]
+    keys, condition, excluded = targets(pattern, options)
+    return [(key, without(condition, excluded), None, ' '.join(steps)) for key in keys]
+
+
 def adblock(text, loose=False):
-    rules, skipped, errors, later = [], {}, [], 0
+    rules, skipped, errors = [], {}, []
     for line in text.split('\n'):
         line = line.strip()
         if not line or line[0] in '![' or re.search(r'#[@$?%]?#', line):
             continue
-        if re.search(r'[$,](urlskip|uritransform|urltransform)=', line):
-            later += 1
-            continue
-        if not re.search(r'[$,](removeparam|queryprune)(=|,|$)', line):
-            continue
         try:
-            rules += [(rule, line) for rule in adblock_rule(line, loose)]
+            if re.search(r'[$,]%s(=|,|$)' % REDIRECT, line):
+                rules += [(rule, line) for rule in redirect_rule(line)]
+            elif re.search(r'[$,]%s(=|,|$)' % STRIP, line):
+                rules += [(rule, line) for rule in adblock_rule(line, loose)]
         except Skipped as reason:
             skipped[str(reason)] = skipped.get(str(reason), 0) + 1
         except Unsupported as reason:
             errors.append('%s: %s' % (reason, line))
-    if later:
-        skipped['redirect rules, not parameters'] = later
     return rules, skipped, errors
 
 
@@ -375,4 +477,31 @@ def firefox(text):
     return rules, {}, []
 
 
-PARSERS = {'adblock': adblock, 'match': match, 'firefox': firefox}
+def debounce(text):
+    rules, errors = [], []
+    for entry in json.loads(text):
+        origin = json.dumps(entry.get('include'))
+        try:
+            if set(entry) - DEBOUNCE or entry.get('exclude') or entry.get('pref', 'brave.de_amp.enabled') != 'brave.de_amp.enabled':
+                raise Unsupported('debounce rule')
+            action, param, scheme = entry['action'], entry['param'], entry.get('prepend_scheme')
+            if action in ('redirect', 'base64,redirect'):
+                steps = ['?' + param] + (['-base64'] if action != 'redirect' else [])
+            elif action == 'regex-path':
+                steps = [':path', capture(param), '-uri']
+            elif action == 'regex-path-template':
+                steps = [':path', capture(param), '=' + entry['redirect_url_template'], '-uri']
+            else:
+                raise Unsupported('debounce action ' + action)
+            if scheme not in (None, 'http', 'https') or any(' ' in item for item in steps):
+                raise Unsupported('debounce rule')
+            steps += (['|' + scheme] if scheme else []) + [':cross']
+            for pattern in entry['include']:
+                key, condition = match_scope(pattern)
+                rules.append(((key, condition, None, ' '.join(steps)), origin))
+        except (Unsupported, KeyError) as reason:
+            errors.append('%s: %s' % (reason, origin))
+    return rules, {}, errors
+
+
+PARSERS = {'adblock': adblock, 'match': match, 'firefox': firefox, 'debounce': debounce}

@@ -38,6 +38,7 @@ class CleanerTest {
         assertEquals(long, cleaner.clean(long))
         val plain = "https://example.com/page?id=" + "x".repeat(5000)
         assertEquals(plain, cleaner.clean("$plain&fbclid=a"))
+        assertEquals(plain, cleaner.clean("https://href.li/?$plain"))
     }
 
     @Test
@@ -102,6 +103,7 @@ class CleanerTest {
             "https://example.com/?a=1&amp;utm_source=x&amp;" to "https://example.com/?a=1",
             "https://example.com/?a=1&amp; x" to "https://example.com/?a=1&amp; x",
             "<a href=\"https://www.google.com/url?q=https://example.com/%22%3E%3Cb%3Ex&amp;sa=D\">x</a>" to "<a href=\"https://example.com/%22%3E%3Cb%3Ex\">x</a>",
+            "<a href=\"https://www.bing.com/ck/a?p=1&amp;u=a1aHR0cHM6Ly9ldmlsLmV4YW1wbGUvIm9ubW91c2VvdmVyPSJhbGVydCgxKSA8Yj4\">x</a>" to "<a href=\"https://evil.example/%22onmouseover=%22alert(1)%20%3Cb%3E\">x</a>",
         )
         val failures = pairs.mapNotNull { (dirty, expected) ->
             val actual = cleaner.cleanHtml(dirty)
@@ -131,6 +133,53 @@ class CleanerTest {
             val at = token.indexOf('~')
             if (at in 0..1 && (at == 0 || token[0] == '-' || token[0] == '@')) java.util.regex.Pattern.compile(token.substring(at + 1))
         }
+        for (line in File("src/main/assets/redirects.txt").readLines()) {
+            for (token in line.split(' ').drop(1)) {
+                when {
+                    token.startsWith("@~") -> java.util.regex.Pattern.compile(token.substring(2))
+                    token.startsWith("~") -> java.util.regex.Pattern.compile(token.substring(1))
+                    token.startsWith("%") -> java.util.regex.Pattern.compile(token.substring(1, token.lastIndexOf('%')))
+                }
+            }
+        }
+    }
+
+    @Test
+    fun redirectSteps() {
+        val custom = Cleaner(
+            rules = "",
+            redirects = listOf(
+                "example.com @/a &1",
+                "example.com @/b # -uri",
+                "example.com @/c ?u -base64 ?to",
+                "example.com @/d ?u :cross",
+                "example.com @/e ?u :later",
+                "example.com @/f ?u |https",
+                "example.com @/g ~/g/(\\w+)/(\\w+) =https://\$2.example.org/\$1",
+                "example.com @/h %/h/[^/]+%",
+                "example.com @/i ~(",
+            ).joinToString("\n", postfix = "\n"),
+        )
+        val pairs = listOf(
+            "https://example.com/a?https%3A%2F%2Fa.org%2Fx&b=1" to "https://a.org/x",
+            "https://example.com/a?b=1" to "https://example.com/a?b=1",
+            "https://example.com/b#https%3A%2F%2Fa.org%2Fx%23y" to "https://a.org/x#y",
+            "https://example.com/c?u=aHR0cHM6Ly9hLm9yZy8_dG89aHR0cHM6Ly9iLm9yZy8" to "https://b.org/",
+            "https://example.com/d?u=https://a.org/" to "https://a.org/",
+            "https://example.com/d?u=https://www.example.com/x" to "https://example.com/d?u=https://www.example.com/x",
+            "https://example.com/e?u=https://a.org/" to "https://example.com/e?u=https://a.org/",
+            "https://example.com/f?u=a.org/x" to "https://a.org/x",
+            "https://example.com/f?u=https://a.org/x" to "https://example.com/f?u=https://a.org/x",
+            "https://example.com/g/one/two" to "https://two.example.org/one",
+            "https://example.com/h/drop/keep?x=1#y" to "https://example.com/keep?x=1#y",
+            "https://example.com/i?u=https://a.org/" to "https://example.com/i?u=https://a.org/",
+            "https://example.com/c?u=aHR0cHM6Ly9hLm9yZy8KeA" to "https://example.com/c?u=aHR0cHM6Ly9hLm9yZy8KeA",
+        )
+        val failures = pairs.mapNotNull { (dirty, expected) ->
+            val actual = custom.clean(dirty)
+            if (actual == expected) null else "$dirty\n  expected $expected\n  actual   $actual"
+        }
+        assertEquals("", failures.joinToString("\n"))
     }
 
     @Test
