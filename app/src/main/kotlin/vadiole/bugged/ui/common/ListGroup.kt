@@ -7,6 +7,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import vadiole.bugged.R
 
 // https://m3.material.io/components/lists/specs
 class ListGroup(context: Context, private val colors: Colors) : LinearLayout(context) {
@@ -32,7 +33,7 @@ class ListGroup(context: Context, private val colors: Colors) : LinearLayout(con
             trailing.text = value
             row.addView(trailing, linear(WRAP_CONTENT, WRAP_CONTENT))
         } else {
-            row.addView(Icon(context, vadiole.bugged.R.drawable.ic_open_in_new, colors.onSurfaceVariant), linear(dp(24), dp(24)))
+            row.addView(Icon(context, R.drawable.ic_open_in_new, colors.onSurfaceVariant), linear(dp(24), dp(24)))
         }
         addView(row, linear(top = if (childCount == 0) 0 else dp(2)))
         for (index in 0 until childCount) {
