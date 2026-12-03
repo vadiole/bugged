@@ -1,9 +1,12 @@
 package vadiole.bugged.ui
 
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
+import android.app.LocaleManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Insets
 import android.os.Build
 import android.view.View
@@ -52,6 +55,14 @@ internal fun View.onBars(apply: (Insets) -> Unit) {
 
         override fun onViewDetachedFromWindow(view: View) = Unit
     })
+}
+
+@SuppressLint("AppBundleLocaleChanges")
+internal fun Context.systemString(resource: Int): String {
+    if (Build.VERSION.SDK_INT < 33) return getString(resource)
+    val configuration = Configuration(resources.configuration)
+    configuration.setLocales(getSystemService(LocaleManager::class.java).systemLocales)
+    return createConfigurationContext(configuration).getString(resource)
 }
 
 internal fun Context.copy(text: String) {

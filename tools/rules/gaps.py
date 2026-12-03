@@ -24,21 +24,27 @@ def suffixes(host):
         host = host.partition('.')[2]
 
 def owners(host):
-    if '.' not in host:
-        return [h for h in rules if h.startswith(host + '.')]
-    return [h for h in suffixes(host) if h in rules]
+    found = [h for h in suffixes(host) if h in rules]
+    if host in bare:
+        found += [h for h in rules for s in suffixes(host) if h.startswith(s + '.')]
+    return found
 
 def has(params, name):
     return name in params or any(p.endswith('*') and name.startswith(p[:-1]) for p in params)
 
 seen = defaultdict(lambda: defaultdict(set))
+whole = set()
+bare = set()
 for line in open(facts):
     source, host, name, scope = line.rstrip('\n').split('\t')
+    if '*' in host:
+        continue
     if host.endswith('.tld'):
         host = host[:-4]
-    if host == '*' or '*' in host:
-        continue
+        bare.add(host)
     seen[host][name].add(FAM[source])
+    if not scope:
+        whole.add((host, name))
 
 rows = []
 for host, params in seen.items():
@@ -46,11 +52,12 @@ for host, params in seen.items():
     for name, families in params.items():
         if has(rules['*'], name) or any(has(rules[h], name) for h in owned):
             continue
-        if any((h, name) in rejected for h in suffixes(host)):
+        if any((h, name) in rejected for h in list(suffixes(host)) + host.split('.')):
             continue
         need = 2 if owned or everything else 3
         if len(families) >= need:
-            rows.append((not owned, -len(families), host, name, ','.join(sorted(families))))
+            scoped = '' if (host, name) in whole else ' path-scoped'
+            rows.append((not owned, -len(families), host, name, ','.join(sorted(families)) + scoped))
 
 for new, _, host, name, families in sorted(rows):
     print('new ' if new else 'have', host, name, families)

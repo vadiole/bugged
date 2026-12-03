@@ -8,3 +8,9 @@ google source generic: the host also covers docs, maps, play and accounts
 google.com source generic: the host also covers docs, maps, play and accounts
 myaccount.google.com source generic: the host also covers docs, maps, play and accounts
 google sa generic: the host also covers docs, maps, play and accounts
+bilibili.com mid functional: the user id on space pages; the lists strip it only under /video/
+bilibili.com callback functional: the JSONP callback of API links
+linkedin.com origin unknown outside posts: the lists strip it only under /feed/update
+bing sp functional: the pin on Bing Maps
+flipkart.com lid functional: picks the seller's listing
+flipkart.com marketplace functional: picks the store section

@@ -147,11 +147,13 @@ class Cleaner(private val rules: String, private val redirects: String) {
         var kept = 0
         var removed = false
         var last = false
-        for (pair in pairs) {
+        val glued = text && fragment.isEmpty()
+        for (index in 0 until pairs.size) {
+            val pair = pairs[index]
             last = false
             if (pair.isEmpty()) continue
             val name = decode(pair.substringBefore('=')).lowercase()
-            if (tracked(name, lines) || rotating(name, pair, lines)) {
+            if (tracked(name, lines) || rotating(name, pair, lines, glued && index == pairs.size - 1)) {
                 removed = true
                 last = true
             } else {
@@ -160,7 +162,7 @@ class Cleaner(private val rules: String, private val redirects: String) {
         }
         if (!removed) return url
         result.append(fragment)
-        if (text && last && fragment.isEmpty()) result.append(glued(pairs[pairs.size - 1]))
+        if (glued && last) result.append(glued(pairs[pairs.size - 1]))
         return result.toString()
     }
 
@@ -189,15 +191,20 @@ class Cleaner(private val rules: String, private val redirects: String) {
     }
 
     private fun glued(pair: String): String {
+        val at = gluedAt(pair)
+        return if (at < 0) "" else " " + pair.substring(at)
+    }
+
+    private fun gluedAt(pair: String): Int {
         val value = pair.indexOf('=') + 1
-        if (value == 0 || value >= pair.length || pair[value].code >= 0x80) return ""
+        if (value == 0 || value >= pair.length || pair[value].code >= 0x80) return -1
         var at = value + 1
         while (at < pair.length) {
             val char = pair[at]
-            if (char.code >= UNSPACED && char.isLetter()) return " " + pair.substring(at)
+            if (char.code >= UNSPACED && char.isLetter()) return at
             at++
         }
-        return ""
+        return -1
     }
 
     private fun bare(value: String?): String? = value?.takeIf { HOST.matcher(it).find() }
@@ -223,26 +230,38 @@ class Cleaner(private val rules: String, private val redirects: String) {
         return lines.any { listed(it, name) }
     }
 
-    private fun rotating(name: String, pair: String, lines: IntArray): Boolean {
+    private fun rotating(name: String, pair: String, lines: IntArray, glued: Boolean): Boolean {
         if (name.length != 4 || lines.none { listed(it, ROTATING) }) return false
         for (char in name) if (char < 'a' || char > 'z') return false
-        var end = pair.length
-        while (true) {
+        val start = pair.indexOf('=') + 1
+        if (start == 0) return false
+        var end = if (glued) gluedAt(pair) else -1
+        if (end < 0) end = pair.length
+        while (end > start) {
             if (pair[end - 1] == '=') end-- else if (pair.regionMatches(end - 3, "%3D", 0, 3, ignoreCase = true)) end -= 3 else break
         }
-        val start = pair.indexOf('=') + 1
-        if (start == 0 || end - start < ROTATING_MIN || end - start > ROTATING_MAX) return false
-        var upper = false
-        var other = false
+        if (end - start < ROTATING_MIN || end - start > ROTATING_MAX) return false
+        var held = 0
+        var bits = 0
         for (at in start until end) {
             val char = pair[at]
-            when {
-                char in 'A'..'Z' -> upper = true
-                char in 'a'..'z' || char in '0'..'9' -> other = true
-                char != '-' && char != '_' -> return false
+            val six = when {
+                char >= 'A' && char <= 'Z' -> char - 'A'
+                char >= 'a' && char <= 'z' -> char - 'a' + 26
+                char >= '0' && char <= '9' -> char - '0' + 52
+                char == '-' -> 62
+                char == '_' -> 63
+                else -> return false
+            }
+            held = held shl 6 or six and 0xFFFF
+            bits += 6
+            if (bits >= 8) {
+                bits -= 8
+                val byte = held shr bits and 0xFF
+                if (byte <= 0x20 || byte >= 0x7F) return false
             }
         }
-        return upper && other
+        return held and (1 shl bits) - 1 == 0
     }
 
     private fun listed(line: Int, name: String): Boolean {
