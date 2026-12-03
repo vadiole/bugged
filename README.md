@@ -18,7 +18,7 @@ An Android app that removes tracking tags from links you copy and open. Many lin
 
 - Removes tracking tags such as `utm_source`, `fbclid` and `gclid`, and site-specific ones such as YouTube's `si`.
 - Unwraps redirect links such as `google.com/url?q=…` to their destination.
-- The rules come from maintained open lists: AdGuard, Brave, Firefox and uBlock Origin.
+- The rules come from maintained open lists: AdGuard, Brave, DandelionSprout, Firefox and uBlock Origin.
 
 #### Stays running
 
