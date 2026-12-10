@@ -20,7 +20,7 @@ android {
         applicationId = "vadiole.bugged"
         minSdk = 29
         targetSdk = 37
-        versionCode = 5
+        versionCode = 6
         versionName = "1.2.0"
         base.archivesName = "bugged-v$versionName"
     }
