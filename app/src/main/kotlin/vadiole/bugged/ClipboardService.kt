@@ -40,7 +40,7 @@ class ClipboardService : AccessibilityService() {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> event.packageName == SYSTEM_UI && onWindowShown(event)
             AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> event.packageName == SYSTEM_UI && onWindowChanged(event)
             AccessibilityEvent.TYPE_VIEW_CLICKED -> isCopyClick(event) && onCopyClick(event)
-            AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED -> isCopyToast(event) && readSoon(0)
+            AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED -> isCopyToast(event) && onCopyToast()
             else -> false
         }
         if (BuildConfig.DEBUG) {
@@ -54,11 +54,7 @@ class ClipboardService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
-        if (!previews) {
-            serviceInfo = serviceInfo.apply {
-                eventTypes = AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
-            }
-        }
+        if (!previewSeen) serviceInfo = serviceInfo.apply { eventTypes = events() }
         Thread {
             App.instance.warm()
             handler.post { if (instance === this) App.instance.watchdog.connected() }
@@ -154,8 +150,14 @@ class ClipboardService : AccessibilityService() {
         if (watching == enabled) return
         watching = enabled
         serviceInfo = serviceInfo.apply {
-            eventTypes = if (enabled) EVENTS or AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED else EVENTS
+            eventTypes = if (enabled) events() or AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED else events()
         }
+    }
+
+    private fun events() = when {
+        previewSeen -> EVENTS
+        previews -> EVENTS or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
+        else -> AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
     }
 
     private fun isCopyClick(event: AccessibilityEvent): Boolean {
@@ -214,13 +216,28 @@ class ClipboardService : AccessibilityService() {
     }
 
     private fun isCopyToast(event: AccessibilityEvent): Boolean {
-        if (previews || event.packageName == SYSTEM || event.className?.contains("Toast") != true) return false
+        if (previewSeen || event.className?.contains("Toast") != true) return false
+        val source = event.packageName
+        if (source == SYSTEM || previews && (source == SYSTEM_UI || source == packageName)) return false
         val copy = getString(android.R.string.copy).lowercase()
         val stem = copy.substring(0, minOf(copy.length, maxOf(2, minOf(copy.length - 1, 4))))
+        val distinct = stem.length >= 4 || stem[0].code >= UNSPACED
         return event.text.any {
             val text = it?.toString()?.lowercase()
-            text != null && (stem in text || COPY_STEM in text || CLIPBOARD in text)
+            when {
+                text == null -> false
+                previews -> text.length <= TOAST_LIMIT && (COPIED in text || distinct && stem in text)
+                else -> stem in text || COPY_STEM in text || CLIPBOARD in text
+            }
         }
+    }
+
+    private fun onCopyToast(): Boolean {
+        if (!previews) return readSoon(0)
+        if (selection != null || SystemClock.uptimeMillis() - maxOf(wroteAt, readAt) < ECHO) return false
+        handler.removeCallbacks(fallback)
+        handler.postDelayed(fallback, LATE)
+        return true
     }
 
     private fun readSoon(delay: Long): Boolean {
@@ -302,13 +319,16 @@ class ClipboardService : AccessibilityService() {
         private const val PREVIEW_HIDDEN = "com.android.systemui:id/hidden_preview"
         private const val OVERLAY = "com.android.systemui:id/clipboard_ui"
         private const val COPY_STEM = "cop"
+        private const val COPIED = "copied"
         private const val CLIPBOARD = "clipboard"
         private const val UNSPACED = 0x0530
         private const val PREVIEW_LIMIT = 500
         private const val LABEL_LIMIT = 24
+        private const val TOAST_LIMIT = 64
         private const val WATCH = 10_000L
         private const val EVENTS = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or AccessibilityEvent.TYPE_VIEW_CLICKED
         private const val SETTLE = 150L
+        private const val LATE = 500L
         private const val AHEAD = 150L
         private const val FALLBACK = 1000L
         private const val ECHO = 700L
