@@ -41,6 +41,8 @@ Ordered by how much we trust them. "Focus read" means the 1px overlay that takes
 | Text field gets focus, or the keyboard appears | any copy, right before a paste | a keyboard without a chip (chip keyboards skip this) | the app underneath loses window focus for 90–150 ms; a selection toolbar hides for about a second; hardware-key input in that window is dropped | built; emulator |
 | "Pasted from your clipboard" toast | a paste that happened before we cleaned | Android 13+ | one focus read | built as the miss counter, not as cleaning |
 
+With the keyboard open, Android 14+ shows the preview minimized, with no text, so each copy costs one focus read. On Android 14 up to QPR1 (`UQ1A`, AOSP tags before `AP1A`) the minimized preview is not even drawn: `ClipboardOverlayController.setClipData()` resets the view to alpha 0 and calls `animateIn()` only for the expanded preview. Its window opens on the first copy, but a later copy changes nothing in the view tree, so SystemUI sends no window event, only a "Text copied" announcement with no source. For those copies Bugged, on Android 14 only, takes a SystemUI announcement as the signal when a SystemUI window holds `minimized_preview`. `AP1A` builds and Android 15+ animate the minimized preview in, which sends content changes. Android 15+ ignores the announcement: it would only duplicate those content changes, and an echo of Bugged's own write arriving more than 700 ms late would take focus once more for nothing.
+
 Tried and rejected:
 - Replacing a pasted link in the field: it eats the undo step, silently fails in Compose while moving the cursor into the link, and Chrome's address bar reports no text changes.
 - Background polling: returns nothing without focus, timestamp included.

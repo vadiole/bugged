@@ -31,6 +31,7 @@ class ClipboardService : AccessibilityService() {
     private val scan = Runnable(::scanKeyboard)
     private val peek = Runnable(::readSheet)
     private val previews = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    private val announced = if (Build.VERSION.SDK_INT == Build.VERSION_CODES.UPSIDE_DOWN_CAKE) AccessibilityEvent.TYPE_ANNOUNCEMENT else 0
     private var probe: View? = null
     private var probed = false
     private var preview: String? = null
@@ -67,6 +68,7 @@ class ClipboardService : AccessibilityService() {
                 typing && event.packageName == keyboard -> scanSoon()
                 else -> false
             }
+            AccessibilityEvent.TYPE_ANNOUNCEMENT -> event.packageName == SYSTEM_UI && !bare && onAnnounced()
             AccessibilityEvent.TYPE_WINDOWS_CHANGED -> onWindows()
             AccessibilityEvent.TYPE_VIEW_CLICKED -> onSheetCopy(event) || isCopyClick(event) && onCopyClick(event)
             AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED -> isCopyToast(event) && onCopyToast() || isPasteToast(event) && glance(Setup.PASTE, LATE)
@@ -118,6 +120,14 @@ class ClipboardService : AccessibilityService() {
         if (!id.startsWith(PREVIEW_PREFIX)) return false
         val root = source.window?.root ?: source
         return onOverlay(root, root.findAccessibilityNodeInfosByViewId(PREVIEW_TEXT).firstOrNull(), shown = false, echo)
+    }
+
+    private fun onAnnounced(): Boolean {
+        val root = windows.firstNotNullOfOrNull { window ->
+            window.root?.takeIf { it.packageName == SYSTEM_UI && it.findAccessibilityNodeInfosByViewId(PREVIEW_MINIMIZED).isNotEmpty() }
+        }
+        if (BuildConfig.DEBUG) Log.d(TAG, "announcement minimized=${root != null}")
+        return root != null && onOverlay(root, null, shown = true, echo = SystemClock.uptimeMillis() - wroteAt < ECHO)
     }
 
     private fun onOverlay(root: AccessibilityNodeInfo, node: AccessibilityNodeInfo?, shown: Boolean, echo: Boolean): Boolean {
@@ -218,8 +228,8 @@ class ClipboardService : AccessibilityService() {
     }
 
     private fun events() = when {
-        previewSeen -> EVENTS or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
-        previews -> EVENTS or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED or AccessibilityEvent.TYPE_WINDOWS_CHANGED or
+        previewSeen -> EVENTS or announced or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
+        previews -> EVENTS or announced or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED or AccessibilityEvent.TYPE_WINDOWS_CHANGED or
             AccessibilityEvent.TYPE_VIEW_FOCUSED
         else -> AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
     }
@@ -506,6 +516,7 @@ class ClipboardService : AccessibilityService() {
         private const val PREVIEW_TEXT = "com.android.systemui:id/text_preview"
         private const val PREVIEW_IMAGE = "com.android.systemui:id/image_preview"
         private const val PREVIEW_HIDDEN = "com.android.systemui:id/hidden_preview"
+        private const val PREVIEW_MINIMIZED = "com.android.systemui:id/minimized_preview"
         private const val OVERLAY = "com.android.systemui:id/clipboard_ui"
         private const val COPY_STEM = "cop"
         private const val SCHEME = "://"
