@@ -1,0 +1,397 @@
+cin zwischenablage kopieren
+ckopiere til utklippstavle
+clövhəyə kopyala
+cpanoya kopyala
+cvaqtinchalik xotiraga nusxalash
+cvágólapra másolás
+czkopírovat do schránky
+cалмасу буферіне көшіріп алу
+cбуферге көчүрүү
+cбуферге көшіру
+cкапіяваць у буфер абмену
+cскапіраваць у буфер абмену
+cскопіювати в буфер обміну
+cانسخ إلى الحافظة
+cرونوشت در تخته‌گیره
+cکلپ بورڈ کو کاپی کریں
+cکلپ‌بورڈ چ کاپی کرو
+cक्लिपबोर्ड पर कॉपी करें
+cक्लिपबोर्ड वर कॉपी करा
+cক্লিপবোর্ডে অনুলিপি করুন
+cਕਲਿਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ
+cਕਲਿਪਬੋਰਡ ਤੇ ਕਾਪੀ ਕਰੋ
+cਕਲਿੱਪਬੋਰਡ 'ਚ ਕਾਪੀ ਕਰੋ
+cક્લિપબોર્ડ પર કૉપી કરેલું
+cକ୍ଲିପବୋର୍ଡରେ କପି କରିନିଅନ୍ତୁ
+cகிளிப்போர்டுக்கு நகலெடுக்கவும்
+cతాత్కాలికంగా భద్రపరుచు ప్రదేశముకు నకలు చెయ్యి
+cಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸು
+cക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തൂ
+cപകർത്തൽപെട്ടിയിലേക്കു് പകർത്തുക
+cපසුරු පුවරුවට පිටපතක්
+cကလစ်ဘုတ်သို့ ကူးယူမည်
+cကလစ်ဘုတ်သို့ ကူးယူမယ်
+cასლის აღება
+cბუფერში ჩაკოპირება
+cወደ ቅንጥብ ሰሌዳ ቅዳ
+cクリップボードにコピー
+c클립보드에 복사
+lafrita
+lbağlantıyı kopyala
+lcopia
+lcopiar
+lcopiază
+lcopiați
+lcopier
+lcopiere
+lcopy
+lhavoladan nusxa olish
+lhivatkozás másolása
+lkeçidi kopyala
+lkeçidi köçür
+lkopeeri
+lkopiatu
+lkopieer
+lkopier
+lkopiera
+lkopieren
+lkopijuoti
+lkopioi
+lkopiraj
+lkopirajte url
+lkopiranje povezave
+lkopiranje teksta
+lkopisha
+lkopiuj
+lkopiér
+lkopiëren
+lkopjo
+lkopjoje
+lkoppeling kopiëren
+lkopyahin
+lkopyala
+lkopyalayın
+lkopírovat
+lkopírovať
+lkopēt
+llink kopieren
+llink kopiëren
+llink másolása
+llinki kopyalayın
+lmatnni nusxalash
+lmetni kopyala
+lmásolás
+lmətni kopyalayın
+lnakili
+lnusxa olish
+lnusxalash
+lsaites kopēšana
+lsalin
+lsao chép
+lskopiuj
+lskopírovať
+lszöveg másolása
+ltekst kopiëren
+ltext kopieren
+lurl kopieren
+lurl kopiëren
+lurl kopyala
+lurl másolása
+lurl көчүрмөлөө
+lurl мекенжайын көшіру
+lurl хуулах
+lurl کاپی کریں
+lurl कॉपी करा
+lurl को प्रतिलिप गर्नुहोस्
+lurl কপি করুন
+lurl প্ৰতিলিপি কৰক
+lurl ਕਾਪੀ ਕਰੋ
+lurl ની કૉપિ કરો
+lurl କପି କରନ୍ତୁ
+lurl ஐ நகலெடு
+lurl ನಕಲಿಸು
+lurl പകർത്തുക
+lurl පිටපත් කරන්න
+lurl კოპირება
+lurl 복사
+lurl'yi kopyala
+lurlని కాపీ చేయి
+lurlအား ကူးခြင်း
+lurl’dan nusxa olish
+lurlをコピー
+lzkopírovat odkaz
+lαντιγραφή
+lкапіраваць
+lкопирай
+lкопиране
+lкопирај
+lкопирајте го линк
+lкопировать
+lкопіювати
+lкөчүрүү
+lкөшірме жасау
+lкөшіру
+lмәтінді көшіру
+lскапіраваць url-адрас
+lскапіраваць спасылку
+lскапіраваць тэкст
+lскопировать
+lсілтемені көшіру
+lсілтемені көшіріп алу
+lтекстийг хуулах
+lтекстти көчүрүү
+lхолбоосыг хуулах
+lхуулах
+lшилтемени көчүрүү
+lшилтм көчр
+lպատճենել
+lהעתק
+lהעתקה
+lהעתקת הטקסט
+lהעתקת כתובת url
+lהעתקת קישור
+lانسخ الرابط
+lربط نقل کریں
+lرونوشت از پیوند
+lلنک کاپی کریں
+lنسخ
+lٹیکسٹ کاپی کریں
+lپتہ کاپی کرو
+lکاپی کریں
+lکپی
+lकपी गर्नुहोस्
+lकॉपी करा
+lकॉपी करें
+lकॉपी बनाएं
+lटेक्स्ट कॉपी करें
+lदुव्याची प्रत बनवा
+lपाठ कपी गर्नुहोस्
+lमजकूर कॉपी करा
+lयूआरएल को कॉपी करें
+lलिंक कपी गर्नुहोस्
+lलिंक कॉपी करा
+lलिंक कॉपी करें
+lलिङ्कलाई कपि गर्नुहोस्
+lঅনুলিপি
+lকপি
+lটেক্সট কপি করুন
+lপাঠৰ প্ৰতিলিপি কৰক
+lপ্ৰতিলিপি কৰক
+lলিংক কপি করুন
+lলিংক প্ৰতিলিপি কৰক
+lলিঙ্ক কপি করুন
+lਕਾਪੀ ਕਰੋ
+lਲਿਖਤ ਕਾਪੀ ਕਰੋ
+lਲਿੰਕ ਕਾਪੀ ਕਰੋ
+lકૉપિ
+lટેક્સ્ટ કૉપિ કરો
+lલિંક કૉપિ કરો
+lକପି କରନ୍ତୁ
+lଟେକ୍ସଟ୍ କପି କରନ୍ତୁ
+lଲିଙ୍କ ନକଲ କରନ୍ତୁ
+lଲିଙ୍କ୍ କପି କରନ୍ତୁ
+lஇணைப்பை நகலெடு
+lஇணைப்பை நகலெடுக்கவும்
+lஉரையை நகலெடு
+lநகலெடு
+lநகல்
+lకాపీ చేయండి
+lకాపీ చేయి
+lటెక్స్ట్‌ను కాపీ చేయి
+lనకలు
+lలంకెను కాపీచేయి
+lలింక్‌ను కాపీ చేయండి
+lಕೊಂಡಿ ನಕಲಿಸು‍
+lನಕಲಿಸಿ
+lನಕಲಿಸು
+lಪಠ್ಯ ಕಾಪಿ ಮಾಡಿ
+lಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ
+lಲಿಂಕ್ ನಕಲಿಸಿ
+lകണ്ണി പകർത്തുക
+lടെക്‌സ്‌റ്റ് പകർത്തുക
+lപകര്‍ത്തുക
+lപകർത്തുക
+lപകർത്തൂ
+lലിങ്ക് പകർത്തുക
+lපිටපත්
+lපෙළ පිටපත් කරන්න
+lසබැඳිය පිටපත් කරන්න
+lසබැඳියේ පිටපතක්
+lคัดลอก
+lສຳເນົາ
+lອັດສຳເນົາລິ້ງເຊື່ອມໂຍງ
+lကူးမည်
+lကူးယူမည်
+lကူးယူရန်
+lကူးရန်
+lစာသား မိတ္တူကူးရန်
+lလင့်ခ်ကူးပါ
+lလင့်ခ်ကူးယူမည်
+lလင့်ခ်ကူးရန်
+lბმულის ასლი
+lბმულის დაკოპირება
+lბმულის კოპირება
+lდაკოპირება
+lკოპირება
+lტექსტის კოპირება
+lአገናኝ ቅዳ
+lየurl ቅጂ
+lግላባጭ
+lጽሁፍ ቅዳ
+lចម្លង
+lコピー
+lテキストをコピー
+lリンクのコピー
+lリンクをコピー
+l复制
+l複製
+l링크 복사
+l복사
+l텍스트 복사
+tafritað
+tafrituð
+tcopia eseguita
+tcopiad
+tcopiat
+tcopie effectuée
+tcopied
+tcopiouse
+tcopiuse
+tcopié
+tcopió
+tdisalin
+tgekopie
+tkinopya
+tkopeerit
+tkopiatu da
+tkopiatuta
+tkopierad
+tkopierat
+tkopieret
+tkopiert
+tkopioitu
+tkopiran u
+tkopirana
+tkopirano
+tkopishiwe
+tkopjua
+tkopyalanıb
+tkopēts
+tl zkopírován
+tlink je kopiran
+tlink kopiran
+tmenakili
+tmásolt
+tmásolva
+tnakopya
+tnaslov kopiran
+tnokopēt
+tnukopij
+tnusxa olindi
+tnusxalalandi
+tnusxalandi
+tnuxsa olindi
+todkaz zkopírován
+tsadržaj je kopiran
+tsalin ke papan klip
+tskopiowan
+tskopírovaná
+tskopírované
+tskopírovaný
+ttekst je kopiran
+tukopishwe
+tyalandı
+tzkopírováno
+tđã chép
+tđã sao chép
+tαντιγράφηκε
+tαντιγράφτηκε
+tе копиран
+tкопирано
+tкөчүрүлдү
+tкөшірілген
+tкөшірілді
+tскапіраван
+tскапіяван
+tскопирован
+tскопійов
+tхуулагдав
+tхууллаа
+tхуулсан
+tպատճենված
+tպատճենվե
+tההעתקה בוצעה
+tהועתק
+tتم نسخ
+tتمَّ النسخ
+tلنک کاپی
+tنسخ الرابط
+tکاپی کر دیا
+tکاپی کریں
+tکاپی کیا
+tکاپی ہو
+tکپی شد
+tकपी गरि
+tकॉपी किया
+tकॉपी की
+tकॉपी केल
+tकॉपी हो
+tपि गरि
+tप्रतिलिप गरिएको
+tপি করা হ
+tপ্ৰতিলিপি কৰা
+tਕਾਪੀ ਕੀਤ
+tਕਾਪੀ ਹੋ
+tકૉપિ કરવામાં આવી
+tકૉપિ કરી
+tકૉપિ કરેલ
+tકૉપિ કર્યું
+tકૉપી
+tનકલ કરી
+tକପି କରା
+tକପି କରିନିଆଗଲା
+tକପି ହୋଇଛି
+tନକଲ କରାହୋଇଛି
+tநகலெடுக்கப
+tநகலெடுத்தது
+tకాపీ అయ
+tకాపీ చేయబడింది
+tನಕಲಿಸಲಾಗಿದೆ
+tನಕಲು
+tപകൎത്തല്പെട്ടിയിലേക്കു
+tപകർത്തി
+tപകർത്തൽപെട്ടിയില
+tපිටපත් කරන
+tපිටපත් කළා
+tපිටපත් විය
+tคัดลอก url
+tคัดลอกข้อความ
+tคัดลอกรูปภาพแล้ว
+tคัดลอกลิงก์
+tคัดลอกเนื้อหาแล้ว
+tคัดลอกแล้ว
+tคัดลอกไปคลิปบอร์ดแล้ว
+tคัดลอกไปที่คลิปบอร์ดแล้ว
+tคัดลอกไปยังคลิปบอร์ดแล้ว
+tສຳເນົາຂໍ້ຄວາມ
+tສຳເນົາລ
+tສຳເນົາຮູບແລ້ວ
+tສຳເນົາເນື້ອຫາແລ້ວ
+tສຳເນົາແລ້ວ
+tສຳເນົາໃສ່ຄລິບບອດແລ້ວ
+tကူးထားပြီး
+tကူးပြီး
+tကူးယူ
+tაკოპირ
+tკოპირებულია
+tបានចម្លង
+tបានថតចម្លង
+tコピーしました
+t已复制
+t已複製
+t複製咗去剪貼簿
+t複製至剪貼簿
+t복사 완료
+t복사되었습니다
+t복사됨
+t복사했습니다
