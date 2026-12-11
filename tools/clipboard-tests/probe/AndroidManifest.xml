@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.clipprobe">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="32" />
+    <application android:label="Clipboard Probe" android:debuggable="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".Probe" android:exported="true" />
+        <receiver android:name=".Driver$Command" android:exported="true" />
+        <service android:name=".Driver" android:label="Clipboard Probe Driver" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/driver" />
+        </service>
+    </application>
+</manifest>
