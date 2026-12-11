@@ -22,7 +22,16 @@ class Setup(private val context: Context) {
     val cleaned: Long
         get() = preferences.getLong(KEY_CLEANED, 0L)
 
+    var chips: String?
+        get() = preferences.getString(KEY_CHIPS, null)
+        set(value) = preferences.edit().putString(KEY_CHIPS, value).apply()
+
     var onCount: (() -> Unit)? = null
+
+    fun caught(signal: String) {
+        val key = KEY_CAUGHT + signal
+        preferences.edit().putLong(key, preferences.getLong(key, 0L) + 1).apply()
+    }
 
     fun count(links: Int = 1) {
         preferences.edit().putLong(KEY_CLEANED, cleaned + links).apply()
@@ -48,9 +57,18 @@ class Setup(private val context: Context) {
         return source == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE || source == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE
     }
 
-    private companion object {
-        const val KEY_WELCOMED = "welcomed"
-        const val KEY_CLEANED = "cleaned"
-        const val KEY_PREVIEWS = "previews"
+    companion object {
+        private const val KEY_WELCOMED = "welcomed"
+        private const val KEY_CLEANED = "cleaned"
+        private const val KEY_PREVIEWS = "previews"
+        private const val KEY_CHIPS = "chips"
+        private const val KEY_CAUGHT = "caught_"
+        const val PREVIEW = "preview"
+        const val CLICK = "click"
+        const val TOAST = "toast"
+        const val SHEET = "sheet"
+        const val CHIP = "chip"
+        const val FIELD = "field"
+        const val PASTE = "paste"
     }
 }
