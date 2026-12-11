@@ -121,6 +121,7 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         when {
             host.watchdog.stopped -> copy.alert(R.string.copy_stopped, R.string.fix) { host.go(Route.Fix) }
             enabled && !copying -> copy.alert(R.string.copy_idle, R.string.copy_sheet_action) { host.openAccessibility() }
+            enabled && host.setup.gaps() -> copy.alert(R.string.gaps_title, R.string.gaps_why, host.setup.noted) { host.go(Route.Gaps) }
             else -> copy.alert(0, 0) {}
         }
         open.bind(opening)
@@ -150,7 +151,9 @@ class FeatureCard(
     private val warning = context.getDrawable(R.drawable.ic_warning)!!.mutate()
     private val alertLabel = text(context, Type.bodyMedium, colors.onErrorContainer)
     private val alertAction = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.fix)
+    private val rowFill = Color.argb(ROW_ALPHA, Color.red(colors.surface), Color.green(colors.surface), Color.blue(colors.surface))
     private val alertRow = actionRow(alertLabel, alertAction, colors.errorContainer)
+    private val alertFill = alertRow.background as RoundDrawable
     private val alert = Reveal(context, alertRow, dp(14))
     private var alertClick: () -> Unit = {}
     private var alertShown = 0
@@ -159,11 +162,7 @@ class FeatureCard(
     private val off = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.turn_off)
     private val browserLabel = text(context, Type.bodyMedium, colors.onPrimaryContainer)
     private val change = ActionButton(context, colors, ActionButton.Kind.Text, false, R.string.change)
-    private val browserRow = actionRow(
-        browserLabel,
-        change,
-        Color.argb(ROW_ALPHA, Color.red(colors.surface), Color.green(colors.surface), Color.blue(colors.surface)),
-    )
+    private val browserRow = actionRow(browserLabel, change, rowFill)
     private val browser = Reveal(context, browserRow, dp(14))
     private var active: Boolean? = null
     private var hasBrowser = false
@@ -189,7 +188,6 @@ class FeatureCard(
         check.setBounds(0, 0, dp(18), dp(18))
         warning.setTint(colors.onPrimaryContainer)
         warning.setBounds(0, 0, dp(18), dp(18))
-        alertAction.tint(Color.TRANSPARENT, colors.onErrorContainer)
         alertAction.setOnClickListener { alertClick() }
         alertRow.setPaddingRelative(dp(16), dp(8), dp(6), dp(8))
         alertLabel.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
@@ -216,13 +214,18 @@ class FeatureCard(
         addView(Split(context, state, buttons, dp(8)), linear(top = dp(12)))
     }
 
-    fun alert(label: Int, action: Int, onClick: () -> Unit) {
+    fun alert(label: Int, action: Int, quiet: Boolean = false, onClick: () -> Unit) {
         alertClick = onClick
-        if (alertShown == label) return
-        alertShown = label
+        val key = if (quiet) -label else label
+        if (alertShown == key) return
+        alertShown = key
         if (label != 0) {
+            val ink = if (quiet) colors.onPrimaryContainer else colors.onErrorContainer
             alertLabel.setText(label)
+            alertLabel.setTextColor(ink)
             alertAction.setText(action)
+            alertAction.tint(Color.TRANSPARENT, ink)
+            alertFill.color = if (quiet) rowFill else colors.errorContainer
         }
         alert.show(label != 0, isLaidOut && isShown)
     }

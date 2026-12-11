@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Kopyaladığınız bağlantılar temizlenmiyor. Düzeltmek için Bugged’ı açın.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Kopyaladığınız bazı bağlantılar temizlenmeyebilir</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Neden</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">%1$s telefonları, Bugged’ın kopyalamayı algılamak için kullandığı Android pano önizlemesini göstermez.</string>
+    <string name="gaps_generic">Telefonunuz, Bugged’ın kopyalamayı algılamak için kullandığı Android pano önizlemesini göstermiyor.</string>
+    <string name="gaps_still">Bugged, Kopyala düğmesiyle veya paylaşım menüsünden kopyaladığınız bağlantıları yine de temizler ve klavyeyi açtığınızda panoyu kontrol eder.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Yapıştırdığınız bir bağlantıda hâlâ izleyici varsa onu hangi uygulamadan kopyaladığınızı bana yazın. Sorunu düzeltmeme yardımcı olur.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">E-postada telefon modeliniz, Android sürümünüz, klavyeniz ve Bugged’ın kaç bağlantı temizlediği yer alır. Hiçbir zaman bağlantı içermez.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Rapor gönder</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Bir bağlantı temizlenmedi</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Bağlantıyı hangi uygulamadan kopyaladınız ve neye dokundunuz?</string>
+
     <string name="fix_title">Bugged’ı çalışır durumda tutun</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">%1$s telefonları arka planda çalışan uygulamaları durdurur. Bugged durdurulduğu sürece kopyaladığınız bağlantılar temizlenmez.</string>

@@ -90,6 +90,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Kopírované odkazy se nečistí. Opravíte to otevřením aplikace Bugged.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Některé kopírované odkazy se nemusí vyčistit</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Proč</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">Telefony %1$s nezobrazují náhled schránky Androidu, podle kterého Bugged rozpozná kopírování.</string>
+    <string name="gaps_generic">Váš telefon nezobrazuje náhled schránky Androidu, podle kterého Bugged rozpozná kopírování.</string>
+    <string name="gaps_still">Bugged i tak vyčistí odkazy, které zkopírujete tlačítkem Kopírovat nebo z nabídky sdílení, a při otevření klávesnice zkontroluje schránku.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Pokud vložený odkaz stále obsahuje sledovací značku, napište mi, ze které aplikace jste ho zkopírovali. Pomůže mi to s opravou.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">E-mail obsahuje model telefonu, verzi Androidu, klávesnici a počet odkazů, které Bugged vyčistil. Nikdy neobsahuje žádný odkaz.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Odeslat hlášení</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Odkaz se nevyčistil</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Ze které aplikace jste odkaz zkopírovali a na co jste klepli?</string>
+
     <string name="fix_title">Udržte Bugged v chodu</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">Telefony %1$s zastavují aplikace, které běží na pozadí. Dokud je Bugged zastavený, kopírované odkazy se nečistí.</string>

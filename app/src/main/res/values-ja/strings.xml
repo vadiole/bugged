@@ -87,6 +87,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">コピーしたリンクがきれいになっていません。Bugged を開いて解決してください。</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">コピーしたリンクの一部がきれいにならないことがあります</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">理由</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">%1$s のスマホには Android のクリップボードのプレビューが表示されません。Bugged はこのプレビューを使ってコピーを検出しています。</string>
+    <string name="gaps_generic">このスマホには Android のクリップボードのプレビューが表示されません。Bugged はこのプレビューを使ってコピーを検出しています。</string>
+    <string name="gaps_still">「コピー」ボタンや共有メニューからコピーしたリンクは、引き続き Bugged がきれいにします。キーボードを開いたときにもクリップボードを確認します。</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">貼り付けたリンクにまだ追跡タグが付いている場合は、どのアプリからコピーしたかを教えてください。修正に役立てます。</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">メールには、スマホの機種、Android のバージョン、キーボード、Bugged がきれいにしたリンクの数が含まれます。リンク自体が含まれることはありません。</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">レポートを送信</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">リンクがきれいになりませんでした</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">どのアプリからリンクをコピーしましたか？また、何をタップしましたか？</string>
+
     <string name="fix_title">Bugged を常に動作させる</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">%1$s のスマホは、バックグラウンドで動作するアプリを停止します。Bugged が停止している間は、コピーしたリンクはきれいになりません。</string>

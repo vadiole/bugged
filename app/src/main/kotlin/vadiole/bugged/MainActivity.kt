@@ -29,6 +29,7 @@ import android.window.OnBackInvokedDispatcher
 import vadiole.bugged.ui.AboutScreen
 import vadiole.bugged.ui.CopySheet
 import vadiole.bugged.ui.FixSheet
+import vadiole.bugged.ui.GapsSheet
 import vadiole.bugged.ui.HomeScreen
 import vadiole.bugged.ui.OpenSheet
 import vadiole.bugged.ui.WelcomeScreen
@@ -83,6 +84,7 @@ class MainActivity : Activity(), Host {
                 Route.Copy -> CopySheet(this, this)
                 Route.Open -> OpenSheet(this, this)
                 Route.Fix -> FixSheet(this, this)
+                Route.Gaps -> GapsSheet(this, this)
             }
         }
         nav.onChange = {

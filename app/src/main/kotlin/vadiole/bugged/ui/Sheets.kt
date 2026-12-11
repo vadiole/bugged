@@ -1,6 +1,8 @@
 package vadiole.bugged.ui
 
 import android.content.Context
+import android.os.Build
+import android.provider.Settings
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -9,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import vadiole.bugged.R
 import vadiole.bugged.cleaner.Guide
+import vadiole.bugged.cleaner.Setup
 import vadiole.bugged.ui.common.ActionButton
 import vadiole.bugged.ui.common.Colors
 import vadiole.bugged.ui.common.Host
@@ -17,7 +20,9 @@ import vadiole.bugged.ui.common.Sheet
 import vadiole.bugged.ui.common.Type
 import vadiole.bugged.ui.common.actionRow
 import vadiole.bugged.ui.common.browserMenu
+import vadiole.bugged.ui.common.deviceInfo
 import vadiole.bugged.ui.common.dp
+import vadiole.bugged.ui.common.email
 import vadiole.bugged.ui.common.linear
 import vadiole.bugged.ui.common.setTextWithLink
 import vadiole.bugged.ui.common.systemString
@@ -126,5 +131,32 @@ class FixSheet(context: Context, private val host: Host) : Sheet(context, host.c
 
     override fun refresh() {
         if (visited) later.setText(R.string.fix_done)
+    }
+}
+
+class GapsSheet(context: Context, private val host: Host) : Sheet(context, host.colors, R.string.gaps_title) {
+    init {
+        val name = Guide.pick().name
+        header(R.drawable.ic_content_copy, R.string.gaps_title)
+        val why = text(context, Type.bodyMedium, colors.onSurfaceVariant)
+        why.text = if (name == null) context.getString(R.string.gaps_generic) else context.getString(R.string.gaps_vendor, name)
+        intro.addView(why, linear(top = dp(12)))
+        intro.addView(text(context, Type.bodyMedium, colors.onSurfaceVariant, R.string.gaps_still), linear(top = dp(12)))
+        intro.addView(text(context, Type.bodyMedium, colors.onSurfaceVariant, R.string.gaps_tell), linear(top = dp(12)))
+        detail.addView(text(context, Type.bodySmall, colors.onSurfaceVariant, R.string.gaps_note), linear(top = dp(16)))
+        actions(R.string.gaps_action) { context.email(R.string.gaps_subject, report(), R.string.gaps_question) }
+        host.setup.noted = true
+    }
+
+    private fun report(): String {
+        val setup = host.setup
+        val keyboard = Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+        return "${context.deviceInfo()}\n" +
+            "Build: ${Build.VERSION.INCREMENTAL}\n" +
+            "Keyboard: $keyboard\n" +
+            "Cleaned by: preview ${setup.caughtBy(Setup.PREVIEW)}, copy button ${setup.caughtBy(Setup.CLICK)}, " +
+            "toast ${setup.caughtBy(Setup.TOAST)}, share sheet ${setup.caughtBy(Setup.SHEET)}, " +
+            "keyboard ${setup.caughtBy(Setup.CHIP)}, text field ${setup.caughtBy(Setup.FIELD)}\n" +
+            "Pasted before cleaning: ${setup.caughtBy(Setup.PASTE)}"
     }
 }

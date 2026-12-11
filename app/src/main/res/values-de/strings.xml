@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Kopierte Links werden nicht bereinigt. Öffne Bugged, um das zu beheben.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Manche kopierten Links werden eventuell nicht bereinigt</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Warum</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">Smartphones von %1$s zeigen die Vorschau der Zwischenablage von Android nicht an. Daran erkennt Bugged, dass du etwas kopierst.</string>
+    <string name="gaps_generic">Dein Smartphone zeigt die Vorschau der Zwischenablage von Android nicht an. Daran erkennt Bugged, dass du etwas kopierst.</string>
+    <string name="gaps_still">Bugged bereinigt trotzdem Links, die du über eine „Kopieren“-Schaltfläche oder über das Teilen-Menü kopierst, und prüft die Zwischenablage, wenn du die Tastatur öffnest.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Wenn ein eingefügter Link noch einen Tracker enthält, schreib mir, aus welcher App du ihn kopiert hast. Das hilft mir, das Problem zu beheben.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">Die E-Mail enthält dein Smartphone-Modell, die Android-Version, deine Tastatur und die Anzahl der von Bugged bereinigten Links. Sie enthält nie einen Link.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Bericht senden</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Ein Link wurde nicht bereinigt</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Aus welcher App hast du den Link kopiert und worauf hast du getippt?</string>
+
     <string name="fix_title">Bugged am Laufen halten</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">Smartphones von %1$s stoppen Apps, die im Hintergrund laufen. Solange Bugged gestoppt ist, werden kopierte Links nicht bereinigt.</string>
