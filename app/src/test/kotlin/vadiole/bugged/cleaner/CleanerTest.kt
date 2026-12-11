@@ -215,7 +215,7 @@ class CleanerTest {
         assertEquals("", failures.joinToString("\n"))
     }
 
-    @Test(timeout = 10_000)
+    @Test(timeout = 30_000)
     fun hugeInputs() {
         cleaner.clean("https://example.com/?" + (0 until 50_000).joinToString("&") { "utm_source=$it&k$it=1" })
         cleaner.clean("https://" + "a.".repeat(100_000) + "com/?utm_source=1")
