@@ -288,7 +288,7 @@ class ClipboardService : AccessibilityService() {
             handler.removeCallbacks(read)
             handler.removeCallbacks(fallback)
             handler.removeCallbacks(release)
-            handler.post(release)
+            handler.postAtFrontOfQueue(release)
         }
     }
 
