@@ -678,6 +678,7 @@
 *		google_nid	dandelion
 *		google_push	dandelion
 *		googleloc	dandelion
+*		googsrc	adguard-general ublock-privacy
 *		gps_adid	adguard-general dandelion ublock-privacy
 *		gs_lcp	dandelion
 *		gtm	dandelion
@@ -4460,7 +4461,7 @@ disneyplus.com		~^cid=DTCI_STAR-Synergy.*$	dandelion
 disq.us	/url?	redirect ?url	own
 dk	~(?i)/t/t\?a=.*\&url=http	redirect ?url	ublock-privacy
 dkb.de		referer	adguard-specific
-dlaf.jp	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlaf\.jp/home/dlaf/=/aid/.*/url/	redirect ~\/url\/(http.+) -uri	ublock-privacy
+dlaf.jp	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlaf\.jp/.*/url/http	redirect ~\/url\/(http.+) -uri	ublock-privacy
 dlink2.com		dyn	dandelion
 dlink2.com		referer	dandelion
 dlk.ivoox.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlk\.ivoox\.com/dlk/.*(?:[^\w\-.%]|$)link=http	redirect ?link	ublock-privacy
@@ -5724,6 +5725,7 @@ hola.org		ref	adguard-specific dandelion
 home.kingsoft.jp		from	adguard-specific
 homedepot.*		intid	dandelion
 homedepot.com		fromReminder	adguard-specific dandelion
+homes.co.jp		referral_content	adguard-specific
 homo.xxx		ad_sub	dandelion
 hoteles.com		PSRC	dandelion
 hoteles.com		sub_*	dandelion
@@ -6738,7 +6740,6 @@ my-best.com		utm_y_top	adguard-specific
 my.softbank.jp		adid	adguard-specific
 myaccount.google.com		source	adguard-specific dandelion
 myfans.jp		aff	adguard-specific
-mynoise.net		l	adguard-specific
 myoji-kamon.net		from	adguard-specific
 myoji-yurai.net		from	adguard-specific
 mypage.otsuka-shokai.co.jp		oiid	adguard-specific
@@ -7122,6 +7123,9 @@ open.spotify.com		sp_cid	adguard-specific
 open.spotify.com		uid	dandelion
 open.spotify.com		~(?i)^.*advertising_partner_name=.*$	dandelion
 openspeedtest.com		ref	dandelion
+opentable.ca		ot_marketing	dandelion
+opentable.com		avt	dandelion
+opentable.com		corrid	dandelion
 operanewsapp.com		from	adguard-specific
 operanewsapp.com		request_id	adguard-specific
 operanewsapp.com		share_from	adguard-specific
@@ -8776,6 +8780,8 @@ twitter.com	/i/redirect?	-ref_src	brave-clean
 twitter.com	/i/redirect?	-ref_url	brave-clean
 twitter.com	/i/redirect?	-s	brave-clean
 twitter.com	/i/redirect?	-t	brave-clean
+twitter.com	~(?i)\.com/.*/status/	a	dandelion
+twitter.com	~(?i)\.com/.*/status/	s	dandelion
 twitter.com	~(?i)\.com/.*/status/	t	adguard-specific dandelion
 twitter.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?com/.*/status/	t	ublock-privacy
 typeform.com		typeform-source	dandelion
@@ -13915,6 +13921,8 @@ x.com	/i/redirect?	-ref_src	brave-clean
 x.com	/i/redirect?	-ref_url	brave-clean
 x.com	/i/redirect?	-s	brave-clean
 x.com	/i/redirect?	-t	brave-clean
+x.com	~(?i)\.com/.*/status/	a	dandelion
+x.com	~(?i)\.com/.*/status/	s	dandelion
 x.com	~(?i)\.com/.*/status/	t	adguard-specific dandelion
 x.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?com/.*/status/	t	ublock-privacy
 x.com	~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?x\.com/.*/status/	a	ublock-privacy
