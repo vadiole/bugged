@@ -188,7 +188,7 @@ digidip.net ! @/visit? ?url
 digidip.net @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?digidip\.net/visit\?.*url=http ?url
 disq.us ! @/url? ?url
 dk @~(?i)/t/t\?a=.*\&url=http ?url
-dlaf.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlaf\.jp/home/dlaf/=/aid/.*/url/ ~\/url\/(http.+) -uri
+dlaf.jp @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlaf\.jp/.*/url/http ~\/url\/(http.+) -uri
 dlk.ivoox.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlk\.ivoox\.com/dlk/.*(?:[^\w\-.%]|$)link=http ?link
 dlsite.com @~(?i)^[a-z][a-z0-9+.\-]*://(?:[^/?#]*\.)?dlsite\.com/maniax/dlaf/=/aid/.*/url/ ~\/url\/(http.+) -uri
 dogdrip.net @/link.php?url=http ?url
