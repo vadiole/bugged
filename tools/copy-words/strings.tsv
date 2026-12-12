@@ -1,0 +1,1447 @@
+af	c	kopieer na knipbord	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+af	l	kopieer	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+af	l	kopieer skakel	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+af	l	kopieer teks	IDS_SHARING_COPY_TEXT
+af	l	kopieer url	copyUrl
+af	t	gekopieer	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+af	t	inhoud is gekopieer	clipboard_content_copied
+af	t	na knipbord gekopieer	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+af	t	prent is gekopieer	IDS_IMAGE_COPIED clipboard_image_copied
+af	t	skakel gekopieer	IDS_LINK_COPIED signal:StickerManagement_copied
+af	t	teks is gekopieer	clipboard_text_copied
+af	t	teks na knipbord gekopieër	text_copied
+am	c	ወደ ቅንጥብ ሰሌዳ ቅዳ	fenix:share_copy_link_to_clipboard
+am	l	ቅዳ	IDS_SHARING_COPY
+am	l	አገናኝ ቅዳ	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link
+am	l	የurl ቅጂ	copyUrl
+am	l	ግላባጭ	copy
+am	l	ጽሁፍ ቅዳ	IDS_SHARING_COPY_TEXT
+am	t	url ወደ ቅንጥብ ሰሌዳ ተቀድቷል	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+am	t	ምስል ተቀድቷል	IDS_IMAGE_COPIED clipboard_image_copied
+am	t	ተቀድቷል	IDS_COPIED clipboard_overlay_text_copied copied
+am	t	አገናኝ ተቀድቷል	IDS_LINK_COPIED
+am	t	አገናኝ ወደ ቅንጥብ ሰሌዳ ተቀድቷል	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+am	t	ወደ ቅንጥብ ሰሌዳ ተቀድቷል	fenix:toast_copy_link_to_clipboard
+am	t	ይዘት ተቀድቷል	clipboard_content_copied
+am	t	ጽሁፍ ተቀድቷል	clipboard_text_copied
+am	t	ፅሁፍ ወደ ቅንጥብ ሰሌዳ ተገልብጧል።	text_copied
+ar	c	انسخ إلى الحافظة	fenix:share_copy_link_to_clipboard
+ar	c	نسخ إلى الحافظة	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ar	l	انسخ الرابط	contextmenu:mozac_feature_contextmenu_copy_link
+ar	l	نسخ	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ar	l	نسخ الرابط	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ar	l	نسخ النص	IDS_SHARING_COPY_TEXT
+ar	l	نسخ عنوان url	copyUrl
+ar	t	تم النسخ	IDS_COPIED clipboard_overlay_text_copied copied
+ar	t	تم نسخ الرابط	IDS_LINK_COPIED
+ar	t	تم نسخ الرابط إلى الحافظة	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ar	t	تم نسخ الصورة	IDS_IMAGE_COPIED clipboard_image_copied
+ar	t	تم نسخ المحتوى	clipboard_content_copied
+ar	t	تم نسخ النص	clipboard_text_copied
+ar	t	تم نسخ النص إلى الحافظة	text_copied
+ar	t	تم نسخ نص الرابط إلى الحافظة	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ar	t	تم نسخه إلى الحافظة	newpipe:msg_copied
+ar	t	تمَّ النسخ	signal:SharedContactDetailsScreen__copied
+ar	t	تمَّ النسخ إلى الحافظة	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ar	t	تمَّ نسخ الرابط	signal:StickerManagement_copied
+ar	t	نُسخ إلى الحافظة	fenix:toast_copy_link_to_clipboard
+ar	t	نُسخ المسار إلى الحافظة	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+as	l	url প্ৰতিলিপি কৰক	copyUrl
+as	l	পাঠৰ প্ৰতিলিপি কৰক	IDS_SHARING_COPY_TEXT
+as	l	প্ৰতিলিপি কৰক	IDS_SHARING_COPY copy
+as	l	লিংক প্ৰতিলিপি কৰক	IDS_COPY_LINK IDS_SHARING_COPY_URL
+as	t	ক্লিপব'র্ডলৈ বাৰ্তা প্ৰতিলিপি কৰা হ’ল।	text_copied
+as	t	পাঠ প্ৰতিলিপি কৰা হ’ল	clipboard_text_copied
+as	t	প্ৰতিচ্ছবি প্ৰতিলিপি কৰা হ’ল	IDS_IMAGE_COPIED clipboard_image_copied
+as	t	প্ৰতিলিপি কৰা হ'ল	IDS_COPIED
+as	t	প্ৰতিলিপি কৰা হ’ল	clipboard_overlay_text_copied copied
+as	t	লিংকটোৰ প্ৰতিলিপি কৰা হ’ল	IDS_LINK_COPIED
+as	t	সমল প্ৰতিলিপি কৰা হ’ল	clipboard_content_copied
+az	c	lövhəyə kopyala	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+az	l	keçidi kopyala	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+az	l	keçidi köçür	contextmenu:mozac_feature_contextmenu_copy_link
+az	l	kopyala	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+az	l	kopyalayın	IDS_SHARING_COPY
+az	l	linki kopyalayın	IDS_COPY_LINK IDS_SHARING_COPY_URL
+az	l	mətni kopyalayın	IDS_SHARING_COPY_TEXT
+az	l	url kopyala	copyUrl
+az	t	buferə köçürüldü	newpipe:msg_copied
+az	t	keçid buferə köçürüldü	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+az	t	keçid kopyalandı	signal:StickerManagement_copied
+az	t	kopiyalandı	signal:SharedContactDetailsScreen__copied
+az	t	kopyalandı	IDS_COPIED clipboard_overlay_text_copied copied
+az	t	link kopyalandı	IDS_LINK_COPIED
+az	t	lövhəyə kopyalandı	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+az	t	mübadilə buferinə kopyalandı	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+az	t	mətn kopyalanıb	clipboard_text_copied
+az	t	mətn panoya kopyalandı	text_copied
+az	t	məzmun kopyalanıb	clipboard_content_copied
+az	t	url mübadilə buferinə köçürüldü	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+az	t	şəkil kopyalandı	IDS_IMAGE_COPIED
+az	t	şəkil kopyalanıb	clipboard_image_copied
+be	c	капіяваць у буфер абмену	fenix:share_copy_link_to_clipboard
+be	c	скапіраваць у буфер абмену	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+be	l	капіраваць	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+be	l	скапіраваць url-адрас	copyUrl
+be	l	скапіраваць спасылку	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+be	l	скапіраваць тэкст	IDS_SHARING_COPY_TEXT
+be	t	url скапіраваны ў буфер абмену	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+be	t	відарыс скапіраваны	IDS_IMAGE_COPIED clipboard_image_copied
+be	t	змесціва скапіравана	clipboard_content_copied
+be	t	скапіравана	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+be	t	скапіравана ў буфер абмену	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+be	t	скапіявана ў буфер абмену	fenix:toast_copy_link_to_clipboard newpipe:msg_copied
+be	t	спасылка скапіравана	IDS_LINK_COPIED signal:StickerManagement_copied
+be	t	спасылка скапіявана ў буфер абмену	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+be	t	тэкст скапіраваны	clipboard_text_copied
+be	t	тэкст скапіраваны ў буфер абмену	text_copied
+be	t	тэкст спасылкі скапіяваны ў буфер абмену	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+bg	c	копиране	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+bg	c	копиране в системния буфер	fenix:share_copy_link_to_clipboard
+bg	l	копирай	signal:GroupLinkBottomSheet_copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+bg	l	копиране	IDS_SHARING_COPY copy signal:SharedContactDetailsScreen__copy
+bg	l	копиране на url адреса	copyUrl
+bg	l	копиране на линка	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+bg	l	копиране на препратка	contextmenu:mozac_feature_contextmenu_copy_link
+bg	l	копиране на текста	IDS_SHARING_COPY_TEXT
+bg	t	адресът е копиран в системния буфер	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+bg	t	връзката е копирана	IDS_LINK_COPIED
+bg	t	изображението е копирано	IDS_IMAGE_COPIED clipboard_image_copied
+bg	t	копирано	IDS_COPIED clipboard_overlay_text_copied copied fenix:toast_copy_link_to_clipboard signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:SharedContactDetailsScreen__copied signal:StoryGroupReplyFragment__copied_to_clipboard
+bg	t	копирано в клипборда	newpipe:msg_copied
+bg	t	линкът е копиран	signal:StickerManagement_copied
+bg	t	препратката е копирана в буфера	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+bg	t	съдържанието е копирано	clipboard_content_copied
+bg	t	текстът е копиран	clipboard_text_copied
+bg	t	текстът е копиран в буферната памет	text_copied
+bg	t	текстът на връзката е копиран в системния буфер	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+bn	c	ক্লিপবোর্ডে অনুলিপি করুন	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+bn	l	url কপি করুন	copyUrl
+bn	l	অনুলিপি	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy
+bn	l	কপি	IDS_SHARING_COPY
+bn	l	কপি করুন	copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+bn	l	টেক্সট কপি করুন	IDS_SHARING_COPY_TEXT
+bn	l	লিংক কপি করুন	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+bn	l	লিঙ্ক কপি করুন	IDS_COPY_LINK IDS_SHARING_COPY_URL
+bn	t	url ক্লিপবোর্ডে কপি করা হয়েছে	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+bn	t	কন্টেন্ট কপি করা হয়েছে	clipboard_content_copied
+bn	t	কপি করা হয়েছে	clipboard_overlay_text_copied copied
+bn	t	কপি করা হয়েছে	signal:SharedContactDetailsScreen__copied
+bn	t	ক্লিপবোর্ডে অনুলিপি করা হয়েছে	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+bn	t	ক্লিপবোর্ডে কপি করা হয়েছে	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+bn	t	ক্লিপবোর্ডে পাঠ্য অনুলিপি করা হয়েছে৷	text_copied
+bn	t	ক্লিপবোর্ডে লিংক কপি করা হয়েছে	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+bn	t	ছবি কপি করা হয়েছে	clipboard_image_copied
+bn	t	ছবি কপি করা হয়েছে	IDS_IMAGE_COPIED
+bn	t	টেক্সট কপি করা হয়েছে	clipboard_text_copied
+bn	t	প্রতিলিপি করা হয়েছে	IDS_COPIED
+bn	t	লিংক কপি করা হয়েছে	signal:StickerManagement_copied
+bn	t	লিঙ্ক কপি করা হয়েছে	IDS_LINK_COPIED
+bs	c	kopiraj u međuspremnik	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+bs	l	kopiraj	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+bs	l	kopiraj link	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link
+bs	l	kopiraj poveznicu	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+bs	l	kopiraj tekst	IDS_SHARING_COPY_TEXT
+bs	l	kopirajte url	copyUrl
+bs	t	kopirano	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+bs	t	kopirano u međuspremnik	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+bs	t	link je kopiran	IDS_LINK_COPIED signal:StickerManagement_copied
+bs	t	link kopiran na clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+bs	t	sadržaj je kopiran	clipboard_content_copied
+bs	t	slika je kopirana	IDS_IMAGE_COPIED clipboard_image_copied
+bs	t	tekst je kopiran	clipboard_text_copied
+bs	t	tekst kopiran u međumemoriju	text_copied
+bs	t	url kopiran u clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ca	c	copia al porta-retalls	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ca	l	copia	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ca	l	copia el text	IDS_SHARING_COPY_TEXT
+ca	l	copia l'enllaç	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ca	l	copia l'url	copyUrl
+ca	l	copia l’enllaç	contextmenu:mozac_feature_contextmenu_copy_link
+ca	l	copiar enllaç	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ca	t	copiada	IDS_COPIED
+ca	t	copiat	signal:SharedContactDetailsScreen__copied
+ca	t	copiat al porta-retalls	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ca	t	copiat al portapapers	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+ca	t	el contingut s'ha copiat	clipboard_content_copied
+ca	t	el text s'ha copiat	clipboard_text_copied
+ca	t	enllaç copiat	signal:StickerManagement_copied
+ca	t	la imatge s'ha copiat	IDS_IMAGE_COPIED clipboard_image_copied
+ca	t	s'ha copiat	clipboard_overlay_text_copied copied
+ca	t	s'ha copiat al porta-retalls	newpipe:msg_copied
+ca	t	s'ha copiat l'enllaç	IDS_LINK_COPIED
+ca	t	s’ha copiat al porta-retalls	fenix:toast_copy_link_to_clipboard
+ca	t	s’ha copiat el text de l’enllaç al porta-retalls	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ca	t	s’ha copiat l’enllaç al porta-retalls	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ca	t	s’ha copiat l’url al porta-retalls	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ca	t	text copiat al porta-retalls	text_copied
+cs	c	zkopírovat do schránky	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+cs	l	kopírovat	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+cs	l	kopírovat adresu url	copyUrl
+cs	l	kopírovat odkaz	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link
+cs	l	kopírovat text	IDS_SHARING_COPY_TEXT
+cs	l	zkopírovat odkaz	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+cs	t	adresa url zkopírována do schránky	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+cs	t	obrázek byl zkopírován	IDS_IMAGE_COPIED clipboard_image_copied
+cs	t	obsah byl zkopírován	clipboard_content_copied
+cs	t	odkaz byl zkopírován	IDS_LINK_COPIED
+cs	t	odkaz zkopírován	signal:StickerManagement_copied
+cs	t	odkaz zkopírován do schránky	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+cs	t	text byl zkopírován	clipboard_text_copied
+cs	t	text byl zkopírován do schránky	text_copied
+cs	t	text odkazu byl zkopírován do schránky	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+cs	t	zkopírováno	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+cs	t	zkopírováno do schránky	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+da	c	kopier til udklipsholder	fenix:share_copy_link_to_clipboard
+da	c	kopiér til udklipsholder	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+da	l	kopier link	contextmenu:mozac_feature_contextmenu_copy_link
+da	l	kopier webadresse	copyUrl
+da	l	kopiér	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+da	l	kopiér link	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+da	l	kopiér linket	IDS_COPY_LINK IDS_SHARING_COPY_URL
+da	l	kopiér tekst	IDS_SHARING_COPY_TEXT
+da	t	billedet blev kopieret	clipboard_image_copied
+da	t	billedet er kopieret	IDS_IMAGE_COPIED
+da	t	indholdet blev kopieret	clipboard_content_copied
+da	t	kopieret	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+da	t	kopieret til udklipsholder	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+da	t	link kopieret	signal:StickerManagement_copied
+da	t	link kopieret til udklipsholder	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+da	t	linket er kopieret	IDS_LINK_COPIED
+da	t	linktekst kopieret til udklipsholder	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+da	t	teksten blev kopieret	clipboard_text_copied
+da	t	teksten er kopieret til udklipsholderen	text_copied
+da	t	url kopieret til udklipsholder	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+de	c	in zwischenablage kopieren	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+de	l	kopieren	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+de	l	link kopieren	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+de	l	text kopieren	IDS_SHARING_COPY_TEXT
+de	l	url kopieren	copyUrl
+de	t	bild kopiert	IDS_IMAGE_COPIED clipboard_image_copied
+de	t	in zwischenablage kopiert	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+de	t	inhalt kopiert	clipboard_content_copied
+de	t	kopiert	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+de	t	link in zwischenablage kopiert	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+de	t	link kopiert	IDS_LINK_COPIED signal:StickerManagement_copied
+de	t	link-text in die zwischenablage kopiert	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+de	t	text in zwischenablage kopiert	text_copied
+de	t	text kopiert	clipboard_text_copied
+de	t	url in zwischenablage kopiert	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+el	c	αντιγραφή στο πρόχειρο	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+el	l	αντιγραφή	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+el	l	αντιγραφή διεύθυνσης url	copyUrl
+el	l	αντιγραφή κειμένου	IDS_SHARING_COPY_TEXT
+el	l	αντιγραφή συνδέσμου	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+el	t	αντιγράφ	IDS_COPIED
+el	t	αντιγράφηκε	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+el	t	αντιγράφηκε στο πρόχειρο	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+el	t	η εικόνα αντιγράφηκε	IDS_IMAGE_COPIED clipboard_image_copied
+el	t	ο σύνδεσμος αντιγράφηκε	IDS_LINK_COPIED
+el	t	ο σύνδεσμος αντιγράφτηκε	signal:StickerManagement_copied
+el	t	ο σύνδεσμος αντιγράφτηκε στο πρόχειρο	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+el	t	το url αντιγράφτηκε στο πρόχειρο	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+el	t	το κείμενο αντιγράφηκε	clipboard_text_copied
+el	t	το κείμενο αντιγράφηκε στο πρόχειρο	text_copied
+el	t	το κείμενο του συνδέσμου αντιγράφηκε στο πρόχειρο	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+el	t	το περιεχόμενο αντιγράφηκε	clipboard_content_copied
+en	c	copy to clipboard	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+en	l	copy	IDS_CONTEXTMENU_COPY IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+en	l	copy link	IDS_BOOKMARK_ITEM_COPY_LINK IDS_COPY_LINK IDS_MENU_COPY_LINK IDS_SHARING_COPY_URL IDS_TOOLBAR_COPY_LINK contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+en	l	copy text	IDS_SHARING_COPY_TEXT
+en	l	copy url	copyUrl
+en	t	content copied	clipboard_content_copied
+en	t	copied	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+en	t	copied to clipboard	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+en	t	image copied	IDS_IMAGE_COPIED clipboard_image_copied
+en	t	link copied	IDS_LINK_COPIED signal:StickerManagement_copied
+en	t	link copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+en	t	link text copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+en	t	text copied	clipboard_text_copied
+en	t	text copied to clipboard	text_copied
+en	t	url copied to clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+en-AU	l	copy	copy
+en-AU	l	copy url	copyUrl
+en-AU	t	content copied	clipboard_content_copied
+en-AU	t	copied	clipboard_overlay_text_copied copied
+en-AU	t	image copied	clipboard_image_copied
+en-AU	t	text copied	clipboard_text_copied
+en-AU	t	text copied to clipboard	text_copied
+en-CA	c	copy to clipboard	fenix:share_copy_link_to_clipboard
+en-CA	l	copy	copy
+en-CA	l	copy link	contextmenu:mozac_feature_contextmenu_copy_link
+en-CA	l	copy url	copyUrl
+en-CA	t	content copied	clipboard_content_copied
+en-CA	t	copied	clipboard_overlay_text_copied copied
+en-CA	t	copied to clipboard	fenix:toast_copy_link_to_clipboard
+en-CA	t	image copied	clipboard_image_copied
+en-CA	t	link copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+en-CA	t	link text copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+en-CA	t	text copied	clipboard_text_copied
+en-CA	t	text copied to clipboard	text_copied
+en-CA	t	url copied to clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+en-GB	c	copy to clipboard	fenix:share_copy_link_to_clipboard
+en-GB	l	copy	IDS_SHARING_COPY copy
+en-GB	l	copy link	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link
+en-GB	l	copy text	IDS_SHARING_COPY_TEXT
+en-GB	l	copy url	copyUrl
+en-GB	t	content copied	clipboard_content_copied
+en-GB	t	copied	IDS_COPIED clipboard_overlay_text_copied copied
+en-GB	t	copied to clipboard	fenix:toast_copy_link_to_clipboard newpipe:msg_copied
+en-GB	t	image copied	IDS_IMAGE_COPIED clipboard_image_copied
+en-GB	t	link copied	IDS_LINK_COPIED
+en-GB	t	link copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+en-GB	t	link text copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+en-GB	t	text copied	clipboard_text_copied
+en-GB	t	text copied to clipboard	text_copied
+en-GB	t	url copied to clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+en-IN	l	copy	copy
+en-IN	l	copy url	copyUrl
+en-IN	t	content copied	clipboard_content_copied
+en-IN	t	copied	clipboard_overlay_text_copied copied
+en-IN	t	image copied	clipboard_image_copied
+en-IN	t	text copied	clipboard_text_copied
+en-IN	t	text copied to clipboard	text_copied
+es	c	copiar al portapapeles	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+es	l	copiar	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+es	l	copiar enlace	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+es	l	copiar texto	IDS_SHARING_COPY_TEXT
+es	l	copiar url	copyUrl
+es	l	copiar vínculo	IDS_COPY_LINK IDS_SHARING_COPY_URL
+es	t	contenido copiado	clipboard_content_copied
+es	t	copiado	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+es	t	copiado al portapapeles	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+es	t	enlace copiado	IDS_LINK_COPIED signal:StickerManagement_copied
+es	t	enlace copiado al portapapeles	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+es	t	imagen copiada	IDS_IMAGE_COPIED clipboard_image_copied
+es	t	se copió el vínculo	IDS_LINK_COPIED
+es	t	se copió la imagen	IDS_IMAGE_COPIED
+es	t	texto copiado	clipboard_text_copied
+es	t	texto copiado al portapapeles	text_copied
+es	t	texto del enlace copiado al portapapeles	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+es	t	url copiada al portapapeles	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+es-US	l	copiar	copy
+es-US	l	copiar url	copyUrl
+es-US	t	copiado	copied
+es-US	t	se copió	clipboard_overlay_text_copied
+es-US	t	se copió el contenido	clipboard_content_copied
+es-US	t	se copió el texto	clipboard_text_copied
+es-US	t	se copió la imagen	clipboard_image_copied
+es-US	t	texto copiado en el portapapeles	text_copied
+et	c	kopeeri lõikelauale	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+et	c	kopeeri vahemällu	fenix:share_copy_link_to_clipboard
+et	l	kopeeri	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+et	l	kopeeri link	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+et	l	kopeeri tekst	IDS_SHARING_COPY_TEXT
+et	l	kopeeri url	copyUrl
+et	t	kopeeriti lõikepuhvrisse	newpipe:msg_copied
+et	t	kopeeriti vahemällu	fenix:toast_copy_link_to_clipboard
+et	t	kopeeritud	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+et	t	lingi tekst kopeeriti vahemällu	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+et	t	link kopeeriti vahemällu	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+et	t	link kopeeritud	signal:StickerManagement_copied
+et	t	link on kopeeritud	IDS_LINK_COPIED
+et	t	lõikelauale kopeeritud	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+et	t	lõikelauale kopeeritud tekst	text_copied
+et	t	pilt kopeeriti	IDS_IMAGE_COPIED clipboard_image_copied
+et	t	sisu kopeeriti	clipboard_content_copied
+et	t	tekst kopeeriti	clipboard_text_copied
+et	t	url kopeeriti vahemällu	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+eu	c	kopiatu arbelean	fenix:share_copy_link_to_clipboard
+eu	c	kopiatu arbelera	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+eu	l	kopiatu	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+eu	l	kopiatu esteka	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+eu	l	kopiatu lotura	contextmenu:mozac_feature_contextmenu_copy_link
+eu	l	kopiatu testua	IDS_SHARING_COPY_TEXT
+eu	l	kopiatu urla	copyUrl
+eu	t	arbelean kopiatuta	fenix:toast_copy_link_to_clipboard
+eu	t	arbelera kopiatuta	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+eu	t	esteka kopiatu da	IDS_LINK_COPIED
+eu	t	kopiatu da	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+eu	t	kopiatu da edukia	clipboard_content_copied
+eu	t	kopiatu da esteka	signal:StickerManagement_copied
+eu	t	kopiatu da irudia	IDS_IMAGE_COPIED clipboard_image_copied
+eu	t	kopiatu da testua	clipboard_text_copied
+eu	t	kopiatuta	IDS_COPIED
+eu	t	lotura arbelean kopiatuta	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+eu	t	loturaren testua arbelean kopiatuta	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+eu	t	testua arbelean kopiatu da	text_copied
+eu	t	urla arbelean kopiatu da	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+fa	c	رونوشت در تخته‌گیره	fenix:share_copy_link_to_clipboard
+fa	c	کپی به کلیپ‌بورد	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+fa	l	رونوشت از پیوند	contextmenu:mozac_feature_contextmenu_copy_link
+fa	l	کپی	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+fa	l	کپی url	copyUrl
+fa	l	کپی کردن	IDS_SHARING_COPY
+fa	l	کپی کردن نوشتار	IDS_SHARING_COPY_TEXT
+fa	l	کپی کردن پیوند	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+fa	t	تصویر کپی شد	IDS_IMAGE_COPIED clipboard_image_copied
+fa	t	در تخته‌گیره رونوشت شد	fenix:toast_copy_link_to_clipboard
+fa	t	در حافظه رونوشت شد	newpipe:msg_copied
+fa	t	در کلیپ‌بورد کپی شد	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+fa	t	روی کلیپ‌بورد کپی شد	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+fa	t	متن در بریده‌دان کپی شد	text_copied
+fa	t	محتوا کپی شد	clipboard_content_copied
+fa	t	نشانی در تخته‌گیره رونوشت شد	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+fa	t	نوشتار کپی شد	clipboard_text_copied
+fa	t	پیوند به تخته‌گیره رونوشت شد	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+fa	t	پیوند متن رونوشت شده در تخته‌گیره	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+fa	t	پیوند کپی شد	IDS_LINK_COPIED signal:StickerManagement_copied
+fa	t	کپی شد	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+fi	c	kopioi leikepöydälle	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+fi	l	kopioi	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+fi	l	kopioi linkki	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+fi	l	kopioi teksti	IDS_SHARING_COPY_TEXT
+fi	l	kopioi url-osoite	copyUrl
+fi	t	kopioitu	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+fi	t	kopioitu leikepöydälle	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+fi	t	kuva kopioitu	IDS_IMAGE_COPIED clipboard_image_copied
+fi	t	linkin teksti kopioitu leikepöydälle	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+fi	t	linkki kopioitu	IDS_LINK_COPIED signal:StickerManagement_copied
+fi	t	linkki kopioitu leikepöydälle	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+fi	t	osoite kopioitu leikepöydälle	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+fi	t	sisältö kopioitu	clipboard_content_copied
+fi	t	teksti kopioitu	clipboard_text_copied
+fi	t	teksti kopioitu leikepöydälle	text_copied
+fil	c	kopyahin sa clipboard	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+fil	l	copy	IDS_SHARING_COPY
+fil	l	kopyahin	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+fil	l	kopyahin ang link	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+fil	l	kopyahin ang text	IDS_SHARING_COPY_TEXT
+fil	l	kopyahin ang url	copyUrl
+fil	t	kinopya	IDS_COPIED
+fil	t	kinopya sa clipboard	fenix:toast_copy_link_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+fil	t	nakopya	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+fil	t	nakopya ang content	clipboard_content_copied
+fil	t	nakopya ang larawan	clipboard_image_copied
+fil	t	nakopya ang link	IDS_LINK_COPIED
+fil	t	nakopya ang teksto sa clipboard	text_copied
+fil	t	nakopya ang text	clipboard_text_copied
+fil	t	nakopya na ang larawan	IDS_IMAGE_COPIED
+fil	t	nakopya na ang link	signal:StickerManagement_copied
+fil	t	nakopya na ang teksto sa clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+fil	t	nakopya na ang url sa clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+fil	t	nakopya na sa clipboard	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+fr	c	copier dans le presse-papiers	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+fr	l	copier	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+fr	l	copier l'url	copyUrl
+fr	l	copier le lien	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+fr	l	copier le texte	IDS_SHARING_COPY_TEXT
+fr	l	copier lien	IDS_COPY_LINK IDS_SHARING_COPY_URL
+fr	t	adresse copiée dans le presse-papiers	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+fr	t	contenu copié	clipboard_content_copied
+fr	t	copie effectuée	copied
+fr	t	copié	IDS_COPIED clipboard_overlay_text_copied signal:SharedContactDetailsScreen__copied
+fr	t	copié dans le presse-papiers	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+fr	t	image copiée	IDS_IMAGE_COPIED clipboard_image_copied
+fr	t	le texte a été copié dans le presse-papier	text_copied
+fr	t	lien copié	IDS_LINK_COPIED signal:StickerManagement_copied
+fr	t	lien copié dans le presse-papiers	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+fr	t	texte copié	clipboard_text_copied
+fr	t	texte du lien copié dans le presse-papiers	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+fr-CA	l	copier	IDS_SHARING_COPY copy
+fr-CA	l	copier l'url	copyUrl
+fr-CA	l	copier le texte	IDS_SHARING_COPY_TEXT
+fr-CA	l	copier lien	IDS_COPY_LINK IDS_SHARING_COPY_URL
+fr-CA	t	contenu copié	clipboard_content_copied
+fr-CA	t	copié	IDS_COPIED clipboard_overlay_text_copied copied
+fr-CA	t	image copiée	IDS_IMAGE_COPIED clipboard_image_copied
+fr-CA	t	le texte a été copié dans le presse-papiers	text_copied
+fr-CA	t	lien copié	IDS_LINK_COPIED
+fr-CA	t	texte copié	clipboard_text_copied
+gl	c	copiar ao portapapeis	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+gl	l	copiar	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+gl	l	copiar ligazón	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+gl	l	copiar texto	IDS_SHARING_COPY_TEXT
+gl	l	copiar url	copyUrl
+gl	t	contido copiado	clipboard_content_copied
+gl	t	copiada	IDS_COPIED
+gl	t	copiado	signal:SharedContactDetailsScreen__copied
+gl	t	copiado ao portapapeis	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+gl	t	copiado para o portarretallos	newpipe:msg_copied
+gl	t	copiouse	clipboard_overlay_text_copied
+gl	t	copiouse a imaxe	IDS_IMAGE_COPIED
+gl	t	copiouse a ligazón	IDS_LINK_COPIED
+gl	t	copiouse a ligazón ao portapapeis	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+gl	t	copiouse no portapapeis	fenix:toast_copy_link_to_clipboard
+gl	t	copiouse o texto da ligazón no portapapeis	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+gl	t	copiouse o url ao portapapeis	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+gl	t	copiuse	copied
+gl	t	imaxe copiada	clipboard_image_copied
+gl	t	ligazón copiada	signal:StickerManagement_copied
+gl	t	o texto copiouse no portapapeis	text_copied
+gl	t	texto copiado	clipboard_text_copied
+gu	c	ક્લિપબોર્ડ પર કૉપી કરેલું	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+gu	l	url ની કૉપિ કરો	copyUrl
+gu	l	કૉપિ	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy
+gu	l	કૉપિ કરો	IDS_SHARING_COPY copy signal:conversation_selection__menu_copy
+gu	l	ટેક્સ્ટ કૉપિ કરો	IDS_SHARING_COPY_TEXT
+gu	l	લિંક કૉપિ કરો	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+gu	t	url ક્લિપબોર્ડ પર નકલ કરી દેવામાં આવ્યુ છે	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+gu	t	કન્ટેન્ટ કૉપિ કર્યું	clipboard_content_copied
+gu	t	કૉપિ કરવામાં આવી	clipboard_overlay_text_copied
+gu	t	કૉપિ કરેલ	copied
+gu	t	કૉપિ કર્યું	IDS_COPIED signal:SharedContactDetailsScreen__copied
+gu	t	ક્લિપબોર્ડ પર કૉપિ કર્યું	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+gu	t	ક્લિપબોર્ડ પર કૉપી કરેલું	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+gu	t	ક્લિપબોર્ડ પર ટેક્સ્ટ કૉપિ કરી	text_copied
+gu	t	ક્લિપબોર્ડ પર લિંક કૉપિ કરી	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+gu	t	છબી કૉપિ કરી	IDS_IMAGE_COPIED clipboard_image_copied
+gu	t	ટેક્સ્ટ કૉપિ કરી	clipboard_text_copied
+gu	t	લિંક કૉપિ કરી	IDS_LINK_COPIED signal:StickerManagement_copied
+he	c	העתק ללוח העריכה	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+he	c	העתקה ללוח העריכה	fenix:share_copy_link_to_clipboard
+he	l	העתק	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+he	l	העתקה	IDS_SHARING_COPY copy
+he	l	העתקת הטקסט	IDS_SHARING_COPY_TEXT
+he	l	העתקת כתובת url	copyUrl
+he	l	העתקת קישור	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+he	t	ההעתקה בוצעה	copied
+he	t	הועתק	IDS_COPIED clipboard_overlay_text_copied signal:SharedContactDetailsScreen__copied
+he	t	הועתק ללוח	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+he	t	הטקסט הועתק	clipboard_text_copied
+he	t	הטקסט הועתק ללוח	text_copied
+he	t	הכתובת הועתקה ללוח העריכה	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+he	t	הקישור הועתק	IDS_LINK_COPIED
+he	t	הקישור הועתק ללוח	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+he	t	התוכן הועתק	clipboard_content_copied
+he	t	התמונה הועתקה	IDS_IMAGE_COPIED clipboard_image_copied
+he	t	טקסט הקישור הועתק ללוח העריכה	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+he	t	לינק הועתק	signal:StickerManagement_copied
+hi	c	क्लिपबोर्ड पर कॉपी करें	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+hi	l	कॉपी करें	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+hi	l	कॉपी बनाएं	IDS_SHARING_COPY
+hi	l	टेक्स्ट कॉपी करें	IDS_SHARING_COPY_TEXT
+hi	l	यूआरएल को कॉपी करें	copyUrl
+hi	l	लिंक कॉपी करें	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+hi	t	url क्लिपबोर्ड पर कॉपी किया गया	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+hi	t	इमेज कॉपी की गई	clipboard_image_copied
+hi	t	इमेज को कॉपी किया गया	IDS_IMAGE_COPIED
+hi	t	कॉन्टेंट कॉपी किया गया	clipboard_content_copied
+hi	t	कॉपी किया	signal:SharedContactDetailsScreen__copied
+hi	t	कॉपी किया गया	IDS_COPIED clipboard_overlay_text_copied copied
+hi	t	क्लिपबोर्ड पर कॉपी किया गया	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+hi	t	क्लिपबोर्ड पर कॉपी हो गया है	newpipe:msg_copied
+hi	t	क्लिपबोर्ड में कॉपी हो गया	fenix:toast_copy_link_to_clipboard
+hi	t	टेक्स्ट कॉपी किया गया	clipboard_text_copied
+hi	t	लिंक कॉपी किया गया	IDS_LINK_COPIED signal:StickerManagement_copied
+hi	t	लिंक को क्लिपबोर्ड पर कॉपी किया गया	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+hi	t	लिंक टेक्स्ट क्लिपबोर्ड में कॉपी हो गया	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+hi	t	लेख को क्‍लिपबोर्ड पर कॉपी किया गया	text_copied
+hr	c	kopiraj u međuspremnik	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+hr	l	kopiraj	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+hr	l	kopiraj poveznicu	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+hr	l	kopiraj url	copyUrl
+hr	l	kopiraj vezu	IDS_COPY_LINK IDS_SHARING_COPY_URL
+hr	l	kopiranje teksta	IDS_SHARING_COPY_TEXT
+hr	t	kopirano	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+hr	t	kopirano u međuspremnik	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+hr	t	poveznica je kopirana	signal:StickerManagement_copied
+hr	t	poveznica kopirana u međuspremnik	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+hr	t	sadržaj je kopiran	clipboard_content_copied
+hr	t	slika je kopirana	IDS_IMAGE_COPIED clipboard_image_copied
+hr	t	tekst je kopiran	clipboard_text_copied
+hr	t	tekst kopiran u međuspremnik	text_copied
+hr	t	tekst poveznice je kopiran u međuspremnik	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+hr	t	url je kopiran u međuspremnik	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+hr	t	veza je kopirana	IDS_LINK_COPIED
+hu	c	másolás vágólapra	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+hu	c	vágólapra másolás	fenix:share_copy_link_to_clipboard
+hu	l	hivatkozás másolása	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+hu	l	link másolása	IDS_COPY_LINK IDS_SHARING_COPY_URL
+hu	l	másolás	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+hu	l	szöveg másolása	IDS_SHARING_COPY_TEXT
+hu	l	url másolása	copyUrl
+hu	t	a szöveg bemásolva a vágólapra	text_copied
+hu	t	hivatkozás másolva	signal:StickerManagement_copied
+hu	t	hivatkozás szövege vágólapra másolva	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+hu	t	hivatkozás vágólapra másolva	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+hu	t	kép másolva	IDS_IMAGE_COPIED clipboard_image_copied
+hu	t	link másolva	IDS_LINK_COPIED
+hu	t	másolt	IDS_COPIED
+hu	t	másolva	clipboard_overlay_text_copied signal:SharedContactDetailsScreen__copied
+hu	t	szöveg másolva	clipboard_text_copied
+hu	t	tartalom másolva	clipboard_content_copied
+hu	t	vágólapra másolva	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+hu	t	webcím a vágólapra másolva	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+hu	t	átmásolva	copied
+hy	c	պատճենել սեղմատախտակին	fenix:share_copy_link_to_clipboard
+hy	l	պատճենել	IDS_SHARING_COPY copy
+hy	l	պատճենել url-ը	copyUrl
+hy	l	պատճենել հղումը	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link
+hy	l	պատճենել տեքստը	IDS_SHARING_COPY_TEXT
+hy	t	url-ը պատճենվեց սեղմատախտակին	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+hy	t	բովանդակությունը պատճենվեց	clipboard_content_copied
+hy	t	հղման տեքստը պատճենվեց սեղմատախտակին	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+hy	t	հղումը պատճենվել է սեղմատախտակին	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+hy	t	հղումը պատճենվեց	IDS_LINK_COPIED
+hy	t	պատկերը պատճենվեց	IDS_IMAGE_COPIED clipboard_image_copied
+hy	t	պատճենվեց	IDS_COPIED clipboard_overlay_text_copied copied
+hy	t	պատճենվեց սեղմատախտակին	fenix:toast_copy_link_to_clipboard
+hy	t	տեքստը պատճենված է սեղմատախտակին:	text_copied
+hy	t	տեքստը պատճենվեց	clipboard_text_copied
+id	c	salin ke papan klip	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+id	l	salin	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+id	l	salin link	IDS_COPY_LINK IDS_SHARING_COPY_URL
+id	l	salin tautan	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+id	l	salin teks	IDS_SHARING_COPY_TEXT
+id	l	salin url	copyUrl
+id	t	disalin	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+id	t	disalin ke papan klip	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+id	t	gambar disalin	IDS_IMAGE_COPIED clipboard_image_copied
+id	t	konten disalin	clipboard_content_copied
+id	t	tautan disalin	IDS_LINK_COPIED signal:StickerManagement_copied
+id	t	tautan disalin ke papan klip	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+id	t	teks disalin	clipboard_text_copied
+id	t	teks disalin ke papan klip	text_copied
+id	t	teks tautan disalin ke papan klip	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+id	t	tersalin ke papan klip	fenix:toast_copy_link_to_clipboard
+id	t	url disalin ke papan klip	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+is	c	afrita á klippispjald	fenix:share_copy_link_to_clipboard
+is	l	afrita	IDS_SHARING_COPY copy
+is	l	afrita tengil	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link
+is	l	afrita texta	IDS_SHARING_COPY_TEXT
+is	l	afrita vefslóð	copyUrl
+is	t	afritað	IDS_COPIED clipboard_overlay_text_copied copied
+is	t	afritað á klemmuspjald	newpipe:msg_copied
+is	t	afritað á klippispjald	fenix:toast_copy_link_to_clipboard
+is	t	efni afritað	clipboard_content_copied
+is	t	mynd afrituð	IDS_IMAGE_COPIED clipboard_image_copied
+is	t	tengill afritaður	IDS_LINK_COPIED
+is	t	tengill afritaður á klippispjald	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+is	t	texti afritaður	clipboard_text_copied
+is	t	texti afritaður á klippiborð	text_copied
+is	t	texti tengils afritaður á klippispjald	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+is	t	vefslóð afrituð á klippispjald	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+it	c	copia negli appunti	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+it	l	copia	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+it	l	copia link	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+it	l	copia testo	IDS_SHARING_COPY_TEXT
+it	l	copia url	copyUrl
+it	t	aggiunto agli appunti	signal:BackupDialog_copied_to_clipboard
+it	t	contenuti copiati	clipboard_content_copied
+it	t	copia eseguita	copied
+it	t	copiata	IDS_COPIED
+it	t	copiato	clipboard_overlay_text_copied signal:SharedContactDetailsScreen__copied
+it	t	copiato negli appunti	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+it	t	immagine copiata	IDS_IMAGE_COPIED clipboard_image_copied
+it	t	link copiato	IDS_LINK_COPIED signal:StickerManagement_copied
+it	t	link copiato negli appunti	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+it	t	testo copiato	clipboard_text_copied
+it	t	testo copiato negli appunti	text_copied
+it	t	testo del link copiato negli appunti	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+it	t	url copiato negli appunti	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ja	c	クリップボードにコピー	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ja	l	urlをコピー	copyUrl
+ja	l	コピー	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ja	l	テキストをコピー	IDS_SHARING_COPY_TEXT
+ja	l	リンクのコピー	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ja	l	リンクをコピー	contextmenu:mozac_feature_contextmenu_copy_link
+ja	l	リンクをコピーする	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ja	t	url をクリップボードにコピーしました	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ja	t	クリップボードにコピーしました	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ja	t	コピーしました	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+ja	t	コンテンツをコピーしました	clipboard_content_copied
+ja	t	テキストをクリップボードにコピーしました	text_copied
+ja	t	テキストをコピーしました	clipboard_text_copied
+ja	t	リンクをクリップボードにコピーしました	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ja	t	リンクをコピーしました	IDS_LINK_COPIED signal:StickerManagement_copied
+ja	t	リンクテキストをクリップボードにコピーしました	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ja	t	画像をコピーしました	IDS_IMAGE_COPIED clipboard_image_copied
+ka	c	ასლის აღება	fenix:share_copy_link_to_clipboard
+ka	c	ბუფერში ჩაკოპირება	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ka	l	url კოპირება	copyUrl
+ka	l	ბმულის ასლი	contextmenu:mozac_feature_contextmenu_copy_link
+ka	l	ბმულის დაკოპირება	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ka	l	ბმულის კოპირება	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ka	l	დაკოპირება	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ka	l	კოპირება	IDS_SHARING_COPY copy
+ka	l	ტექსტის კოპირება	IDS_SHARING_COPY_TEXT
+ka	t	url-ს ასლი აღებულია	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ka	t	ასლი აღებულია	fenix:toast_copy_link_to_clipboard
+ka	t	ბმული დაკოპირდა	IDS_LINK_COPIED signal:StickerManagement_copied
+ka	t	ბმულის ასლი აღებულია	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ka	t	ბმულის ნაწერი აღებულია	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ka	t	დაკოპირდა	IDS_COPIED copied signal:SharedContactDetailsScreen__copied
+ka	t	დაკოპირებულია ბუფერში	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ka	t	კონტენტი დაკოპირდა	clipboard_content_copied
+ka	t	კოპირებულია	clipboard_overlay_text_copied
+ka	t	კოპირებულია ბუფერში	newpipe:msg_copied
+ka	t	სურათი დაკოპირდა	IDS_IMAGE_COPIED clipboard_image_copied
+ka	t	ტექსტი დაკოპირდა	clipboard_text_copied
+ka	t	ტექსტი დაკოპირებულია გაცვლის ბუფერში	text_copied
+ka	t	ჩაკოპირებულია ბუფერში	signal:GroupLinkBottomSheet_copied_to_clipboard
+kk	c	алмасу буферіне көшіріп алу	fenix:share_copy_link_to_clipboard
+kk	c	буферге көшіру	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+kk	l	url мекенжайын көшіру	copyUrl
+kk	l	көшірме жасау	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+kk	l	көшіру	IDS_SHARING_COPY copy
+kk	l	мәтінді көшіру	IDS_SHARING_COPY_TEXT
+kk	l	сілтемені көшіру	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+kk	l	сілтемені көшіріп алу	contextmenu:mozac_feature_contextmenu_copy_link
+kk	t	url алмасу буферіне көшірілді	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+kk	t	алмасу буферіне көшірілді	fenix:toast_copy_link_to_clipboard
+kk	t	буферге көшірілді	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+kk	t	контент көшірілді	clipboard_content_copied
+kk	t	көшірілген	IDS_COPIED
+kk	t	көшірілді	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+kk	t	мәтін ақпарат алмастыру қорына сақталды	text_copied
+kk	t	мәтін көшірілді	clipboard_text_copied
+kk	t	сурет көшірілді	IDS_IMAGE_COPIED clipboard_image_copied
+kk	t	сілтеме алмасу буферіне көшірілді	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+kk	t	сілтеме көшірілді	IDS_LINK_COPIED signal:StickerManagement_copied
+kk	t	сілтеме мәтіні алмасу буферіне көшірілді	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+km	c	ចម្លងទៅ clipboard	signal:verify_display_fragment_context_menu__copy_to_clipboard
+km	c	ចម្លងទៅឃ្លីបបត	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard
+km	l	ចម្លង	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+km	l	ចម្លង url	copyUrl
+km	l	ចម្លងតំណ	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+km	l	ចម្លងអត្ថបទ	IDS_SHARING_COPY_TEXT
+km	t	បានចម្លង	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+km	t	បានចម្លងខ្លឹមសារ	clipboard_content_copied
+km	t	បានចម្លងតំណ	IDS_LINK_COPIED signal:StickerManagement_copied
+km	t	បានចម្លងតំណទៅក្ដារតម្បៀតខ្ទាស់	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+km	t	បានចម្លងទៅ clipboard	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+km	t	បានចម្លងទៅឃ្លីបបត	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+km	t	បានចម្លងរូបភាព	IDS_IMAGE_COPIED clipboard_image_copied
+km	t	បានចម្លងអត្ថបទ	clipboard_text_copied
+km	t	បានចម្លងអត្ថបទតំណទៅក្ដារតម្បៀតខ្ទាស់	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+km	t	បានចម្លងអត្ថបទទៅក្ដារតម្បៀតខ្ទាស់។	text_copied
+km	t	បានថតចម្លង	IDS_COPIED
+kn	c	ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸು	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+kn	l	url ನಕಲಿಸು	copyUrl
+kn	l	ಕೊಂಡಿ ನಕಲಿಸು‍	contextmenu:mozac_feature_contextmenu_copy_link
+kn	l	ನಕಲಿಸಿ	copy
+kn	l	ನಕಲಿಸು	IDS_SHARING_COPY signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+kn	l	ಪಠ್ಯ ಕಾಪಿ ಮಾಡಿ	IDS_SHARING_COPY_TEXT
+kn	l	ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ	IDS_COPY_LINK IDS_SHARING_COPY_URL
+kn	l	ಲಿಂಕ್ ನಕಲಿಸಿ	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+kn	t	url ಅನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+kn	t	ಕಾಪಿ ಮಾಡಲಾಗಿದೆ	IDS_COPIED signal:SharedContactDetailsScreen__copied
+kn	t	ಕ್ಲಿಪ್‌‌ಬೋರ್ಡಿಗೆ ನಕಲು ಮಾಡಲಾಗಿದೆ	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+kn	t	ಚಿತ್ರವನ್ನು ಕಾಪಿ ಮಾಡಲಾಗಿದೆ	IDS_IMAGE_COPIED
+kn	t	ಚಿತ್ರವನ್ನು ನಕಲಿಸಲಾಗಿದೆ	clipboard_image_copied
+kn	t	ನಕಲಿಸಲಾಗಿದೆ	clipboard_overlay_text_copied copied
+kn	t	ಪಠ್ಯವನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ	text_copied
+kn	t	ಪಠ್ಯವನ್ನು ನಕಲಿಸಲಾಗಿದೆ	clipboard_text_copied
+kn	t	ಲಿಂಕ್ ಅನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+kn	t	ಲಿಂಕ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ	signal:StickerManagement_copied
+kn	t	ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ	IDS_LINK_COPIED
+kn	t	ವಿಷಯವನ್ನು ನಕಲಿಸಲಾಗಿದೆ	clipboard_content_copied
+ko	c	클립보드에 복사	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ko	l	url 복사	copyUrl
+ko	l	링크 복사	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ko	l	복사	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ko	l	텍스트 복사	IDS_SHARING_COPY_TEXT
+ko	t	url이 클립보드에 복사됨	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ko	t	링크 복사됨	IDS_LINK_COPIED
+ko	t	링크 텍스트가 클립보드에 복사됨	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ko	t	링크가 클립보드에 복사됨	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ko	t	링크를 복사했습니다	signal:StickerManagement_copied
+ko	t	복사 완료	copied
+ko	t	복사됨	IDS_COPIED clipboard_overlay_text_copied signal:SharedContactDetailsScreen__copied
+ko	t	이미지 복사됨	IDS_IMAGE_COPIED clipboard_image_copied
+ko	t	콘텐츠 복사됨	clipboard_content_copied
+ko	t	클립보드로 복사됨	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ko	t	클립보드로 복사했습니다	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+ko	t	클립보드에 복사됨	fenix:toast_copy_link_to_clipboard newpipe:msg_copied
+ko	t	텍스트 복사됨	clipboard_text_copied
+ko	t	텍스트가 클립보드에 복사되었습니다	text_copied
+ky	c	буферге көчүрүү	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ky	l	url көчүрмөлөө	copyUrl
+ky	l	көчүрүү	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ky	l	текстти көчүрүү	IDS_SHARING_COPY_TEXT
+ky	l	шилтемени көчүрүү	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ky	l	шилтм көчр	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ky	t	буферге көчүрүлдү	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ky	t	көчүрүлдү	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+ky	t	мазмун көчүрүлдү	clipboard_content_copied
+ky	t	сүрөт көчүрүлдү	IDS_IMAGE_COPIED clipboard_image_copied
+ky	t	текст алмашуу буферине көчүрүлдү	text_copied
+ky	t	текст көчүрүлдү	clipboard_text_copied
+ky	t	шилтеме көчүрүлдү	IDS_LINK_COPIED signal:StickerManagement_copied
+lo	c	ສຳເນົາໃສ່ຄລິບບອດ	fenix:share_copy_link_to_clipboard
+lo	l	ສຳເນົາ	IDS_SHARING_COPY copy
+lo	l	ສຳເນົາ url	copyUrl
+lo	l	ສຳເນົາຂໍ້ຄວາມ	IDS_SHARING_COPY_TEXT
+lo	l	ສຳເນົາລີ້ງ	contextmenu:mozac_feature_contextmenu_copy_link
+lo	l	ອັດສຳເນົາລິ້ງເຊື່ອມໂຍງ	IDS_COPY_LINK IDS_SHARING_COPY_URL
+lo	t	url ໄດ້ຖືກບັນທຶກໄປໄວ້ໃນ clipboard ແລ້ວ	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+lo	t	ຂໍ້ຄວາມລິ້ງຖືກຄັດລອກໄປໃສ່ຄລິບບອດແລ້ວ	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+lo	t	ສຳເນົາຂໍ້ຄວາມແລ້ວ	clipboard_text_copied
+lo	t	ສຳເນົາຂໍ້ຄວາມໃສ່ຄລິບບອດແລ້ວ	text_copied
+lo	t	ສຳເນົາລີ້ງໄປໄວ້ໃນຄຣິບບອດແລ້ວ	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+lo	t	ສຳເນົາຮູບແລ້ວ	IDS_IMAGE_COPIED clipboard_image_copied
+lo	t	ສຳເນົາເນື້ອຫາແລ້ວ	clipboard_content_copied
+lo	t	ສຳເນົາແລ້ວ	clipboard_overlay_text_copied copied
+lo	t	ສຳເນົາໃສ່ຄລິບບອດແລ້ວ	fenix:toast_copy_link_to_clipboard
+lo	t	ອັດສຳເນົາລິ້ງແລ້ວ	IDS_LINK_COPIED
+lo	t	ອັດສຳເນົາແລ້ວ	IDS_COPIED
+lt	c	kopijuoti į iškarpinę	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+lt	l	kopijuoti	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+lt	l	kopijuoti nuorodą	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+lt	l	kopijuoti saitą	contextmenu:mozac_feature_contextmenu_copy_link
+lt	l	kopijuoti tekstą	IDS_SHARING_COPY_TEXT
+lt	l	kopijuoti url	copyUrl
+lt	t	nukopij	IDS_COPIED
+lt	t	nukopijuota	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+lt	t	nukopijuota į iškarpinę	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+lt	t	nuoroda nukopijuota	IDS_LINK_COPIED signal:StickerManagement_copied
+lt	t	saitas nukopijuotas į iškarpinę	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+lt	t	tekstas nukopijuotas	clipboard_text_copied
+lt	t	tekstas nukopijuotas į iškarpinę	text_copied
+lt	t	turinys nukopijuotas	clipboard_content_copied
+lt	t	url nukopijuotas į iškarpinę	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+lt	t	vaizdas nukopijuotas	IDS_IMAGE_COPIED clipboard_image_copied
+lv	c	kopēt starpliktuvē	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+lv	l	kopēt	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+lv	l	kopēt saiti	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+lv	l	kopēt tekstu	IDS_SHARING_COPY_TEXT
+lv	l	kopēt url	copyUrl
+lv	l	saites kopēšana	IDS_COPY_LINK IDS_SHARING_COPY_URL
+lv	t	attēls ir nokopēts	IDS_IMAGE_COPIED clipboard_image_copied
+lv	t	iekopēts starpliktuvē	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+lv	t	nokopēta	signal:SharedContactDetailsScreen__copied
+lv	t	nokopēts	IDS_COPIED clipboard_overlay_text_copied copied
+lv	t	nokopēts uz starpliktuvi	newpipe:msg_copied
+lv	t	saite nokopēta	IDS_LINK_COPIED signal:StickerManagement_copied
+lv	t	saturs ir nokopēts	clipboard_content_copied
+lv	t	teksts ir kopēts uz starpliktuvi	text_copied
+lv	t	teksts ir nokopēts	clipboard_text_copied
+mk	c	копирај на таблата со исечоци	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+mk	l	копирај	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+mk	l	копирај url	copyUrl
+mk	l	копирај линк	IDS_COPY_LINK IDS_SHARING_COPY_URL
+mk	l	копирај текст	IDS_SHARING_COPY_TEXT
+mk	l	копирајте го линк	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+mk	t	врската е копирана	IDS_LINK_COPIED
+mk	t	ископирано	signal:SharedContactDetailsScreen__copied
+mk	t	копирано	IDS_COPIED clipboard_overlay_text_copied copied
+mk	t	копирано во привремена меморија	newpipe:msg_copied
+mk	t	копирано на таблата со исечоци	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+mk	t	линкот е копиран	signal:StickerManagement_copied
+mk	t	сликата е копирана	IDS_IMAGE_COPIED clipboard_image_copied
+mk	t	содржините се копирани	clipboard_content_copied
+mk	t	текстот е копиран	clipboard_text_copied
+mk	t	текстот е копиран на таблата со исечоци	text_copied
+ml	c	ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തൂ	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ml	c	പകർത്തൽപെട്ടിയിലേക്കു് പകർത്തുക	fenix:share_copy_link_to_clipboard
+ml	l	url പകർത്തുക	copyUrl
+ml	l	കണ്ണി പകർത്തുക	contextmenu:mozac_feature_contextmenu_copy_link
+ml	l	ടെക്‌സ്‌റ്റ് പകർത്തുക	IDS_SHARING_COPY_TEXT
+ml	l	പകര്‍ത്തുക	IDS_SHARING_COPY copy
+ml	l	പകർത്തുക	signal:GroupLinkBottomSheet_copy signal:conversation_selection__menu_copy
+ml	l	പകർത്തൂ	signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy
+ml	l	ലിങ്ക് പകർത്തുക	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ml	t	url പകർത്തൽപെട്ടിയിലോട്ടു് പകർത്തി	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ml	t	ഉള്ളടക്കം പകർത്തി	clipboard_content_copied
+ml	t	കണ്ണി പകർത്തൽപെട്ടിയിലോട്ടു് പകൎത്തി	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ml	t	ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ml	t	ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി	newpipe:msg_copied
+ml	t	ചിത്രം പകർത്തി	IDS_IMAGE_COPIED clipboard_image_copied
+ml	t	ടെക്‌സ്റ്റ് ക്ലിപ്‍ബോർഡിലേക്ക് പകർത്തി	text_copied
+ml	t	ടെക്‌സ്റ്റ് പകർത്തി	clipboard_text_copied
+ml	t	പകൎത്തല്പെട്ടിയിലേക്കു കണ്ണി പകൎത്തി	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ml	t	പകർത്തി	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+ml	t	പകർത്തൽപെട്ടിയിലേക്കു് പകര്‍ത്തിയിരിയ്ക്കുന്നു	fenix:toast_copy_link_to_clipboard
+ml	t	ലിങ്ക് പകർത്തി	IDS_LINK_COPIED signal:StickerManagement_copied
+mn	l	url хуулах	copyUrl
+mn	l	текстийг хуулах	IDS_SHARING_COPY_TEXT
+mn	l	холбоосыг хуулах	IDS_COPY_LINK IDS_SHARING_COPY_URL
+mn	l	хуулах	IDS_SHARING_COPY copy
+mn	t	зургийг хуулсан	IDS_IMAGE_COPIED clipboard_image_copied
+mn	t	контентыг хуулсан	clipboard_content_copied
+mn	t	текст хуулагдав	text_copied
+mn	t	текстийг хуулсан	clipboard_text_copied
+mn	t	холбоосыг хуулсан	IDS_LINK_COPIED
+mn	t	хууллаа	clipboard_overlay_text_copied
+mn	t	хуулсан	IDS_COPIED copied
+mr	c	क्लिपबोर्ड वर कॉपी करा	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+mr	l	url कॉपी करा	copyUrl
+mr	l	कॉपी करा	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+mr	l	दुव्याची प्रत बनवा	contextmenu:mozac_feature_contextmenu_copy_link
+mr	l	मजकूर कॉपी करा	IDS_SHARING_COPY_TEXT
+mr	l	लिंक कॉपी करा	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+mr	t	आशय कॉपी केला	clipboard_content_copied
+mr	t	इमेज कॉपी केली	IDS_IMAGE_COPIED clipboard_image_copied
+mr	t	कॉपी केले	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+mr	t	क्लिपबोर्ड वर कॉपी केले	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+mr	t	क्लिपबोर्डवर url ची प्रत बनवली	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+mr	t	क्लिपबोर्डवर दुव्याची प्रत बनवली	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+mr	t	मजकूर कॉपी केला	clipboard_text_copied
+mr	t	मजकूर क्लिपबोर्डवर कॉपी केला	text_copied
+mr	t	लिंक कॉपी केला	IDS_LINK_COPIED
+mr	t	लिंक कॉपी केली	signal:StickerManagement_copied
+ms	c	salin ke papan klip	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ms	l	salin	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ms	l	salin pautan	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ms	l	salin teks	IDS_SHARING_COPY_TEXT
+ms	l	salin url	copyUrl
+ms	t	disalin	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+ms	t	disalin ke papan klip	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ms	t	imej disalin	IDS_IMAGE_COPIED clipboard_image_copied
+ms	t	kandungan disalin	clipboard_content_copied
+ms	t	pautan disalin	IDS_LINK_COPIED
+ms	t	pautan telah disalin	signal:StickerManagement_copied
+ms	t	teks disalin	clipboard_text_copied
+ms	t	teks disalin ke papan keratan	text_copied
+my	c	ကလစ်ဘုတ်သို့ ကူးယူမည်	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard
+my	c	ကလစ်ဘုတ်သို့ ကူးယူမယ်	signal:verify_display_fragment_context_menu__copy_to_clipboard
+my	l	urlအား ကူးခြင်း	copyUrl
+my	l	ကူးမည်	signal:GroupLinkBottomSheet_copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+my	l	ကူးယူမည်	signal:SharedContactDetailsScreen__copy
+my	l	ကူးယူရန်	IDS_SHARING_COPY
+my	l	ကူးရန်	copy
+my	l	စာသား မိတ္တူကူးရန်	IDS_SHARING_COPY_TEXT
+my	l	လင့်ခ်ကူးပါ	contextmenu:mozac_feature_contextmenu_copy_link
+my	l	လင့်ခ်ကူးယူမည်	IDS_COPY_LINK IDS_SHARING_COPY_URL
+my	l	လင့်ခ်ကူးရန်	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+my	t	clipboardထံ စာသားအားကူးယူမည်	text_copied
+my	t	ကလစ်ဘုတ် သို့ ကူးယူပြီး	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+my	t	ကလစ်ဘုတ်သို့ url ကူးထားပြီး	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+my	t	ကလစ်ဘုတ်သို့ ကူးယူပြီး	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+my	t	ကလစ်ဘုတ်သို့ကူးယူပြီး	signal:PaymentsAddMoneyFragment__copied_to_clipboard
+my	t	ကူးပြီးပါပြီ	clipboard_overlay_text_copied
+my	t	ကူးယူပြီးပါပြီ	IDS_COPIED signal:SharedContactDetailsScreen__copied
+my	t	စာသားကို မိတ္တူကူးပြီးပြီ	clipboard_text_copied
+my	t	ပုံ ကူးပြီးပြီ	clipboard_image_copied
+my	t	ပုံကူးပြီးပြီ	IDS_IMAGE_COPIED
+my	t	မိတ္တူကူးပြီးပါပြီ	copied
+my	t	လင့်ခ် ကူးပြီး	signal:StickerManagement_copied
+my	t	လင့်ခ်ကို ကလစ်ဘုတ်သို့ ကူးယူပြီး	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+my	t	လင့်ခ်ကူးယူပြီးပါပြီ	IDS_LINK_COPIED
+my	t	အကြောင်းအရာများကို ကူးယူပြီးပါပြီ	clipboard_content_copied
+nb	c	kopier til utklippstavle	fenix:share_copy_link_to_clipboard
+nb	c	kopiere til utklippstavle	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+nb	l	kopier	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+nb	l	kopier lenke	contextmenu:mozac_feature_contextmenu_copy_link
+nb	l	kopier lenken	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+nb	l	kopier link	IDS_COPY_LINK IDS_SHARING_COPY_URL
+nb	l	kopier teksten	IDS_SHARING_COPY_TEXT
+nb	l	kopier url	copyUrl
+nb	l	kopiér	IDS_SHARING_COPY copy
+nb	t	bildet er kopiert	IDS_IMAGE_COPIED clipboard_image_copied
+nb	t	innholdet er kopiert	clipboard_content_copied
+nb	t	kopiert	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+nb	t	kopiert til utklippstavle	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+nb	t	kopiert til utklippstavlen	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+nb	t	kopierte tekst til utklippstavlen	text_copied
+nb	t	lenke kopiert til utklippstavlen	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+nb	t	lenken er kopiert	signal:StickerManagement_copied
+nb	t	lenketekst kopiert til utklippstavlen	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+nb	t	linken er kopiert	IDS_LINK_COPIED
+nb	t	teksten er kopiert	clipboard_text_copied
+nb	t	url kopiert til utklippstavlen	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ne	l	url को प्रतिलिप गर्नुहोस्	copyUrl
+ne	l	कपी गर्नुहोस्	IDS_SHARING_COPY copy
+ne	l	पाठ कपी गर्नुहोस्	IDS_SHARING_COPY_TEXT
+ne	l	लिंक कपी गर्नुहोस्	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ne	l	लिङ्कलाई कपि गर्नुहोस्	contextmenu:mozac_feature_contextmenu_copy_link
+ne	t	कपी गरियो	IDS_COPIED clipboard_overlay_text_copied
+ne	t	क्लिपबोर्डमा प्रतिलिप गरिएको पाठ।	text_copied
+ne	t	क्लिपबोर्डमा प्रतिलिपि	newpipe:msg_copied
+ne	t	क्लिपबोर्डमा लिङ्क कपि गरिएको छ	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ne	t	टेक्स्ट कपी गरिएको छ	clipboard_text_copied
+ne	t	प्रतिलिपि गरियो	copied
+ne	t	फोटो कपी गरिएको छ	IDS_IMAGE_COPIED clipboard_image_copied
+ne	t	लिंक कपी गरियो	IDS_LINK_COPIED
+ne	t	सामग्री कपी गरिएको छ	clipboard_content_copied
+nl	c	kopiëren naar klembord	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+nl	l	kopiëren	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy
+nl	l	koppeling kopiëren	contextmenu:mozac_feature_contextmenu_copy_link
+nl	l	link kopiëren	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+nl	l	tekst kopiëren	IDS_SHARING_COPY_TEXT signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+nl	l	url kopiëren	copyUrl
+nl	t	afbeelding gekopieerd	IDS_IMAGE_COPIED clipboard_image_copied
+nl	t	content gekopieerd	clipboard_content_copied
+nl	t	gekopieerd	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+nl	t	gekopieerd naar klembord	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+nl	t	koppeling naar klembord gekopieerd	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+nl	t	koppelingstekst naar klembord gekopieerd	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+nl	t	link gekopieerd	IDS_LINK_COPIED signal:StickerManagement_copied
+nl	t	naar klembord gekopieerd	fenix:toast_copy_link_to_clipboard
+nl	t	tekst gekopieerd	clipboard_text_copied
+nl	t	tekst naar klembord gekopieerd	text_copied
+nl	t	url naar klembord gekopieerd	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+or	c	କ୍ଲିପବୋର୍ଡରେ କପି କରିନିଅନ୍ତୁ	fenix:share_copy_link_to_clipboard
+or	l	url କପି କରନ୍ତୁ	copyUrl
+or	l	କପି କରନ୍ତୁ	IDS_SHARING_COPY copy
+or	l	ଟେକ୍ସଟ୍ କପି କରନ୍ତୁ	IDS_SHARING_COPY_TEXT
+or	l	ଲିଙ୍କ ନକଲ କରନ୍ତୁ	contextmenu:mozac_feature_contextmenu_copy_link
+or	l	ଲିଙ୍କ୍ କପି କରନ୍ତୁ	IDS_COPY_LINK IDS_SHARING_COPY_URL
+or	t	ଇମେଜ କପି କରାଯାଇଛି	IDS_IMAGE_COPIED clipboard_image_copied
+or	t	କପି କରାଗଲା	copied
+or	t	କପି କରାଯାଇଛି	IDS_COPIED clipboard_overlay_text_copied
+or	t	କ୍ଲିପବୋର୍ଡରେ କପି କରାଯାଇଛି	newpipe:msg_copied
+or	t	କ୍ଲିପବୋର୍ଡରେ କପି କରିନିଆଗଲା	fenix:toast_copy_link_to_clipboard
+or	t	କ୍ଲିପବୋର୍ଡରେ ନକଲ କରାହୋଇଛି	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+or	t	ଟେକ୍ସଟ କପି କରାଯାଇଛି	clipboard_text_copied
+or	t	ଟେକ୍ସଟ୍‍ କ୍ଲିପବୋର୍ଡକୁ କପୀ ହୋଇଯାଇଛି	text_copied
+or	t	ବିଷୟବସ୍ତୁ କପି କରାଯାଇଛି	clipboard_content_copied
+or	t	ଲିଙ୍କ୍ କପି ହୋଇଛି	IDS_LINK_COPIED
+pa	c	کلپ‌بورڈ چ کاپی کرو	fenix:share_copy_link_to_clipboard
+pa	c	ਕਲਿਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard
+pa	c	ਕਲਿਪਬੋਰਡ ਤੇ ਕਾਪੀ ਕਰੋ	signal:verify_display_fragment_context_menu__copy_to_clipboard
+pa	c	ਕਲਿੱਪਬੋਰਡ 'ਚ ਕਾਪੀ ਕਰੋ	fenix:share_copy_link_to_clipboard
+pa	l	url ਕਾਪੀ ਕਰੋ	copyUrl
+pa	l	پتہ کاپی کرو	contextmenu:mozac_feature_contextmenu_copy_link
+pa	l	ਕਾਪੀ ਕਰੋ	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+pa	l	ਲਿਖਤ ਕਾਪੀ ਕਰੋ	IDS_SHARING_COPY_TEXT
+pa	l	ਲਿੰਕ ਕਾਪੀ ਕਰੋ	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+pa	t	url ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+pa	t	پتہ کاپی کیتا گیا	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+pa	t	کلپ‌بورڈ چ کاپی کیتا	fenix:toast_copy_link_to_clipboard
+pa	t	ਕਲਿਪ-ਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ ਹੈ	newpipe:msg_copied
+pa	t	ਕਲਿਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕੀਤਾ ਗਿਆ	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+pa	t	ਕਲਿਪਬੋਰਡ ਤੇ ਕਾਪੀ ਕੀਤਾ ਗਿਆ	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+pa	t	ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ	fenix:toast_copy_link_to_clipboard
+pa	t	ਕਾਪੀ ਕੀਤਾ	IDS_COPIED
+pa	t	ਕਾਪੀ ਕੀਤਾ ਗਿਆ	signal:SharedContactDetailsScreen__copied
+pa	t	ਕਾਪੀ ਕੀਤੀ ਗਈ	clipboard_overlay_text_copied copied
+pa	t	ਚਿੱਤਰ ਕਾਪੀ ਕੀਤਾ ਗਿਆ	IDS_IMAGE_COPIED clipboard_image_copied
+pa	t	ਟੈਕਸਟ ਕਲਿਪਬੋਰਡ ਤੇ ਕਾਪੀ ਕੀਤਾ।	text_copied
+pa	t	ਲਿਖਤ ਕਾਪੀ ਕੀਤੀ ਗਈ	clipboard_text_copied
+pa	t	ਲਿੰਕ ਕਲਿੱਪਬੋਰਡ ਲਈ ਕਾਪੀ ਕੀਤਾ	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+pa	t	ਲਿੰਕ ਕਾਪੀ ਕੀਤਾ	IDS_LINK_COPIED
+pa	t	ਲਿੰਕ ਕਾਪੀ ਕੀਤਾ ਗਿਆ	signal:StickerManagement_copied
+pa	t	ਲਿੰਕ ਲਿਖਤ ਨੂੰ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ ਗਿਆ	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+pa	t	ਸਮੱਗਰੀ ਕਾਪੀ ਕੀਤੀ ਗਈ	clipboard_content_copied
+pl	c	kopiuj do schowka	fenix:share_copy_link_to_clipboard
+pl	c	skopiuj do schowka	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+pl	l	kopiuj	IDS_SHARING_COPY copy
+pl	l	kopiuj adres url	copyUrl
+pl	l	kopiuj odnośnik	contextmenu:mozac_feature_contextmenu_copy_link
+pl	l	kopiuj tekst	IDS_SHARING_COPY_TEXT
+pl	l	skopiuj	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+pl	l	skopiuj link	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+pl	t	link skopiowany	IDS_LINK_COPIED signal:StickerManagement_copied
+pl	t	skopiowano	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+pl	t	skopiowano adres do schowka	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+pl	t	skopiowano do schowka	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+pl	t	skopiowano odnośnik do schowka	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+pl	t	skopiowano tekst odnośnika do schowka	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+pl	t	tekst został skopiowany	clipboard_text_copied
+pl	t	tekst został skopiowany do schowka	text_copied
+pl	t	treści zostały skopiowane	clipboard_content_copied
+pl	t	zdjęcie zostało skopiowane	IDS_IMAGE_COPIED clipboard_image_copied
+pt	c	copiar para a área de transferência	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+pt	l	copiar	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+pt	l	copiar link	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+pt	l	copiar url	copyUrl
+pt	t	conteúdo copiado	clipboard_content_copied
+pt	t	copiado	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+pt	t	copiado para a área de transferência	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+pt	t	imagem copiada	clipboard_image_copied
+pt	t	ligação copiada	signal:StickerManagement_copied
+pt	t	texto copiado	clipboard_text_copied
+pt	t	texto copiado para a área de transferência	text_copied
+pt-BR	c	copiar para a área de transferência	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+pt-BR	c	copiar para área de transferência	fenix:share_copy_link_to_clipboard
+pt-BR	l	copiar	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+pt-BR	l	copiar link	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+pt-BR	l	copiar texto	IDS_SHARING_COPY_TEXT
+pt-BR	l	copiar url	copyUrl
+pt-BR	t	conteúdo copiado	clipboard_content_copied
+pt-BR	t	copiado	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+pt-BR	t	copiado para a área de transferência	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+pt-BR	t	copiado para área de transferência	fenix:toast_copy_link_to_clipboard
+pt-BR	t	imagem copiada	IDS_IMAGE_COPIED clipboard_image_copied
+pt-BR	t	link copiado	IDS_LINK_COPIED signal:StickerManagement_copied
+pt-BR	t	link copiado para área de transferência	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+pt-BR	t	texto copiado	clipboard_text_copied
+pt-BR	t	texto copiado para a área de transferência	text_copied
+pt-BR	t	texto do link copiado para área de transferência	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+pt-BR	t	url copiada para área de transferência	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+pt-PT	c	copiar para a área de transferência	fenix:share_copy_link_to_clipboard
+pt-PT	l	copiar	IDS_SHARING_COPY copy
+pt-PT	l	copiar ligação	contextmenu:mozac_feature_contextmenu_copy_link
+pt-PT	l	copiar texto	IDS_SHARING_COPY_TEXT
+pt-PT	l	copiar url	copyUrl
+pt-PT	t	conteúdo copiado	clipboard_content_copied
+pt-PT	t	copiado	IDS_COPIED clipboard_overlay_text_copied copied
+pt-PT	t	copiado para a área de transferência	fenix:toast_copy_link_to_clipboard newpipe:msg_copied
+pt-PT	t	endereço copiado para a área de transferência	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+pt-PT	t	imagem copiada	IDS_IMAGE_COPIED clipboard_image_copied
+pt-PT	t	ligação copiada para a área de transferência	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+pt-PT	t	link copiado	IDS_LINK_COPIED
+pt-PT	t	texto copiado	clipboard_text_copied
+pt-PT	t	texto copiado para a área de transferência	text_copied
+pt-PT	t	texto da ligação copiado para a área de transferência	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ro	c	copiază în clipboard	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ro	l	copiază	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy
+ro	l	copiază adresa url	copyUrl
+ro	l	copiază linkul	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ro	l	copiază textul	IDS_SHARING_COPY_TEXT
+ro	l	copiați	copy
+ro	l	copiați adresa url	copyUrl
+ro	l	copiere	signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ro	t	conținutul a fost copiat	clipboard_content_copied
+ro	t	copiat	IDS_COPIED copied signal:SharedContactDetailsScreen__copied
+ro	t	copiat în clipboard	fenix:toast_copy_link_to_clipboard newpipe:msg_copied
+ro	t	imaginea a fost copiată	IDS_IMAGE_COPIED clipboard_image_copied
+ro	t	link copiat	signal:StickerManagement_copied
+ro	t	linkul a fost copiat	IDS_LINK_COPIED
+ro	t	linkul a fost copiat în clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ro	t	s-a copiat	clipboard_overlay_text_copied
+ro	t	s-a copiat în clipboard	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ro	t	text copiat în clipboard	text_copied
+ro	t	textul a fost copiat	clipboard_text_copied
+ro	t	textul linkului a fost copiat în clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+ro	t	url copiat în clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ru	c	копировать в буфер обмена	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ru	l	копировать	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ru	l	копировать url	copyUrl
+ru	l	копировать ссылку	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ru	l	скопировать	IDS_SHARING_COPY
+ru	l	скопировать ссылку	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ru	l	скопировать текст	IDS_SHARING_COPY_TEXT
+ru	t	данные скопированы	clipboard_content_copied
+ru	t	изображение скопировано	IDS_IMAGE_COPIED clipboard_image_copied
+ru	t	скопировано	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+ru	t	скопировано в буфер обмена	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ru	t	ссылка скопирована	IDS_LINK_COPIED signal:StickerManagement_copied
+ru	t	ссылка скопирована в буфер обмена	contextmenu:mozac_feature_contextmenu_snackbar_link_copied fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ru	t	текст скопирован	clipboard_text_copied
+ru	t	текст скопирован в буфер обмена	text_copied
+ru	t	текст ссылки скопирован в буфер обмена	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+si	c	පසුරු පුවරුවට පිටපතක්	fenix:share_copy_link_to_clipboard
+si	l	url පිටපත් කරන්න	copyUrl
+si	l	පිටපත්	IDS_SHARING_COPY
+si	l	පිටපත් කරන්න	copy
+si	l	පෙළ පිටපත් කරන්න	IDS_SHARING_COPY_TEXT
+si	l	සබැඳිය පිටපත් කරන්න	IDS_COPY_LINK IDS_SHARING_COPY_URL
+si	l	සබැඳියේ පිටපතක්	contextmenu:mozac_feature_contextmenu_copy_link
+si	t	අන්තර්ගතය පිටපත් කරන ලදි	clipboard_content_copied
+si	t	ඒ.ස.නි. පසුරුපුවරුවට පිටපත් විය	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+si	t	පසුරු පුවරුවට පිටපත් විය	fenix:toast_copy_link_to_clipboard
+si	t	පිටපත් කරන ලදි	IDS_COPIED clipboard_overlay_text_copied
+si	t	පිටපත් කළා	copied
+si	t	පෙළ පසුරු පුවරුවට පිටපත් කරන ලදි	text_copied
+si	t	පෙළ පිටපත් කරන ලදී	clipboard_text_copied
+si	t	රූපය පිටපත් කරන ලදි	IDS_IMAGE_COPIED clipboard_image_copied
+si	t	සබැඳිය පසුරු පුවරුවට පිටපත් විය	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+si	t	සබැඳිය පිටපත් කරන ලදි	IDS_LINK_COPIED
+sk	c	kopírovať	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+sk	c	kopírovať do schránky	fenix:share_copy_link_to_clipboard
+sk	l	kopírovať	copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+sk	l	kopírovať odkaz	contextmenu:mozac_feature_contextmenu_copy_link
+sk	l	kopírovať text	IDS_SHARING_COPY_TEXT
+sk	l	skopírovať	IDS_SHARING_COPY copy
+sk	l	skopírovať odkaz	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+sk	l	skopírovať webovú adresu	copyUrl
+sk	t	adresa url bola skopírovaná do schránky	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+sk	t	obrázok bol skopírovaný	IDS_IMAGE_COPIED clipboard_image_copied
+sk	t	obsah bol skopírovaný	clipboard_content_copied
+sk	t	odkaz bol skopírovaný	IDS_LINK_COPIED
+sk	t	odkaz bol skopírovaný do schránky	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+sk	t	odkaz skopírovaný	signal:StickerManagement_copied
+sk	t	skopírované	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+sk	t	skopírované do schránky	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+sk	t	text bol skopírovaný	clipboard_text_copied
+sk	t	text bol skopírovaný do schránky	text_copied
+sk	t	text odkazu bol skopírovaný do schránky	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+sl	c	kopiraj v odložišče	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+sl	l	kopiraj	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+sl	l	kopiraj besedilo	IDS_SHARING_COPY_TEXT
+sl	l	kopiraj povezavo	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+sl	l	kopiraj url	copyUrl
+sl	l	kopiranje povezave	IDS_COPY_LINK IDS_SHARING_COPY_URL
+sl	t	besedilo je kopirano	clipboard_text_copied
+sl	t	besedilo povezave kopirano v odložišče	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+sl	t	besedilo, kopirano v odložišče	text_copied
+sl	t	kopirano	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+sl	t	kopirano v odložišče	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+sl	t	povezava je kopirana	signal:StickerManagement_copied
+sl	t	povezava kopirana	IDS_LINK_COPIED
+sl	t	povezava kopirana v odložišče	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+sl	t	slika je kopirana	IDS_IMAGE_COPIED clipboard_image_copied
+sl	t	spletni naslov kopiran v odložišče	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+sl	t	vsebina je kopirana	clipboard_content_copied
+sq	c	kopjoje në të papastër	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+sq	l	kopjo	IDS_SHARING_COPY copy
+sq	l	kopjo lidhjen	IDS_COPY_LINK IDS_SHARING_COPY_URL
+sq	l	kopjo linkun	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+sq	l	kopjo tekstin	IDS_SHARING_COPY_TEXT
+sq	l	kopjo url-në	copyUrl
+sq	l	kopjoje	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+sq	l	kopjoje lidhjen	contextmenu:mozac_feature_contextmenu_copy_link
+sq	t	imazhi u kopjua	IDS_IMAGE_COPIED clipboard_image_copied
+sq	t	kopjuar	IDS_COPIED signal:SharedContactDetailsScreen__copied
+sq	t	lidhja u kopjua	IDS_LINK_COPIED signal:StickerManagement_copied
+sq	t	lidhja u kopjua në të papastër	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+sq	t	përmbajtja u kopjua	clipboard_content_copied
+sq	t	teksti i lidhjes u kopjua në të papastër	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+sq	t	teksti u kopjua	clipboard_text_copied
+sq	t	teksti u kopjua në kujtesën e fragmenteve	text_copied
+sq	t	u kopjua	clipboard_overlay_text_copied copied
+sq	t	u kopjua në kujtesën e fragmenteve	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+sq	t	u kopjua në tabelën e kopjeve	newpipe:msg_copied
+sq	t	u kopjua në të papastër	fenix:toast_copy_link_to_clipboard signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+sq	t	url-ja u kopjua në të papastër	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+sr	c	копирај	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+sr	c	копирај у привремену меморију	fenix:share_copy_link_to_clipboard
+sr	l	копирај	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+sr	l	копирај url адресу	copyUrl
+sr	l	копирај везу	contextmenu:mozac_feature_contextmenu_copy_link
+sr	l	копирај линк	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+sr	l	копирај текст	IDS_SHARING_COPY_TEXT
+sr	t	адреса је копирана у привремену меморију	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+sr	t	веза је копирана у привремену меморију	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+sr	t	копирано	IDS_COPIED signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:SharedContactDetailsScreen__copied signal:StoryGroupReplyFragment__copied_to_clipboard
+sr	t	копирано у привременој меморији	fenix:toast_copy_link_to_clipboard
+sr	t	копирано у привремену меморију	newpipe:msg_copied
+sr	t	копирано је	clipboard_overlay_text_copied copied
+sr	t	линк је копиран	IDS_LINK_COPIED signal:StickerManagement_copied
+sr	t	садржај је копиран	clipboard_content_copied
+sr	t	слика је копирана	IDS_IMAGE_COPIED clipboard_image_copied
+sr	t	текст везе је умножен у оставу	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+sr	t	текст је копиран	clipboard_text_copied
+sr	t	текст је копиран у привремену меморију	text_copied
+sr-Latn	l	kopiraj	IDS_SHARING_COPY copy
+sr-Latn	l	kopiraj link	IDS_COPY_LINK IDS_SHARING_COPY_URL
+sr-Latn	l	kopiraj tekst	IDS_SHARING_COPY_TEXT
+sr-Latn	l	kopiraj url adresu	copyUrl
+sr-Latn	t	kopirano	IDS_COPIED
+sr-Latn	t	kopirano je	clipboard_overlay_text_copied copied
+sr-Latn	t	link je kopiran	IDS_LINK_COPIED
+sr-Latn	t	sadržaj je kopiran	clipboard_content_copied
+sr-Latn	t	slika je kopirana	IDS_IMAGE_COPIED clipboard_image_copied
+sr-Latn	t	tekst je kopiran	clipboard_text_copied
+sr-Latn	t	tekst je kopiran u privremenu memoriju	text_copied
+sv	c	kopiera till urklipp	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+sv	l	kopiera	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+sv	l	kopiera länk	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+sv	l	kopiera text	IDS_SHARING_COPY_TEXT
+sv	l	kopiera webbadress	copyUrl
+sv	t	bilden har kopierats	IDS_IMAGE_COPIED clipboard_image_copied
+sv	t	innehållet har kopierats	clipboard_content_copied
+sv	t	kopierad	signal:SharedContactDetailsScreen__copied
+sv	t	kopierad till urklipp	fenix:toast_copy_link_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+sv	t	kopierade till urklipp	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard
+sv	t	kopierades	clipboard_overlay_text_copied
+sv	t	kopierat	IDS_COPIED copied
+sv	t	kopierat till urklipp	newpipe:msg_copied
+sv	t	länk kopierad till urklipp	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+sv	t	länken har kopierats	IDS_LINK_COPIED
+sv	t	länken kopierades	signal:StickerManagement_copied
+sv	t	länktext kopierad till urklipp	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+sv	t	text har kopierats till urklipp	text_copied
+sv	t	texten har kopierats	clipboard_text_copied
+sv	t	url kopierad till urklipp	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+sw	c	nakili kwenye clipbodi	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+sw	l	nakili	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+sw	l	nakili kiungo	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+sw	l	nakili maandishi	IDS_SHARING_COPY_TEXT
+sw	l	nakili url	copyUrl
+sw	t	imenakiliwa	IDS_COPIED clipboard_overlay_text_copied signal:SharedContactDetailsScreen__copied
+sw	t	imenakiliwa kwenye bodi ya kunakili	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+sw	t	kiungo kimenakiliwa	IDS_LINK_COPIED signal:StickerManagement_copied
+sw	t	maandishi yamenakiliwa	clipboard_text_copied
+sw	t	maandishi yamenakiliwa kwenye ubao wa kunakili	text_copied
+sw	t	maudhui yamenakiliwa	clipboard_content_copied
+sw	t	picha imenakiliwa	IDS_IMAGE_COPIED clipboard_image_copied
+sw	t	umenakili	copied
+ta	c	கிளிப்போர்டுக்கு நகலெடுக்கவும்	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ta	l	url ஐ நகலெடு	copyUrl
+ta	l	இணைப்பை நகலெடு	IDS_COPY_LINK IDS_SHARING_COPY_URL
+ta	l	இணைப்பை நகலெடுக்கவும்	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ta	l	உரையை நகலெடு	IDS_SHARING_COPY_TEXT
+ta	l	நகலெடு	IDS_SHARING_COPY copy
+ta	l	நகல்	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ta	t	url ஒட்டுப்பலகையில் நகலெடுத்தது	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ta	t	இணைப்பு ஒட்டுப்பலகைக்கு நகலெடுக்கப்பட்டது	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ta	t	இணைப்பு நகலெடுக்கப்பட்டது	IDS_LINK_COPIED signal:StickerManagement_copied
+ta	t	உரை கிளிப்போர்டிற்கு நகலெடுக்கப்பட்டது	text_copied
+ta	t	உள்ளடக்கம் நகலெடுக்கப்பட்டது	clipboard_content_copied
+ta	t	கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+ta	t	நகலகத்திற்கு நகலெடுக்கபட்டது	newpipe:msg_copied
+ta	t	நகலெடுக்கப்பட்டது	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+ta	t	படம் நகலெடுக்கப்பட்டது	IDS_IMAGE_COPIED clipboard_image_copied
+ta	t	வார்த்தைகள் நகலெடுக்கப்பட்டன	clipboard_text_copied
+te	c	తాత్కాలికంగా భద్రపరుచు ప్రదేశముకు నకలు చెయ్యి	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+te	l	urlని కాపీ చేయి	copyUrl
+te	l	కాపీ చేయండి	IDS_SHARING_COPY copy
+te	l	కాపీ చేయి	copy
+te	l	టెక్స్ట్‌ను కాపీ చేయి	IDS_SHARING_COPY_TEXT
+te	l	నకలు	signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+te	l	లంకెను కాపీచేయి	contextmenu:mozac_feature_contextmenu_copy_link
+te	l	లింక్‌ను కాపీ చేయండి	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+te	t	ఇమేజ్ కాపీ చేయబడింది	IDS_IMAGE_COPIED clipboard_image_copied
+te	t	కంటెంట్ కాపీ చేయబడింది	clipboard_content_copied
+te	t	కాపీ అయింది	IDS_COPIED clipboard_overlay_text_copied
+te	t	కాపీ చేయబడింది	copied signal:SharedContactDetailsScreen__copied
+te	t	క్లిప్బోర్డ్కు కాపీ చేయబడింది	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+te	t	క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+te	t	చిరునామా క్లిప్‌బోర్డుకి కాపీ అయ్యింది	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+te	t	టెక్స్ట్ కాపీ చేయబడింది	clipboard_text_copied
+te	t	లంకె క్లిప్‌బోర్డుకి కాపీ అయ్యింది	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+te	t	లింక్ కాపీ చేయబడింది	IDS_LINK_COPIED signal:StickerManagement_copied
+te	t	వచనం క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది	text_copied
+th	c	คัดลอกไปยังคลิปบอร์ด	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+th	l	คัดลอก	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+th	l	คัดลอก url	copyUrl
+th	l	คัดลอกข้อความ	IDS_SHARING_COPY_TEXT
+th	l	คัดลอกลิงก์	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+th	t	คัดลอก url ไปยังคลิปบอร์ดแล้ว	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+th	t	คัดลอกข้อความแล้ว	clipboard_text_copied
+th	t	คัดลอกข้อความไปยังคลิปบอร์ด	text_copied
+th	t	คัดลอกข้อความไปยังคลิปบอร์ดแล้ว	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+th	t	คัดลอกรูปภาพแล้ว	IDS_IMAGE_COPIED clipboard_image_copied
+th	t	คัดลอกลิงก์แล้ว	IDS_LINK_COPIED signal:StickerManagement_copied
+th	t	คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+th	t	คัดลอกเนื้อหาแล้ว	clipboard_content_copied
+th	t	คัดลอกแล้ว	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+th	t	คัดลอกไปคลิปบอร์ดแล้ว	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+th	t	คัดลอกไปที่คลิปบอร์ดแล้ว	newpipe:msg_copied
+th	t	คัดลอกไปยังคลิปบอร์ดแล้ว	fenix:toast_copy_link_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+tr	c	panoya kopyala	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+tr	l	bağlantıyı kopyala	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+tr	l	kopyala	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+tr	l	metni kopyala	IDS_SHARING_COPY_TEXT
+tr	l	url'yi kopyala	copyUrl
+tr	t	adres panoya kopyalandı	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+tr	t	bağlantı kopyalandı	IDS_LINK_COPIED signal:StickerManagement_copied
+tr	t	bağlantı metni panoya kopyalandı	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+tr	t	bağlantı panoya kopyalandı	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+tr	t	i̇çerik kopyalandı	clipboard_content_copied
+tr	t	kopyalandı	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+tr	t	metin kopyalandı	clipboard_text_copied
+tr	t	metin panoya kopyalandı	text_copied
+tr	t	panoya kopyalandı	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+tr	t	resim kopyalandı	IDS_IMAGE_COPIED clipboard_image_copied
+uk	c	копіювати у буфер обміну	fenix:share_copy_link_to_clipboard
+uk	c	скопіювати в буфер обміну	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+uk	l	копіювати	IDS_COPY_LINK IDS_SHARING_COPY IDS_SHARING_COPY_URL copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+uk	l	копіювати url	copyUrl
+uk	l	копіювати посилання	contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+uk	l	копіювати текст	IDS_SHARING_COPY_TEXT
+uk	t	url скопійовано в буфер обміну	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+uk	t	вміст скопійовано	clipboard_content_copied
+uk	t	зображення скопійовано	IDS_IMAGE_COPIED clipboard_image_copied
+uk	t	посилання скопійовано	IDS_LINK_COPIED signal:StickerManagement_copied
+uk	t	посилання скопійовано до буфера	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+uk	t	скопійов	IDS_COPIED
+uk	t	скопійовано	clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+uk	t	скопійовано в буфер обміну	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+uk	t	скопійовано до буфера обміну	newpipe:msg_copied
+uk	t	скопійовано у буфер обміну	fenix:toast_copy_link_to_clipboard
+uk	t	текст посилання скопійовано в буфер обміну	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+uk	t	текст скопійов. в буф. обм	text_copied
+uk	t	текст скопійовано	clipboard_text_copied
+ur	c	کلپ بورڈ کو کاپی کریں	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+ur	l	url کاپی کریں	copyUrl
+ur	l	ربط نقل کریں	contextmenu:mozac_feature_contextmenu_copy_link
+ur	l	لنک کاپی کریں	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+ur	l	ٹیکسٹ کاپی کریں	IDS_SHARING_COPY_TEXT
+ur	l	کاپی کریں	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+ur	t	url کو کلپ بورڈ میں کاپی کیا گیا	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+ur	t	تصویر کاپی ہو گئی	IDS_IMAGE_COPIED clipboard_image_copied
+ur	t	لنک کاپی کر لیا	signal:StickerManagement_copied
+ur	t	لنک کاپی کلپ بورڈ میں کیا گیا	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+ur	t	لنک کاپی ہوگیا	IDS_LINK_COPIED
+ur	t	متن کاپی ہو گیا	clipboard_text_copied
+ur	t	متن کو کلپ بورڈ پر کاپی کیا گیا۔	text_copied
+ur	t	مواد کاپی ہو گیا	clipboard_content_copied
+ur	t	کاپی کر دیا گیا ہے	clipboard_overlay_text_copied
+ur	t	کاپی کیا	IDS_COPIED
+ur	t	کاپی کیا گیا	signal:SharedContactDetailsScreen__copied
+ur	t	کاپی ہو گیا	copied
+ur	t	کلپ بورڈ میں نقل ہوا	newpipe:msg_copied
+ur	t	کلپ بورڈ کو کاپی کریں	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+uz	c	vaqtinchalik xotiraga nusxalash	fenix:share_copy_link_to_clipboard
+uz	l	havoladan nusxa olish	contextmenu:mozac_feature_contextmenu_copy_link
+uz	l	matnni nusxalash	IDS_SHARING_COPY_TEXT
+uz	l	nusxa olish	IDS_SHARING_COPY copy
+uz	l	nusxalash	IDS_COPY_LINK IDS_SHARING_COPY_URL
+uz	l	url’dan nusxa olish	copyUrl
+uz	t	buferga nusxa olindi	newpipe:msg_copied
+uz	t	havoladan klipboardga nusxa olindi	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+uz	t	kontentdan nusxa olindi	clipboard_content_copied
+uz	t	matn klipboardga nusxa olindi	text_copied
+uz	t	matndan nuxsa olindi	clipboard_text_copied
+uz	t	nusxa olindi	IDS_COPIED clipboard_overlay_text_copied
+uz	t	nusxalandi	IDS_LINK_COPIED copied
+uz	t	rasmdan nusxa olindi	IDS_IMAGE_COPIED clipboard_image_copied
+uz	t	url buferga koʻchirildi	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+uz	t	vaqtinchalik xotiraga nusxalalandi	fenix:toast_copy_link_to_clipboard
+vi	c	sao chép vào clipboard	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+vi	c	sao chép vào khay nhớ tạm	fenix:share_copy_link_to_clipboard
+vi	l	sao chép	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+vi	l	sao chép liên kết	contextmenu:mozac_feature_contextmenu_copy_link
+vi	l	sao chép url	copyUrl
+vi	l	sao chép văn bản	IDS_SHARING_COPY_TEXT
+vi	l	sao chép đường dẫn	signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+vi	l	sao chép đường liên kết	IDS_COPY_LINK IDS_SHARING_COPY_URL
+vi	t	đã chép vào bảng ghi tạm	signal:BackupDialog_copied_to_clipboard
+vi	t	đã sao chép	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+vi	t	đã sao chép hình ảnh	IDS_IMAGE_COPIED clipboard_image_copied
+vi	t	đã sao chép liên kết	signal:StickerManagement_copied
+vi	t	đã sao chép liên kết vào bộ nhớ tạm	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+vi	t	đã sao chép nội dung	clipboard_content_copied
+vi	t	đã sao chép url vào bộ nhớ tạm	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+vi	t	đã sao chép vào clipboard	signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+vi	t	đã sao chép vào khay nhớ tạm	fenix:toast_copy_link_to_clipboard newpipe:msg_copied
+vi	t	đã sao chép văn bản	clipboard_text_copied
+vi	t	đã sao chép văn bản liên kết vào bộ nhớ tạm	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+vi	t	đã sao chép văn bản vào bảng nhớ tạm thời	text_copied
+vi	t	đã sao chép đường liên kết	IDS_LINK_COPIED
+zh-CN	c	复制到剪切板	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+zh-CN	c	复制到剪贴板	fenix:share_copy_link_to_clipboard
+zh-CN	l	复制	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+zh-CN	l	复制文字	IDS_SHARING_COPY_TEXT
+zh-CN	l	复制网址	copyUrl
+zh-CN	l	复制链接	IDS_COPY_LINK IDS_SHARING_COPY_URL contextmenu:mozac_feature_contextmenu_copy_link signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+zh-CN	t	内容已复制	clipboard_content_copied
+zh-CN	t	图片已复制	clipboard_image_copied
+zh-CN	t	已复制	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+zh-CN	t	已复制到剪切板	signal:BackupDialog_copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+zh-CN	t	已复制到剪贴板	fenix:toast_copy_link_to_clipboard newpipe:msg_copied signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard
+zh-CN	t	已复制图片	IDS_IMAGE_COPIED
+zh-CN	t	已复制链接	IDS_LINK_COPIED
+zh-CN	t	文本已复制	clipboard_text_copied
+zh-CN	t	文本已复制到剪贴板	text_copied
+zh-CN	t	网址已复制到剪贴板	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+zh-CN	t	链接已复制	signal:StickerManagement_copied
+zh-CN	t	链接已复制到剪贴板	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+zh-CN	t	链接文本已复制到剪贴板	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+zh-HK	c	複製至剪貼簿	signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+zh-HK	l	複製	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+zh-HK	l	複製文字	IDS_SHARING_COPY_TEXT
+zh-HK	l	複製網址	copyUrl
+zh-HK	l	複製連結	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+zh-HK	t	已複製	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+zh-HK	t	已複製內容	clipboard_content_copied
+zh-HK	t	已複製圖片	IDS_IMAGE_COPIED clipboard_image_copied
+zh-HK	t	已複製文字	clipboard_text_copied
+zh-HK	t	已複製至剪貼簿	signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+zh-HK	t	已複製連結	IDS_LINK_COPIED signal:StickerManagement_copied
+zh-HK	t	文字已複製到剪貼簿	text_copied
+zh-HK	t	複製咗去剪貼簿	newpipe:msg_copied
+zh-TW	c	複製到剪貼簿	fenix:share_copy_link_to_clipboard signal:MessageBackupsKeyRecordScreen__copy_to_clipboard signal:verify_display_fragment_context_menu__copy_to_clipboard
+zh-TW	l	複製	IDS_SHARING_COPY copy signal:GroupLinkBottomSheet_copy signal:SharedContactDetailsScreen__copy signal:StoryGroupReplyItem__copy signal:conversation_selection__menu_copy
+zh-TW	l	複製文字	IDS_SHARING_COPY_TEXT
+zh-TW	l	複製網址	copyUrl
+zh-TW	l	複製連結	IDS_COPY_LINK IDS_SHARING_COPY_URL signal:CreateCallLinkBottomSheetDialogFragment__copy_link signal:StickerManagement_menu_copy_pack
+zh-TW	l	複製鏈結	contextmenu:mozac_feature_contextmenu_copy_link
+zh-TW	t	已將網址複製至剪貼簿	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+zh-TW	t	已將鏈結文字複製至剪貼簿	contextmenu:mozac_feature_contextmenu_snackbar_link_text_copied
+zh-TW	t	已將鏈結複製至剪貼簿	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+zh-TW	t	已複製	IDS_COPIED clipboard_overlay_text_copied copied signal:SharedContactDetailsScreen__copied
+zh-TW	t	已複製內容	clipboard_content_copied
+zh-TW	t	已複製到剪貼簿	newpipe:msg_copied signal:BackupDialog_copied_to_clipboard signal:CreateCallLinkBottomSheetDialogFragment__copied_to_clipboard signal:GroupLinkBottomSheet_copied_to_clipboard signal:PaymentsAddMoneyFragment__copied_to_clipboard signal:StoryGroupReplyFragment__copied_to_clipboard
+zh-TW	t	已複製圖片	IDS_IMAGE_COPIED clipboard_image_copied
+zh-TW	t	已複製文字	clipboard_text_copied
+zh-TW	t	已複製至剪貼簿	fenix:toast_copy_link_to_clipboard
+zh-TW	t	已複製連結	signal:StickerManagement_copied
+zh-TW	t	文字已複製到剪貼簿	text_copied
+zh-TW	t	連結已複製	IDS_LINK_COPIED
+zu	l	kopisha	IDS_SHARING_COPY copy
+zu	l	kopisha i-url	copyUrl
+zu	l	kopisha isixhumanisi	IDS_COPY_LINK IDS_SHARING_COPY_URL
+zu	l	kopisha umbhalo	IDS_SHARING_COPY_TEXT
+zu	t	ikopishiwe	clipboard_overlay_text_copied
+zu	t	isixhumanisi sikopishiwe	IDS_LINK_COPIED
+zu	t	kukopishiwe	IDS_COPIED copied
+zu	t	okuqukethwe kukopishiwe	clipboard_content_copied
+zu	t	umbhalo ukopishiwe	clipboard_text_copied
+zu	t	umbhalo ukopishwe ebhodini lokunamathisela	text_copied
+zu	t	umfanekiso ukopishiwe	IDS_IMAGE_COPIED clipboard_image_copied

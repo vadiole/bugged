@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageInstaller
 import android.os.Build
 import android.provider.Settings
+import vadiole.bugged.BuildConfig
 import vadiole.bugged.ClipboardService
 
 class Setup(private val context: Context) {
@@ -22,7 +23,32 @@ class Setup(private val context: Context) {
     val cleaned: Long
         get() = preferences.getLong(KEY_CLEANED, 0L)
 
+    var chips: String?
+        get() = preferences.getString(KEY_CHIPS, null)
+        set(value) = preferences.edit().putString(KEY_CHIPS, value).apply()
+
+    var noted: Boolean
+        get() = preferences.getBoolean(KEY_NOTED, false)
+        set(value) = preferences.edit().putBoolean(KEY_NOTED, value).apply()
+
     var onCount: (() -> Unit)? = null
+
+    fun caught(signal: String) {
+        preferences.edit().putLong(KEY_CAUGHT + signal, caughtBy(signal) + 1).apply()
+    }
+
+    fun caughtBy(signal: String) = preferences.getLong(KEY_CAUGHT + signal, 0L)
+
+    fun gaps(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        if (BuildConfig.DEBUG && Settings.Global.getInt(context.contentResolver, BARE, 0) == 1) return true
+        return !previews && (bare() || caughtBy(PASTE) > 0L)
+    }
+
+    private fun bare(): Boolean {
+        val build = Build.VERSION.INCREMENTAL
+        return Build.MANUFACTURER.equals("Xiaomi", ignoreCase = true) && (build.startsWith("OS") || build.startsWith("V14."))
+    }
 
     fun count(links: Int = 1) {
         preferences.edit().putLong(KEY_CLEANED, cleaned + links).apply()
@@ -48,9 +74,20 @@ class Setup(private val context: Context) {
         return source == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE || source == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE
     }
 
-    private companion object {
-        const val KEY_WELCOMED = "welcomed"
-        const val KEY_CLEANED = "cleaned"
-        const val KEY_PREVIEWS = "previews"
+    companion object {
+        private const val KEY_WELCOMED = "welcomed"
+        private const val KEY_CLEANED = "cleaned"
+        private const val KEY_PREVIEWS = "previews"
+        private const val KEY_CHIPS = "chips"
+        private const val KEY_CAUGHT = "caught_"
+        private const val KEY_NOTED = "noted"
+        private const val BARE = "bugged_bare"
+        const val PREVIEW = "preview"
+        const val CLICK = "click"
+        const val TOAST = "toast"
+        const val SHEET = "sheet"
+        const val CHIP = "chip"
+        const val FIELD = "field"
+        const val PASTE = "paste"
     }
 }

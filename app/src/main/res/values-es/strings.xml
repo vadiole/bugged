@@ -89,6 +89,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Los enlaces que copias no se están limpiando. Abre Bugged para solucionarlo.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Puede que algunos enlaces que copias no se limpien</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Por qué</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">Los teléfonos %1$s no muestran la vista previa del portapapeles de Android, que Bugged usa para detectar una copia.</string>
+    <string name="gaps_generic">Tu teléfono no muestra la vista previa del portapapeles de Android, que Bugged usa para detectar una copia.</string>
+    <string name="gaps_still">Bugged sigue limpiando los enlaces que copias con un botón Copiar o desde el menú Compartir, y revisa el portapapeles cuando abres el teclado.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Si un enlace que pegas aún lleva un rastreador, dime de qué app lo copiaste. Así me ayudas a solucionarlo.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">El correo incluye el modelo de tu teléfono, la versión de Android, el teclado y cuántos enlaces ha limpiado Bugged. Nunca incluye ningún enlace.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Enviar un informe</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Un enlace no se ha limpiado</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">¿De qué app copiaste el enlace y qué tocaste?</string>
+
     <string name="fix_title">Mantener Bugged activo</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">Los teléfonos %1$s detienen las apps que funcionan en segundo plano. Mientras Bugged esté detenido, los enlaces que copias no se limpiarán.</string>

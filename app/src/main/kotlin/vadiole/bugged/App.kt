@@ -13,6 +13,7 @@ import android.view.textclassifier.TextClassifier
 import android.widget.Toast
 import vadiole.bugged.cleaner.Browsers
 import vadiole.bugged.cleaner.Cleaner
+import vadiole.bugged.cleaner.CopyWords
 import vadiole.bugged.cleaner.Setup
 import vadiole.bugged.cleaner.Watchdog
 import java.io.InputStreamReader
@@ -20,6 +21,9 @@ import java.io.InputStreamReader
 class App : Application() {
     @Volatile
     private var cleanerOrNull: Cleaner? = null
+
+    @Volatile
+    private var wordsOrNull: CopyWords? = null
 
     @Volatile
     private var browsersOrNull: Browsers? = null
@@ -33,6 +37,11 @@ class App : Application() {
     val cleaner: Cleaner
         get() = cleanerOrNull ?: synchronized(this) {
             cleanerOrNull ?: Cleaner(asset("rules.txt"), asset("redirects.txt")).also { cleanerOrNull = it }
+        }
+
+    val words: CopyWords
+        get() = wordsOrNull ?: synchronized(this) {
+            wordsOrNull ?: CopyWords(asset("copy-words.txt")).also { wordsOrNull = it }
         }
 
     val browsers: Browsers
@@ -81,6 +90,7 @@ class App : Application() {
 
     fun warm() {
         cleaner
+        words
         setup
     }
 
@@ -88,6 +98,7 @@ class App : Application() {
         val clipboard = getSystemService(ClipboardManager::class.java)
         val description = clipboard.primaryClipDescription ?: return null
         if (!mayHoldLink(description)) return null
+        val stamp = description.timestamp
         val item = clipboard.primaryClip?.takeIf { it.itemCount == 1 }?.getItemAt(0) ?: return null
         val text = item.text?.toString() ?: return null
         val html = item.htmlText
@@ -102,6 +113,7 @@ class App : Application() {
             ClipData.newHtmlText(label, cleaned, cleanedHtml)
         }
         description.extras?.let { clip.description.extras = it }
+        if (clipboard.primaryClipDescription?.timestamp != stamp) return null
         clipboard.setPrimaryClip(clip)
         count(cleaned, result.links)
         return cleaned

@@ -121,6 +121,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Links you copy aren’t being cleaned. Open Bugged to fix it.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Some links you copy may not be cleaned</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Why</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">%1$s phones don’t show Android’s clipboard preview, which Bugged uses to detect a copy.</string>
+    <string name="gaps_generic">Your phone doesn’t show Android’s clipboard preview, which Bugged uses to detect a copy.</string>
+    <string name="gaps_still">Bugged still cleans links you copy with a Copy button or from the share sheet, and checks the clipboard when you open the keyboard.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">If a link you paste still has a tracking tag, tell me which app you copied it from. It helps me fix it.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">The email includes your phone model, Android version, keyboard, and how many links Bugged cleaned. It never includes a link.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Send a report</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">A link wasn’t cleaned</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Which app did you copy the link from, and what did you tap?</string>
+
     <string name="fix_title">Keep Bugged running</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">%1$s phones stop apps that run in the background. While Bugged is stopped, links you copy aren’t cleaned.</string>

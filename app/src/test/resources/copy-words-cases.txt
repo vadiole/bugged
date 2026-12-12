@@ -1,0 +1,120 @@
+l+	en	Copy	aosp:copy
+l+	en	Copy link	signal:StickerManagement_menu_copy_pack
+l+	en	Copy URL	aosp:copyUrl
+l+	en	Copy text	chromium:IDS_SHARING_COPY_TEXT
+l-	en	Copyright	synthetic
+l-	en	Copying files…	synthetic
+l-	en	Copy to…	synthetic
+l-	en	Scope	synthetic
+l-	en	Paste from clipboard	synthetic
+t+	en	Copied	systemui:clipboard_overlay_text_copied
+t+	en	Link copied to clipboard	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+t+	en	Copied to clipboard	newpipe:msg_copied
+t+	en	URL copied to clipboard	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+t-	en	Copy failed	synthetic
+t-	en	Failed to copy to clipboard	newpipe:msg_failed_to_copy
+t-	en	Copying files…	synthetic
+t-	en	Copyright 2026	synthetic
+t-	en	Paste from clipboard	synthetic
+t-	en	Download complete	synthetic
+l+	de	Kopieren	signal:conversation_selection__menu_copy
+l+	de	Link kopieren	signal:CreateCallLinkBottomSheetDialogFragment__copy_link
+l-	de	Kopie erstellen	synthetic
+t+	de	In Zwischenablage kopiert	newpipe:msg_copied
+t+	de	Link kopiert	signal:StickerManagement_copied
+t-	de	Kopieren in die Zwischenablage fehlgeschlagen	newpipe:msg_failed_to_copy
+l+	fr	Copier le lien	signal:StickerManagement_menu_copy_pack
+t+	fr	Copié dans le presse-papiers	newpipe:msg_copied
+t+	fr	Lien copié	signal:StickerManagement_copied
+t-	fr	Échec de la copie dans le presse-papiers	newpipe:msg_failed_to_copy
+l+	es	Copiar enlace	signal:StickerManagement_menu_copy_pack
+t+	es	Copiado al portapapeles	newpipe:msg_copied
+t+	es	Enlace copiado	signal:StickerManagement_copied
+t-	es	Error al copiar al portapapeles	newpipe:msg_failed_to_copy
+l+	it	Copia link	signal:StickerManagement_menu_copy_pack
+t+	it	Copiato negli appunti	newpipe:msg_copied
+t-	it	Copia negli appunti non riuscita	newpipe:msg_failed_to_copy
+l+	pt-BR	Copiar link	signal:StickerManagement_menu_copy_pack
+t+	pt-BR	Link copiado	signal:StickerManagement_copied
+t-	pt-BR	Falha ao copiar para a área de transferência	newpipe:msg_failed_to_copy
+l+	ru	Копировать ссылку	signal:StickerManagement_menu_copy_pack
+t+	ru	Ссылка скопирована	signal:StickerManagement_copied
+t+	ru	Скопировано в буфер обмена	newpipe:msg_copied
+t-	ru	Не удалось скопировать в буфер обмена	newpipe:msg_failed_to_copy
+l+	uk	Копіювати посилання	signal:StickerManagement_menu_copy_pack
+t+	uk	Посилання скопійовано	signal:StickerManagement_copied
+t-	uk	Не вдалося скопіювати до буфера обміну	newpipe:msg_failed_to_copy
+l+	pl	Skopiuj link	signal:StickerManagement_menu_copy_pack
+t+	pl	Skopiowano do schowka	newpipe:msg_copied
+t+	pl	Link skopiowany	signal:StickerManagement_copied
+t-	pl	Nie udało się skopiować do schowka	newpipe:msg_failed_to_copy
+l+	tr	Kopyala	signal:conversation_selection__menu_copy
+l+	tr	Bağlantıyı kopyala	signal:StickerManagement_menu_copy_pack
+t+	tr	Panoya kopyalandı	newpipe:msg_copied
+t-	tr	Panoya kopyalanamadı	newpipe:msg_failed_to_copy
+l+	ja	コピー	signal:conversation_selection__menu_copy
+t+	ja	クリップボードにコピーしました	newpipe:msg_copied
+t+	ja	リンクをコピーしました	signal:StickerManagement_copied
+t-	ja	クリップボードへのコピーに失敗しました	newpipe:msg_failed_to_copy
+l+	ko	복사	signal:conversation_selection__menu_copy
+l+	ko	링크 복사	signal:StickerManagement_menu_copy_pack
+t+	ko	클립보드에 복사됨	newpipe:msg_copied
+t-	ko	클립보드 복사 실패	newpipe:msg_failed_to_copy
+l+	zh-CN	复制链接	signal:StickerManagement_menu_copy_pack
+t+	zh-CN	已复制到剪贴板	newpipe:msg_copied
+t+	zh-CN	链接已复制	signal:StickerManagement_copied
+t-	zh-CN	无法复制到剪贴板	newpipe:msg_failed_to_copy
+l+	zh-TW	複製連結	signal:StickerManagement_menu_copy_pack
+t+	zh-TW	已複製到剪貼簿	newpipe:msg_copied
+t-	zh-TW	無法複製到剪貼簿	newpipe:msg_failed_to_copy
+l+	ar	نسخ الرابط	signal:StickerManagement_menu_copy_pack
+t+	ar	تم نسخ الرابط إلى الحافظة	contextmenu:mozac_feature_contextmenu_snackbar_link_copied
+t-	ar	فشل النسخ إلى الحافظة	newpipe:msg_failed_to_copy
+l+	hi	लिंक कॉपी करें	signal:StickerManagement_menu_copy_pack
+t+	hi	लिंक कॉपी किया गया	signal:StickerManagement_copied
+t-	hi	क्लिपबोर्ड पर कॉपी करने में विफल	newpipe:msg_failed_to_copy
+l+	th	คัดลอกลิงก์	signal:StickerManagement_menu_copy_pack
+t+	th	คัดลอกลิงก์แล้ว	signal:StickerManagement_copied
+l+	vi	Sao chép đường dẫn	signal:StickerManagement_menu_copy_pack
+t+	vi	Đã sao chép liên kết	signal:StickerManagement_copied
+t-	vi	Không thể sao chép vào khay nhớ tạm	newpipe:msg_failed_to_copy
+l+	id	Salin tautan	signal:StickerManagement_menu_copy_pack
+t+	id	Tautan disalin	signal:StickerManagement_copied
+t-	id	Gagal menyalin ke papan klip	newpipe:msg_failed_to_copy
+l+	nl	Link kopiëren	signal:StickerManagement_menu_copy_pack
+t+	nl	Gekopieerd naar klembord	newpipe:msg_copied
+t-	nl	Kon niet naar klembord kopiëren	newpipe:msg_failed_to_copy
+l+	cs	Kopírovat	signal:conversation_selection__menu_copy
+t+	cs	Zkopírováno do schránky	newpipe:msg_copied
+t-	cs	Kopírování do schránky se nezdařilo	newpipe:msg_failed_to_copy
+l+	he	העתקת קישור	signal:StickerManagement_menu_copy_pack
+t+	he	הועתק ללוח	signal:GroupLinkBottomSheet_copied_to_clipboard
+l+	fa	کپی	signal:conversation_selection__menu_copy
+t+	fa	پیوند کپی شد	signal:StickerManagement_copied
+l+	sv	Kopiera länk	signal:StickerManagement_menu_copy_pack
+t+	sv	Länken kopierades	signal:StickerManagement_copied
+t-	sv	Det gick inte att kopiera till urklipp	newpipe:msg_failed_to_copy
+l+	el	Αντιγραφή συνδέσμου	signal:StickerManagement_menu_copy_pack
+t+	el	Αντιγράφηκε στο πρόχειρο	newpipe:msg_copied
+t+	hu	Vágólapra másolva	newpipe:msg_copied
+t-	hu	Nem sikerült a vágólapra másolás	newpipe:msg_failed_to_copy
+l+	en	Copy to clipboard	fenix:share_copy_link_to_clipboard
+l+	de	In Zwischenablage kopieren	fenix:share_copy_link_to_clipboard
+l+	tr	Panoya kopyala	fenix:share_copy_link_to_clipboard
+l+	ja	クリップボードにコピー	fenix:share_copy_link_to_clipboard
+l+	ko	클립보드에 복사	fenix:share_copy_link_to_clipboard
+l+	hi	क्लिपबोर्ड पर कॉपी करें	fenix:share_copy_link_to_clipboard
+l+	fa	رونوشت در تخته‌گیره	fenix:share_copy_link_to_clipboard
+l+	fa	کپی به کلیپ‌بورد	signal:verify_display_fragment_context_menu__copy_to_clipboard
+l+	nl	Kopiëren naar klembord	fenix:share_copy_link_to_clipboard
+l+	ar	انسخ إلى الحافظة	fenix:share_copy_link_to_clipboard
+l+	ar	نسخ إلى الحافظة	signal:verify_display_fragment_context_menu__copy_to_clipboard
+t+	ar	تمَّ النسخ إلى الحافظة	signal:GroupLinkBottomSheet_copied_to_clipboard
+t+	de	URL in Zwischenablage kopiert	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+t+	ja	URL をクリップボードにコピーしました	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+t+	ko	링크를 복사했습니다	signal:StickerManagement_copied
+t+	th	คัดลอก URL ไปยังคลิปบอร์ดแล้ว	fenix:browser_toolbar_url_copied_to_clipboard_snackbar
+t+	cs	Odkaz zkopírován	signal:StickerManagement_copied
+l-	de	Zwischenablage	synthetic
+l-	zh	复制品清单及其他项目	synthetic
+l-	en	Copy of the third quarter report draft	synthetic

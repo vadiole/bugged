@@ -87,6 +87,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">复制的链接未被清理。打开 Bugged 即可修复。</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">部分复制的链接可能不会被清理</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">原因</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">%1$s 手机不显示 Android 的剪贴板预览，而 Bugged 要靠它检测复制操作。</string>
+    <string name="gaps_generic">你的手机不显示 Android 的剪贴板预览，而 Bugged 要靠它检测复制操作。</string>
+    <string name="gaps_still">通过“复制”按钮或分享菜单复制的链接，Bugged 仍会清理。你打开键盘时，它也会检查剪贴板。</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">如果粘贴的链接仍带有跟踪标记，请告诉我你是从哪个应用复制的，这能帮我修复问题。</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">邮件会包含你的手机型号、Android 版本、键盘以及 Bugged 已清理的链接数量，但绝不会包含任何链接。</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">发送报告</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">有链接未被清理</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">你是从哪个应用复制的链接？点按了什么？</string>
+
     <string name="fix_title">让 Bugged 保持运行</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">%1$s 手机会停止在后台运行的应用。Bugged 停止期间，复制的链接不会被清理。</string>

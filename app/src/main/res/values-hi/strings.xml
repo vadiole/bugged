@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">कॉपी किए गए लिंक साफ़ नहीं हो रहे हैं। इसे ठीक करने के लिए Bugged खोलें।</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">कॉपी किए गए कुछ लिंक शायद साफ़ न हों</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">क्यों</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">%1$s फ़ोन Android की क्लिपबोर्ड की झलक नहीं दिखाते, जिससे Bugged कॉपी पहचानता है।</string>
+    <string name="gaps_generic">आपका फ़ोन Android की क्लिपबोर्ड की झलक नहीं दिखाता, जिससे Bugged कॉपी पहचानता है।</string>
+    <string name="gaps_still">Bugged अब भी उन लिंक को साफ़ करता है जिन्हें आप कॉपी बटन से या शेयर मेन्यू से कॉपी करते हैं, और कीबोर्ड खोलने पर क्लिपबोर्ड जाँचता है।</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">अगर पेस्ट किए गए लिंक में अब भी ट्रैकर है, तो मुझे बताएँ कि आपने उसे किस ऐप से कॉपी किया था। इससे मुझे इसे ठीक करने में मदद मिलती है।</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">ईमेल में आपके फ़ोन का मॉडल, Android वर्शन, कीबोर्ड और Bugged के साफ़ किए गए लिंक की संख्या होती है। इसमें कभी कोई लिंक नहीं होता।</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">रिपोर्ट भेजें</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">एक लिंक साफ़ नहीं हुआ</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">आपने लिंक किस ऐप से कॉपी किया था, और किस पर टैप किया था?</string>
+
     <string name="fix_title">Bugged को चालू रखें</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">%1$s फ़ोन बैकग्राउंड में चल रहे ऐप को रोक देते हैं। जब तक Bugged रुका हुआ है, तब तक कॉपी किए गए लिंक साफ़ नहीं होते।</string>

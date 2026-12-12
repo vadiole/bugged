@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Οι σύνδεσμοι που αντιγράφετε δεν καθαρίζονται. Ανοίξτε το Bugged για να το διορθώσετε.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Ορισμένοι σύνδεσμοι που αντιγράφετε μπορεί να μην καθαρίζονται</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Γιατί</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">Τα τηλέφωνα %1$s δεν εμφανίζουν την προεπισκόπηση του προχείρου του Android, την οποία χρησιμοποιεί το Bugged για να εντοπίζει την αντιγραφή.</string>
+    <string name="gaps_generic">Το τηλέφωνό σας δεν εμφανίζει την προεπισκόπηση του προχείρου του Android, την οποία χρησιμοποιεί το Bugged για να εντοπίζει την αντιγραφή.</string>
+    <string name="gaps_still">Το Bugged εξακολουθεί να καθαρίζει τους συνδέσμους που αντιγράφετε με ένα κουμπί «Αντιγραφή» ή από το μενού κοινοποίησης και ελέγχει το πρόχειρο όταν ανοίγετε το πληκτρολόγιο.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Αν ένας σύνδεσμος που επικολλάτε έχει ακόμη ετικέτα παρακολούθησης, πείτε μου από ποια εφαρμογή τον αντιγράψατε. Με βοηθά να το διορθώσω.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">Το email περιλαμβάνει το μοντέλο του τηλεφώνου σας, την έκδοση Android, το πληκτρολόγιο και πόσους συνδέσμους έχει καθαρίσει το Bugged. Δεν περιλαμβάνει ποτέ κανέναν σύνδεσμο.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Αποστολή αναφοράς</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Ένας σύνδεσμος δεν καθαρίστηκε</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Από ποια εφαρμογή αντιγράψατε τον σύνδεσμο και τι πατήσατε;</string>
+
     <string name="fix_title">Διατηρήστε το Bugged σε λειτουργία</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">Τα τηλέφωνα %1$s σταματούν τις εφαρμογές που εκτελούνται στο παρασκήνιο. Όσο το Bugged είναι σταματημένο, οι σύνδεσμοι που αντιγράφετε δεν καθαρίζονται.</string>

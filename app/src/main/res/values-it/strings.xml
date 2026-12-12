@@ -89,6 +89,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">I link che copi non vengono puliti. Apri Bugged per risolvere.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Alcuni link che copi potrebbero non essere puliti</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Perché</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">I telefoni %1$s non mostrano l’anteprima degli appunti di Android, che Bugged usa per rilevare una copia.</string>
+    <string name="gaps_generic">Il tuo telefono non mostra l’anteprima degli appunti di Android, che Bugged usa per rilevare una copia.</string>
+    <string name="gaps_still">Bugged pulisce comunque i link che copi con un pulsante Copia o dal menu Condividi, e controlla gli appunti quando apri la tastiera.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Se un link che incolli contiene ancora un tracker, dimmi da quale app l’hai copiato. Mi aiuta a risolvere il problema.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">L’email include il modello del telefono, la versione di Android, la tastiera e quanti link ha pulito Bugged. Non include mai un link.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Invia una segnalazione</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Un link non è stato pulito</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Da quale app hai copiato il link e cosa hai toccato?</string>
+
     <string name="fix_title">Mantieni attivo Bugged</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">I telefoni %1$s interrompono le app in esecuzione in background. Finché Bugged è interrotto, i link che copi non vengono puliti.</string>

@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Links die je kopieert worden niet opgeschoond. Open Bugged om dit op te lossen.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Sommige links die je kopieert worden misschien niet opgeschoond</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Waarom</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">Telefoons van %1$s tonen het klembordvoorbeeld van Android niet. Daarmee herkent Bugged een kopie.</string>
+    <string name="gaps_generic">Je telefoon toont het klembordvoorbeeld van Android niet. Daarmee herkent Bugged een kopie.</string>
+    <string name="gaps_still">Bugged schoont nog steeds links op die je kopieert met een kopieerknop of via het deelmenu, en controleert het klembord als je het toetsenbord opent.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Zit er in een link die je plakt nog een tracker? Laat me dan weten uit welke app je hem hebt gekopieerd. Zo kan ik het oplossen.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">De e-mail bevat je telefoonmodel, Android-versie, toetsenbord en hoeveel links Bugged heeft opgeschoond. Er staat nooit een link in.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Melding sturen</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">Een link is niet opgeschoond</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Uit welke app heb je de link gekopieerd en waarop heb je getikt?</string>
+
     <string name="fix_title">Houd Bugged actief</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">Telefoons van %1$s stoppen apps die op de achtergrond draaien. Zolang Bugged gestopt is, worden links die je kopieert niet opgeschoond.</string>

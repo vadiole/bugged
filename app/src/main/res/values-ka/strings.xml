@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">კოპირებული ბმულები არ სუფთავდება. გასასწორებლად გახსენით Bugged.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">ზოგიერთი კოპირებული ბმული შეიძლება არ გასუფთავდეს</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">რატომ</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">%1$s ტელეფონები არ აჩვენებს Android-ის ბუფერის გადახედვის ფანჯარას, რომლითაც Bugged კოპირებას ამოიცნობს.</string>
+    <string name="gaps_generic">თქვენი ტელეფონი არ აჩვენებს Android-ის ბუფერის გადახედვის ფანჯარას, რომლითაც Bugged კოპირებას ამოიცნობს.</string>
+    <string name="gaps_still">Bugged მაინც ასუფთავებს ბმულებს, რომლებსაც კოპირების ღილაკით ან გაზიარების მენიუდან აკოპირებთ, და ამოწმებს ბუფერს, როცა კლავიატურას ხსნით.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">თუ ჩასმულ ბმულს ისევ თვალთვალის ტეგი ახლავს, მომწერეთ, რომელი აპიდან დააკოპირეთ. ეს მის გასწორებაში დამეხმარება.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">წერილი შეიცავს თქვენი ტელეფონის მოდელს, Android-ის ვერსიას, კლავიატურას და იმას, თუ რამდენი ბმული გაასუფთავა Bugged-მა. ბმულს ის არასდროს შეიცავს.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">შეტყობინების გაგზავნა</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">ბმული არ გასუფთავდა</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">რომელი აპიდან დააკოპირეთ ბმული და რას შეეხეთ?</string>
+
     <string name="fix_title">Bugged-ის მუშაობის შენარჩუნება</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">%1$s ტელეფონები აჩერებს ფონურ რეჟიმში მომუშავე აპებს. სანამ Bugged შეჩერებულია, კოპირებული ბმულები არ სუფთავდება.</string>

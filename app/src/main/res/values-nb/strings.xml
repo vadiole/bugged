@@ -88,6 +88,25 @@
     <!-- Short message after a link was opened while Bugged is stopped. Android shows the app icon next to it. Two lines at most. -->
     <string name="copy_stopped_toast">Lenker du kopierer, blir ikke renset. Åpne Bugged for å løse det.</string>
 
+    <!-- On the "Links you copy" card and as the title of the sheet it opens. Shown on phones where Bugged can't notice every copy. -->
+    <string name="gaps_title">Noen lenker du kopierer, blir kanskje ikke renset</string>
+    <!-- Button next to "Some links you copy may not be cleaned". Opens the explanation. -->
+    <string name="gaps_why">Hvorfor</string>
+    <!-- %1$s is a phone brand, like Xiaomi or POCO. Keep the brand uninflected if the language allows it. "Clipboard preview" is the small panel Android shows in a corner after a copy. -->
+    <string name="gaps_vendor">Telefoner fra %1$s viser ikke Androids forhåndsvisning av utklippstavlen, som Bugged bruker for å oppdage at du kopierer.</string>
+    <string name="gaps_generic">Telefonen din viser ikke Androids forhåndsvisning av utklippstavlen, som Bugged bruker for å oppdage at du kopierer.</string>
+    <string name="gaps_still">Bugged renser fortsatt lenker du kopierer med en Kopier-knapp eller fra delingsmenyen, og sjekker utklippstavlen når du åpner tastaturet.</string>
+    <!-- Written by the developer, who reads the reports. -->
+    <string name="gaps_tell">Hvis en lenke du limer inn, fortsatt har en sporingskode, kan du fortelle meg hvilken app du kopierte den fra. Det hjelper meg å løse det.</string>
+    <!-- Small note above the "Send a report" button. -->
+    <string name="gaps_note">E-posten inneholder telefonmodell, Android-versjon, tastatur og hvor mange lenker Bugged har renset. Den inneholder aldri en lenke.</string>
+    <!-- Button. Opens the email app with a prefilled message to the developer. -->
+    <string name="gaps_action">Send en rapport</string>
+    <!-- Subject of the prefilled email. -->
+    <string name="gaps_subject">En lenke ble ikke renset</string>
+    <!-- Last line of the prefilled email, a question the person answers below it. -->
+    <string name="gaps_question">Hvilken app kopierte du lenken fra, og hva trykket du på?</string>
+
     <string name="fix_title">Hold Bugged i gang</string>
     <!-- %1$s is a phone brand, like Xiaomi or Samsung. Keep the brand uninflected if the language allows it. -->
     <string name="fix_vendor">Telefoner fra %1$s stopper apper som kjører i bakgrunnen. Mens Bugged er stoppet, renses ikke lenker du kopierer.</string>
