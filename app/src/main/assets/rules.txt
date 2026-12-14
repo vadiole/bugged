@@ -1253,6 +1253,7 @@ musescore.com feature
 music.amazon.co.jp ref
 music.apple.* app
 music.apple.com itscg itsct
+music.youtube.com @/browse/ ! @/channel/ ! @/playlist? ! -list @/watch? ! -index -list -t -v
 muskelmacher-shop.de sv1
 mvideo.ru _requestid reff
 my-best.com utm_y_top
@@ -1384,7 +1385,7 @@ online4baby.com ^siteid
 onlinepngtools.com from
 only.com rm
 onlyandsons.com rm
-open.spotify.com $3p pi referral si sp_cid uid ~(?i)^.*advertising_partner_name=.*$
+open.spotify.com $3p pi referral si sp_cid uid ~(?i)^.*advertising_partner_name=.*$ @~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/ ! -go -highlight -nd -pt -t -uri
 openspeedtest.com ref
 opentable.ca ot_marketing
 opentable.com avt corrid

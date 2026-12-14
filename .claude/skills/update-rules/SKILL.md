@@ -47,6 +47,7 @@ Adblock syntax, one rule per line: `||host^$removeparam=name`, `||site.*^$remove
 - An own strip rule needs a confirmed tracking or share meaning on that site and a case. Drop it once a list covers the same parameter on the same host.
 - Vendor docs justify a click ID the lists don't carry yet: Simo Ahava's click identifier table (`https://www.simoahava.com/analytics/common-mistakes-click-identifiers/`) and each ad platform's conversion API docs.
 - **Rotating share tag**: `||instagram.com^$removeparam=:tag4` strips any parameter whose name is four letters and whose value is 14 to 20 base64 characters that decode to printable ASCII, plus optional `=` padding (`cTQ2bXJja2o2OGpd` is `q46mrckj68j]`). Instagram is the only such site (https://github.com/AdguardTeam/AdguardFilters/issues/244642); its real four-letter parameters (`next`, `type`, `code`, `page`) have unchanged cases.
+- **Strict site**: `||host/path$removeparam=~name` strips every parameter on those links except the named ones, one line per kept name; a bare `$removeparam` keeps none. Only for links whose content is in the path or in a few known parameters, where a new parameter is far more likely a tracker than a feature: Spotify content links and YouTube Music `/watch`, `/playlist`, `/channel/` and `/browse/`. Scope it to those paths, never the whole host, and give every kept name a case and every other page of the site a case that stays unchanged.
 
 ## rules.txt format
 

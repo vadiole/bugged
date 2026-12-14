@@ -336,6 +336,13 @@ https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?si=Kp3Lm9QrStUvWxYz&start=42 
 https://youtu.be/dQw4w9WgXcQ?feature=shared&t=95 https://youtu.be/dQw4w9WgXcQ?t=95
 https://music.youtube.com/playlist?list=OLAK5uy_nMr9h2VlS-2PULNz3M3XVXQj_P3C2bqaY&si=Wq8Zr1Tn5Yb2Kd7H https://music.youtube.com/playlist?list=OLAK5uy_nMr9h2VlS-2PULNz3M3XVXQj_P3C2bqaY
 https://music.youtube.com/watch?v=lYBUbBu4W08&list=RDAMVMlYBUbBu4W08&feature=share https://music.youtube.com/watch?v=lYBUbBu4W08&list=RDAMVMlYBUbBu4W08
+https://music.youtube.com/watch?v=lYBUbBu4W08&drli=1 https://music.youtube.com/watch?v=lYBUbBu4W08
+https://music.youtube.com/watch?v=lYBUbBu4W08&drli=1&t=42 https://music.youtube.com/watch?v=lYBUbBu4W08&t=42
+https://music.youtube.com/watch?v=lYBUbBu4W08&list=RDAMVMlYBUbBu4W08&index=3&madeup=1 https://music.youtube.com/watch?v=lYBUbBu4W08&list=RDAMVMlYBUbBu4W08&index=3
+https://music.youtube.com/playlist?list=OLAK5uy_nMr9h2VlS-2PULNz3M3XVXQj_P3C2bqaY&madeup=1 https://music.youtube.com/playlist?list=OLAK5uy_nMr9h2VlS-2PULNz3M3XVXQj_P3C2bqaY
+https://music.youtube.com/channel/UCmMUZbaYdNH0bEd1PAlAqsA?madeup=1 https://music.youtube.com/channel/UCmMUZbaYdNH0bEd1PAlAqsA
+https://music.youtube.com/browse/MPREb_4pL8gzRtw1p?madeup=1 https://music.youtube.com/browse/MPREb_4pL8gzRtw1p
+https://music.youtube.com/search?q=godspeed&madeup=1 https://music.youtube.com/search?q=godspeed&madeup=1
 https://www.instagram.com/natgeo?igsh=MWx2eGd5dTJ3N2o2Mg== https://www.instagram.com/natgeo
 https://www.tiktok.com/@khaby.lame/video/7311234567890123456?is_from_webapp=1&sender_device=pc&web_id=7312345678901234567 https://www.tiktok.com/@khaby.lame/video/7311234567890123456
 https://m.tiktok.com/v/7234567890123456789.html?_d=secCgYIASAHKAESPgo8&checksum=8d1f2e3a4b5c6d7e&language=en&preview_pb=0&sec_user_id=MS4wLjABAAAAv7iSuuXDJGDvJkmH&share_app_id=1233&share_item_id=7234567890123456789&share_link_id=0F1E2D3C-4B5A-6978-8796-A5B4C3D2E1F0&source=h5_m&timestamp=1700000000&u_code=dabc12ef34&user_id=6812345678901234567&utm_campaign=client_share&utm_medium=android&utm_source=copy&tt_from=copy https://m.tiktok.com/v/7234567890123456789.html?language=en
@@ -394,6 +401,13 @@ https://www.quora.com/GitHub/How-does-GitHub-handle-tasks-that-nobody-volunteers
 https://www.msn.com/en-us/news/us/they-had-covid-19-once-then-they-got-it-again/ar-AAT65AV?ocid=uxbndlbing https://www.msn.com/en-us/news/us/they-had-covid-19-once-then-they-got-it-again/ar-AAT65AV
 https://hubhack.eventbrite.com/?aff=hackernews https://hubhack.eventbrite.com/
 https://open.spotify.com/episode/45lhw2Adbrsw0xSCOgIeg3?si=rUWT3-5oQuuR3TWjlWpgoQ&utm_source=copy-link https://open.spotify.com/episode/45lhw2Adbrsw0xSCOgIeg3
+https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?sci=spotify%3Acard-config%3A1a2B3c4D5e6F7g8H9i0JkL https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT
+https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?sci=spotify%3Acard-config%3A1a2B3c4D5e6F7g8H9i0JkL&t=42 https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?t=42
+https://open.spotify.com/intl-de/track/4cOdK2wGLETKBW3PvgPWqT?madeup=1 https://open.spotify.com/intl-de/track/4cOdK2wGLETKBW3PvgPWqT
+https://open.spotify.com/album/1A2GTWGtFfWp7KSQTwWOyo?highlight=spotify%3Atrack%3A4cOdK2wGLETKBW3PvgPWqT&madeup=1 https://open.spotify.com/album/1A2GTWGtFfWp7KSQTwWOyo?highlight=spotify%3Atrack%3A4cOdK2wGLETKBW3PvgPWqT
+https://open.spotify.com/album/6Mf15O3wMv52ySP3aSTre1?uri=spotify%3Atrack%3A3HoSi38l1e6E1K1lHWUCeV&madeup=1 https://open.spotify.com/album/6Mf15O3wMv52ySP3aSTre1?uri=spotify%3Atrack%3A3HoSi38l1e6E1K1lHWUCeV
+https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?theme=0 https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?theme=0
+https://open.spotify.com/search/godspeed?madeup=1 https://open.spotify.com/search/godspeed?madeup=1
 https://www.ebay.com/itm/266969891671?mkcid=16&mkevt=1&mkrid=711-127632-2357-0&ssspo=W75yzYUGS_6&sssrc=4429486&ssuid=5b35ROjpRdO&var=566012345678&widget_ver=artemis&media=COPY https://www.ebay.com/itm/266969891671?var=566012345678
 https://www.xiaohongshu.com/discovery/item/66a1b2c3000000001d01a2b3?app_platform=android&ignoreEngage=true&app_version=8.47.0&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBq1w2e3r4t5y6u7i8o9p0AbCdEfGhIjKl&author_share=1&xhsshare=CopyLink&shareRedId=ODk3NjU0MzI1NDY3&apptime=1720000000&share_id=0a1b2c3d4e5f46a7b8c9d0e1f2a3b4c5 https://www.xiaohongshu.com/discovery/item/66a1b2c3000000001d01a2b3?xsec_source=app_share&type=normal&xsec_token=CBq1w2e3r4t5y6u7i8o9p0AbCdEfGhIjKl
 https://shopee.co.id/Kemeja-Pria-Lengan-Panjang-i.123456789.23456789012?sp_atk=3f8b2c1d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&xptdk=3f8b2c1d-4e5f-4a6b-8c7d-9e0f1a2b3c4d https://shopee.co.id/Kemeja-Pria-Lengan-Panjang-i.123456789.23456789012
