@@ -6730,6 +6730,15 @@ music.amazon.co.jp		ref	adguard-specific
 music.apple.*		app	dandelion
 music.apple.com		itscg	adguard-specific dandelion
 music.apple.com		itsct	adguard-specific dandelion
+music.youtube.com	/browse/	!	own
+music.youtube.com	/channel/	!	own
+music.youtube.com	/playlist?	!	own
+music.youtube.com	/playlist?	-list	own
+music.youtube.com	/watch?	!	own
+music.youtube.com	/watch?	-index	own
+music.youtube.com	/watch?	-list	own
+music.youtube.com	/watch?	-t	own
+music.youtube.com	/watch?	-v	own
 muskelmacher-shop.de		sv1	adguard-specific
 muskelmacher-shop.de		sv_campaign_id	adguard-specific
 mvideo.ru		_requestid	adguard-specific
@@ -7122,6 +7131,13 @@ open.spotify.com		si	adguard-specific brave-clean dandelion ublock-privacy
 open.spotify.com		sp_cid	adguard-specific
 open.spotify.com		uid	dandelion
 open.spotify.com		~(?i)^.*advertising_partner_name=.*$	dandelion
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	!	own
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	-go	own
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	-highlight	own
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	-nd	own
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	-pt	own
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	-t	own
+open.spotify.com	~(?i)^https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:track|album|playlist|episode|show|artist)\/	-uri	own
 openspeedtest.com		ref	dandelion
 opentable.ca		ot_marketing	dandelion
 opentable.com		avt	dandelion
