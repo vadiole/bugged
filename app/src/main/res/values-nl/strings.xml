@@ -169,7 +169,6 @@
     <string name="about_footer">Versie %1$s (%2$d) · Gemaakt door %3$s</string>
     <string name="about_rate">Beoordelen op Google Play</string>
     <string name="about_feedback">Feedback sturen</string>
-    <string name="about_feedback_note">Meld een bug of stel een functie voor. Ik lees elke e-mail.</string>
     <string name="about_feedback_subject">Feedback en ideeën</string>
     <string name="privacy_policy">Privacybeleid</string>
 

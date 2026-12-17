@@ -205,7 +205,6 @@
     <string name="about_handle" translatable="false">\@vadiole</string>
     <string name="about_rate">Rate on Google Play</string>
     <string name="about_feedback">Send feedback</string>
-    <string name="about_feedback_note">Report a bug or suggest a feature. I read every email.</string>
     <string name="about_feedback_subject">Feedback and ideas</string>
     <string name="privacy_policy">Privacy policy</string>
 

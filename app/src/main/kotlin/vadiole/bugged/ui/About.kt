@@ -38,10 +38,6 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
         links.row(R.string.about_rate, ListRow.End.External) { host.visit(PLAY_URL) }
         links.row(R.string.about_feedback, ListRow.End.External) { context.email(R.string.about_feedback_subject, context.deviceInfo()) }
         column.addView(links, linear(start = dp(16), end = dp(16)))
-        column.addView(
-            text(context, Type.bodySmall, colors.onSurfaceVariant, R.string.about_feedback_note),
-            linear(start = dp(32), end = dp(32), top = dp(8)),
-        )
         column.addView(View(context), linear(height = 0, weight = 1f))
         val footer = text(context, Type.bodyMedium, colors.onSurfaceVariant).apply {
             gravity = Gravity.CENTER

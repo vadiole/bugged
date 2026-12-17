@@ -169,7 +169,6 @@
     <string name="about_footer">Sürüm %1$s (%2$d) · %3$s yaptı</string>
     <string name="about_rate">Google Play’de puan ver</string>
     <string name="about_feedback">Geri bildirim gönder</string>
-    <string name="about_feedback_note">Hata bildirin veya yeni bir özellik önerin. Her e-postayı okuyorum.</string>
     <string name="about_feedback_subject">Geri bildirim ve fikirler</string>
     <string name="privacy_policy">Gizlilik politikası</string>
 

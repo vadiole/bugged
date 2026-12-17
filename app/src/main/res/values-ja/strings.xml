@@ -168,7 +168,6 @@
     <string name="about_footer">バージョン %1$s (%2$d) · 制作 %3$s</string>
     <string name="about_rate">Google Play で評価</string>
     <string name="about_feedback">フィードバックを送信</string>
-    <string name="about_feedback_note">不具合の報告や機能の提案をお寄せください。メールはすべて読んでいます。</string>
     <string name="about_feedback_subject">フィードバック・アイデア</string>
     <string name="privacy_policy">プライバシーポリシー</string>
 

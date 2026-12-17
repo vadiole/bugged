@@ -169,7 +169,6 @@
     <string name="about_footer">Version %1$s (%2$d) · Lavet af %3$s</string>
     <string name="about_rate">Bedøm på Google Play</string>
     <string name="about_feedback">Send feedback</string>
-    <string name="about_feedback_note">Rapportér en fejl, eller foreslå en funktion. Jeg læser hver eneste e-mail.</string>
     <string name="about_feedback_subject">Feedback og idéer</string>
     <string name="privacy_policy">Privatlivspolitik</string>
 

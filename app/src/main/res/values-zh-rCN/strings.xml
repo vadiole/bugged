@@ -168,7 +168,6 @@
     <string name="about_footer">版本 %1$s (%2$d) · 由 %3$s 制作</string>
     <string name="about_rate">在 Google Play 上评分</string>
     <string name="about_feedback">发送反馈</string>
-    <string name="about_feedback_note">报告问题或提出功能建议。每封邮件我都会看。</string>
     <string name="about_feedback_subject">反馈与建议</string>
     <string name="privacy_policy">隐私政策</string>
 

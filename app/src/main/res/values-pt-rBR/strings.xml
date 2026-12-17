@@ -137,7 +137,6 @@
     <string name="about">Sobre</string>
     <string name="about_footer">Versão %1$s (%2$d) · Feito por %3$s</string>
     <string name="about_feedback">Enviar feedback</string>
-    <string name="about_feedback_note">Relate um bug ou sugira um recurso. Eu leio todos os e-mails.</string>
     <string name="about_feedback_subject">Feedback e ideias</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
