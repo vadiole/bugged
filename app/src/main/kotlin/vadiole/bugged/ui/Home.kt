@@ -27,6 +27,7 @@ import vadiole.bugged.ui.common.Screen
 import vadiole.bugged.ui.common.Scroller
 import vadiole.bugged.ui.common.Split
 import vadiole.bugged.ui.common.TopBar
+import vadiole.bugged.ui.common.TouchArea
 import vadiole.bugged.ui.common.Type
 import vadiole.bugged.ui.common.actionRow
 import vadiole.bugged.ui.common.browserMenu
@@ -238,6 +239,9 @@ class FeatureCard(
         }
         addView(View(context), linear(height = 0, weight = 1f))
         addView(Split(context, state, buttons, dp(8)), linear(top = dp(12)))
+        val area = TouchArea(this)
+        area.add(on, dp(20), dp(16), dp(20), dp(16))
+        area.add(off, dp(20), dp(16), dp(20), dp(16))
     }
 
     fun corners(topLeft: Float, topRight: Float, bottomRight: Float, bottomLeft: Float) = shape.corners(topLeft, topRight, bottomRight, bottomLeft)
