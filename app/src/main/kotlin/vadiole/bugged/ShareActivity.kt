@@ -52,7 +52,10 @@ class ShareActivity : Activity() {
         if (text != null) {
             val result = cleaner.cleanLinks(text)
             links = result.links
-            if (result.text != text) send.putExtra(Intent.EXTRA_TEXT, result.text)
+            if (result.text != text) {
+                send.putExtra(Intent.EXTRA_TEXT, result.text)
+                App.instance.cleaned(text, result.text)
+            }
         }
         val html = send.getStringExtra(Intent.EXTRA_HTML_TEXT)
         if (html != null) {

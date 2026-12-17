@@ -19,6 +19,7 @@ import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -94,6 +95,11 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
         field.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         field.isFocusableInTouchMode = true
         field.showSoftInputOnFocus = false
+        field.imeOptions = EditorInfo.IME_ACTION_DONE
+        field.setOnEditorActionListener { _, _, _ ->
+            submit()
+            true
+        }
         val cursor = GradientDrawable()
         cursor.setColor(colors.primary)
         cursor.setSize(dp(2), 0)
@@ -102,11 +108,11 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
         field.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
 
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-
-            override fun afterTextChanged(s: Editable) {
-                if (s.isNotEmpty()) post { submit() }
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (count > 1) post { submit() }
             }
+
+            override fun afterTextChanged(s: Editable) = Unit
         })
         val lead = FrameLayout(context).apply {
             addView(field, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.CENTER_VERTICAL))
@@ -152,8 +158,8 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
     fun show(pasted: String) {
         val input = pasted.substring(0, pasted.length.coerceAtMost(LIMIT))
         val app = App.instance
-        val dirty = app.lastDirty
-        val shown = if (dirty != null && input == app.lastClean && dirty != input) dirty else input
+        val dirty = app.lastDirty?.trim()
+        val shown = if (dirty != null && input == app.lastClean?.trim() && dirty != input) dirty else input
         cleaned = app.cleaner.cleanText(shown)
         val text = SpannableStringBuilder()
         var head = 0
@@ -163,14 +169,12 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
             text.append(shown, 0, target.start)
             mark(text, 0, text.length)
             head = text.length
-            text.append(decoded)
-            marks(text, head, decoded, app.cleaner.cleanText(decoded))
+            diff(text, decoded, app.cleaner.cleanText(decoded))
             val tail = text.length
             text.append(shown, target.end, shown.length)
             mark(text, tail, text.length)
         } else {
-            text.append(shown)
-            marks(text, 0, shown, cleaned)
+            diff(text, shown, cleaned)
         }
         val hasLink = shown.indexOf("://") > 0
         message = when {
@@ -187,17 +191,61 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
         link.isLongClickable = hasLink
     }
 
-    private fun marks(text: SpannableStringBuilder, offset: Int, from: String, to: String) {
-        val ranges = removedRanges(from, to)
-        if (ranges == null) {
-            if (from != to) mark(text, offset, offset + from.length)
+    private fun diff(text: SpannableStringBuilder, from: String, to: String) {
+        if (from == to) {
+            text.append(from)
             return
         }
-        var at = 0
-        while (at < ranges.size) {
-            mark(text, offset + ranges[at], offset + ranges[at + 1])
-            at += 2
+        val a = pieces(from)
+        val b = pieces(to)
+        var first = 0
+        while (first < a.size - 1 && first < b.size - 1 && same(from, a[first], a[first + 1], to, b[first], b[first + 1])) first++
+        var lastA = a.size - 1
+        var lastB = b.size - 1
+        while (lastA > first && lastB > first && same(from, a[lastA - 1], a[lastA], to, b[lastB - 1], b[lastB])) {
+            lastA--
+            lastB--
         }
+        text.append(to, 0, b[first])
+        val n = lastA - first
+        val m = lastB - first
+        if (n.toLong() * m > MAX_CELLS) {
+            val start = text.length
+            text.append(from, a[first], a[lastA])
+            mark(text, start, text.length)
+            text.append(to, b[first], b[lastB])
+        } else {
+            val table = Array(n + 1) { IntArray(m + 1) }
+            for (i in n - 1 downTo 0) {
+                for (j in m - 1 downTo 0) {
+                    table[i][j] = if (same(from, a[first + i], a[first + i + 1], to, b[first + j], b[first + j + 1])) {
+                        table[i + 1][j + 1] + 1
+                    } else {
+                        maxOf(table[i + 1][j], table[i][j + 1])
+                    }
+                }
+            }
+            var i = 0
+            var j = 0
+            while (i < n || j < m) {
+                val ai = first + i
+                val bj = first + j
+                if (i < n && j < m && same(from, a[ai], a[ai + 1], to, b[bj], b[bj + 1])) {
+                    text.append(to, b[bj], b[bj + 1])
+                    i++
+                    j++
+                } else if (i < n && (j == m || table[i + 1][j] >= table[i][j + 1])) {
+                    val start = text.length
+                    text.append(from, a[ai], a[ai + 1])
+                    mark(text, start, text.length)
+                    i++
+                } else {
+                    text.append(to, b[bj], b[bj + 1])
+                    j++
+                }
+            }
+        }
+        text.append(to, b[lastB], to.length)
     }
 
     private fun mark(text: SpannableStringBuilder, start: Int, end: Int) {
@@ -308,50 +356,12 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
         return true
     }
 
-    private fun removedRanges(from: String, to: String): IntArray? {
-        if (from == to) return IntArray(0)
-        val a = pieces(from)
-        val b = pieces(to)
-        val n = a.size - 1
-        val m = b.size - 1
-        val table = Array(n + 1) { IntArray(m + 1) }
-        for (i in n - 1 downTo 0) {
-            for (j in m - 1 downTo 0) {
-                table[i][j] = if (same(from, a[i], a[i + 1], to, b[j], b[j + 1])) {
-                    table[i + 1][j + 1] + 1
-                } else {
-                    maxOf(table[i + 1][j], table[i][j + 1])
-                }
-            }
-        }
-        if (table[0][0] == 0) return null
-        val ranges = ArrayList<Int>()
-        var i = 0
-        var j = 0
-        while (i < n) {
-            if (j < m && same(from, a[i], a[i + 1], to, b[j], b[j + 1])) {
-                i++
-                j++
-            } else if (j < m && table[i][j + 1] >= table[i + 1][j]) {
-                j++
-            } else {
-                if (ranges.isNotEmpty() && ranges[ranges.size - 1] == a[i]) ranges[ranges.size - 1] = a[i + 1] else {
-                    ranges.add(a[i])
-                    ranges.add(a[i + 1])
-                }
-                i++
-            }
-        }
-        val result = IntArray(ranges.size)
-        for (index in result.indices) result[index] = ranges[index]
-        return result
-    }
-
     private companion object {
         const val LIMIT = 2000
         const val SPLIT = "/?&#;"
         const val QUERY = "?&"
         const val COPIED = 1500L
+        const val MAX_CELLS = 40_000L
         const val DIM = 0x99000000.toInt()
     }
 }

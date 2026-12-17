@@ -106,7 +106,7 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
             column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(24)))
             column.addView(open, linear(start = dp(16), end = dp(16), top = dp(GAP)))
         }
-        column.addView(reveal, linear(start = dp(16), end = dp(16)))
+        column.addView(reveal, linear(start = dp(16), end = dp(16), bottom = dp(16)))
         refresh()
         shape(joined)
     }
