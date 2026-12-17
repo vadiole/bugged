@@ -166,16 +166,11 @@
     <string name="fix_lock_arrow">Στις πρόσφατες εφαρμογές, πατήστε το βέλος δίπλα στο Bugged και μετά <b>Κλείδωμα</b></string>
 
     <string name="about">Σχετικά</string>
-    <string name="about_version">Έκδοση εφαρμογής</string>
+    <string name="about_footer">Έκδοση %1$s (%2$d) · Από τον %3$s</string>
     <string name="about_rate">Βαθμολογήστε στο Google Play</string>
     <string name="about_feedback">Σχόλια και ιδέες</string>
     <string name="about_feedback_note">Αναφέρετε ένα σφάλμα ή προτείνετε μια λειτουργία. Διαβάζω κάθε email.</string>
     <string name="about_feedback_subject">Σχόλια και ιδέες</string>
-    <string name="about_author">Σχεδίαση και ανάπτυξη: @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Αντιγραφή πληροφοριών εφαρμογής και συσκευής</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Αντιγράφηκε</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

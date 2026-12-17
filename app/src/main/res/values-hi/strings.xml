@@ -166,16 +166,11 @@
     <string name="fix_lock_arrow">हाल ही के ऐप्लिकेशन में, Bugged के बगल में तीर पर टैप करें, फिर <b>लॉक</b> पर टैप करें</string>
 
     <string name="about">ऐप के बारे में</string>
-    <string name="about_version">ऐप वर्शन</string>
+    <string name="about_footer">संस्करण %1$s (%2$d) · %3$s ने बनाया</string>
     <string name="about_rate">Google Play पर रेटिंग दें</string>
     <string name="about_feedback">फ़ीडबैक और सुझाव</string>
     <string name="about_feedback_note">बग की रिपोर्ट करें या कोई नया फ़ीचर सुझाएँ। मैं हर ईमेल पढ़ता हूँ।</string>
     <string name="about_feedback_subject">फ़ीडबैक और सुझाव</string>
-    <string name="about_author">डिज़ाइन और डेवलपमेंट: @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">ऐप और डिवाइस की जानकारी कॉपी करें</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">कॉपी हो गया</string>
     <string name="privacy_policy">निजता नीति</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

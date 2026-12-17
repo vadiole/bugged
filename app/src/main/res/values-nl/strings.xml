@@ -166,16 +166,11 @@
     <string name="fix_lock_arrow">Tik in recente apps op de pijl naast Bugged en dan op <b>Vergrendelen</b></string>
 
     <string name="about">Over</string>
-    <string name="about_version">App-versie</string>
+    <string name="about_footer">Versie %1$s (%2$d) · Gemaakt door %3$s</string>
     <string name="about_rate">Beoordelen op Google Play</string>
     <string name="about_feedback">Feedback en ideeën</string>
     <string name="about_feedback_note">Meld een bug of stel een functie voor. Ik lees elke e-mail.</string>
     <string name="about_feedback_subject">Feedback en ideeën</string>
-    <string name="about_author">Ontworpen en ontwikkeld door @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">App- en apparaatinformatie kopiëren</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Gekopieerd</string>
     <string name="privacy_policy">Privacybeleid</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

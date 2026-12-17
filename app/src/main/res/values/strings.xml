@@ -200,16 +200,13 @@
     <string name="fix_lock_arrow">In recent apps, tap the arrow next to Bugged, then <b>Lock</b></string>
 
     <string name="about">About</string>
-    <string name="about_version">App version</string>
+    <!-- %1$s is the version name, %2$d the version code, %3$s the author handle, shown as a link. -->
+    <string name="about_footer">Version %1$s (%2$d) · Made by %3$s</string>
+    <string name="about_handle" translatable="false">\@vadiole</string>
     <string name="about_rate">Rate on Google Play</string>
     <string name="about_feedback">Feedback &amp; ideas</string>
     <string name="about_feedback_note">Report a bug or suggest a feature. I read every email.</string>
     <string name="about_feedback_subject">Feedback and ideas</string>
-    <string name="about_author">Designed and developed by @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Copy app and device info</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Copied</string>
     <string name="privacy_policy">Privacy policy</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

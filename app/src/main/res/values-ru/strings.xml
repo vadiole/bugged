@@ -169,16 +169,11 @@
     <string name="fix_lock_arrow">На экране недавних приложений нажмите на стрелку рядом с Bugged, затем <b>Блокировать</b></string>
 
     <string name="about">О приложении</string>
-    <string name="about_version">Версия приложения</string>
+    <string name="about_footer">Версия %1$s (%2$d) · Сделал %3$s</string>
     <string name="about_rate">Оценить в Google Play</string>
     <string name="about_feedback">Отзывы и идеи</string>
     <string name="about_feedback_note">Сообщите об ошибке или предложите новую функцию. Я читаю каждое письмо.</string>
     <string name="about_feedback_subject">Отзывы и идеи</string>
-    <string name="about_author">Задизайнил и разработал @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Скопировать данные о приложении и устройстве</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Скопировано</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
