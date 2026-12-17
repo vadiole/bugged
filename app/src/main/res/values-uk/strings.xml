@@ -170,7 +170,7 @@
     <string name="about">Про додаток</string>
     <string name="about_footer">Версія %1$s (%2$d) · Зробив %3$s</string>
     <string name="about_rate">Оцінити в Google Play</string>
-    <string name="about_feedback">Відгуки та ідеї</string>
+    <string name="about_feedback">Надіслати відгук</string>
     <string name="about_feedback_note">Повідомте про помилку або запропонуйте нову функцію. Я читаю кожен лист.</string>
     <string name="about_feedback_subject">Відгуки та ідеї</string>
     <string name="privacy_policy">Політика конфіденційності</string>

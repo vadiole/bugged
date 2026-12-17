@@ -12,6 +12,7 @@ import vadiole.bugged.ui.common.Column
 import vadiole.bugged.ui.common.Host
 import vadiole.bugged.ui.common.IconButton
 import vadiole.bugged.ui.common.ListGroup
+import vadiole.bugged.ui.common.ListRow
 import vadiole.bugged.ui.common.Screen
 import vadiole.bugged.ui.common.Scroller
 import vadiole.bugged.ui.common.TopBar
@@ -32,13 +33,11 @@ class AboutScreen(context: Context, private val host: Host) : Screen(context, ho
         val bar = TopBar(context, colors, R.string.about, navigation = back)
         val column = Column(context)
         column.addView(AppIcon(context), linear(dp(96), dp(96), gravity = Gravity.CENTER_HORIZONTAL, top = dp(8), bottom = dp(28)))
-        val app = ListGroup(context, colors)
-        app.row(R.string.privacy_policy) { host.visit(PRIVACY_URL) }
-        column.addView(app, linear(start = dp(16), end = dp(16)))
-        val contact = ListGroup(context, colors)
-        contact.row(R.string.about_rate) { host.visit(PLAY_URL) }
-        contact.row(R.string.about_feedback) { context.email(R.string.about_feedback_subject, context.deviceInfo()) }
-        column.addView(contact, linear(start = dp(16), end = dp(16), top = dp(16)))
+        val links = ListGroup(context, colors)
+        links.row(R.string.privacy_policy, ListRow.End.External) { host.visit(PRIVACY_URL) }
+        links.row(R.string.about_rate, ListRow.End.External) { host.visit(PLAY_URL) }
+        links.row(R.string.about_feedback, ListRow.End.External) { context.email(R.string.about_feedback_subject, context.deviceInfo()) }
+        column.addView(links, linear(start = dp(16), end = dp(16)))
         column.addView(
             text(context, Type.bodySmall, colors.onSurfaceVariant, R.string.about_feedback_note),
             linear(start = dp(32), end = dp(32), top = dp(8)),

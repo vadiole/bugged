@@ -168,7 +168,7 @@
     <string name="about">Om</string>
     <string name="about_footer">Version %1$s (%2$d) · Gjord av %3$s</string>
     <string name="about_rate">Betygsätt på Google Play</string>
-    <string name="about_feedback">Feedback och idéer</string>
+    <string name="about_feedback">Skicka feedback</string>
     <string name="about_feedback_note">Rapportera en bugg eller föreslå en funktion. Jag läser varje mejl.</string>
     <string name="about_feedback_subject">Feedback och idéer</string>
     <string name="privacy_policy">Integritetspolicy</string>

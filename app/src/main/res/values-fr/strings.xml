@@ -169,7 +169,7 @@
     <string name="about">À propos</string>
     <string name="about_footer">Version %1$s (%2$d) · Créé par %3$s</string>
     <string name="about_rate">Noter sur Google Play</string>
-    <string name="about_feedback">Commentaires et idées</string>
+    <string name="about_feedback">Envoyer des commentaires</string>
     <string name="about_feedback_note">Signalez un problème ou proposez une fonctionnalité. Je lis tous les e-mails.</string>
     <string name="about_feedback_subject">Commentaires et idées</string>
     <string name="privacy_policy">Politique de confidentialité</string>
