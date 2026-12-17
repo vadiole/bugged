@@ -183,4 +183,12 @@
     <string name="service_description">जब आप कोई लिंक कॉपी करते हैं, तो यह उसे पहचानकर उसके ट्रैकर हटा देता है। कॉपी पहचानने के लिए यह उन कॉपी बटन को देखता है जिन पर आप टैप करते हैं, और क्लिपबोर्ड की झलक को। Bugged जो कुछ भी देखता है, उसमें से कुछ नहीं रखता और उसके पास इंटरनेट ऐक्सेस नहीं है।</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">साफ़ लिंक</string>
+    <string name="try_hint">जाँचने के लिए लिंक पेस्ट करें</string>
+    <string name="try_paste">पेस्ट करें</string>
+    <string name="try_clear">हटाएँ</string>
+    <string name="try_copy">साफ़ लिंक कॉपी करें</string>
+    <string name="try_copied">कॉपी हो गया</string>
+    <string name="try_nothing">पेस्ट करने के लिए कुछ नहीं है</string>
+    <string name="try_no_link">कोई लिंक नहीं मिला</string>
+    <string name="try_clean">कोई ट्रैकर नहीं मिला</string>
 </resources>

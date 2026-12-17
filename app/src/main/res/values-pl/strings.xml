@@ -185,4 +185,12 @@
     <string name="service_description">Wykrywa skopiowanie linku i usuwa z niego znaczniki śledzące. Aby to wykryć, sprawdza przyciski „Kopiuj”, których dotykasz, i podgląd schowka. Bugged nie zachowuje niczego, co widzi, i nie ma dostępu do internetu.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Oczyszczony link</string>
+    <string name="try_hint">Wklej link, aby przetestować</string>
+    <string name="try_paste">Wklej</string>
+    <string name="try_clear">Usuń</string>
+    <string name="try_copy">Kopiuj oczyszczony link</string>
+    <string name="try_copied">Skopiowano</string>
+    <string name="try_nothing">Nic do wklejenia</string>
+    <string name="try_no_link">Nie znaleziono linku</string>
+    <string name="try_clean">Nie znaleziono znaczników śledzących</string>
 </resources>

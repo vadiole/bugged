@@ -49,9 +49,25 @@ class RoundDrawable(color: Int = Color.WHITE, radius: Float = 0f, private val sm
     var radius: Float
         get() = top
         set(value) {
+            corners = null
             top = value
             bottom = value
         }
+
+    private var corners: FloatArray? = null
+
+    fun corners(topLeft: Float, topRight: Float, bottomRight: Float, bottomLeft: Float) {
+        val current = corners
+        if (current != null && current[0] == topLeft && current[1] == topRight && current[2] == bottomRight && current[3] == bottomLeft) return
+        val four = current ?: FloatArray(4).also { corners = it }
+        four[0] = topLeft
+        four[1] = topRight
+        four[2] = bottomRight
+        four[3] = bottomLeft
+        top = maxOf(topLeft, topRight)
+        bottom = maxOf(bottomLeft, bottomRight)
+        invalidateSelf()
+    }
 
     var insetX = 0
     var insetY = 0
@@ -68,7 +84,8 @@ class RoundDrawable(color: Int = Color.WHITE, radius: Float = 0f, private val sm
 
     private fun squircle(): Path {
         path.rewind()
-        path.addSquircle(rect, top, bottom)
+        val four = corners
+        if (four != null) path.addSquircle(rect, four[0], four[1], four[2], four[3]) else path.addSquircle(rect, top, bottom)
         return path
     }
 
@@ -78,6 +95,18 @@ class RoundDrawable(color: Int = Color.WHITE, radius: Float = 0f, private val sm
             return
         }
         val limit = min(rect.width(), rect.height()) / 2f
+        val four = corners
+        if (four != null) {
+            for (corner in 0 until 4) {
+                val r = min(four[corner], limit)
+                radii[corner * 2] = r
+                radii[corner * 2 + 1] = r
+            }
+            path.rewind()
+            path.addRoundRect(rect, radii, Path.Direction.CW)
+            canvas.drawPath(path, paint)
+            return
+        }
         val t = min(top, limit)
         val b = min(bottom, limit)
         if (t == b) {
@@ -97,7 +126,9 @@ class RoundDrawable(color: Int = Color.WHITE, radius: Float = 0f, private val sm
             return
         }
         val limit = min(rect.width(), rect.height()) / 2f
-        outline.setRoundRect(rect.left.toInt(), rect.top.toInt(), rect.right.toInt(), rect.bottom.toInt(), min(min(top, bottom), limit))
+        val four = corners
+        val smallest = if (four != null) min(min(four[0], four[1]), min(four[2], four[3])) else min(top, bottom)
+        outline.setRoundRect(rect.left.toInt(), rect.top.toInt(), rect.right.toInt(), rect.bottom.toInt(), min(smallest, limit))
     }
 
     override fun setAlpha(alpha: Int) = Unit

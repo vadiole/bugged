@@ -182,4 +182,12 @@
     <string name="service_description">在你复制链接时察觉并移除其中的跟踪标记。为了察觉复制操作，它会留意你点按的“复制”按钮和剪贴板预览。Bugged 不会保留看到的任何内容，也无法联网。</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">清理后的链接</string>
+    <string name="try_hint">粘贴链接进行测试</string>
+    <string name="try_paste">粘贴</string>
+    <string name="try_clear">清除</string>
+    <string name="try_copy">复制清理后的链接</string>
+    <string name="try_copied">已复制</string>
+    <string name="try_nothing">没有可粘贴的内容</string>
+    <string name="try_no_link">未找到链接</string>
+    <string name="try_clean">未找到跟踪标记</string>
 </resources>

@@ -183,4 +183,12 @@
     <string name="service_description">Merker når du kopierer en lenke, og fjerner sporingskodene. For å merke at du kopierer, ser den etter Kopier-knapper du trykker på, og forhåndsvisningen av utklippstavlen. Bugged lagrer ingenting den ser, og har ikke internettilgang.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Ren lenke</string>
+    <string name="try_hint">Lim inn en lenke for å teste</string>
+    <string name="try_paste">Lim inn</string>
+    <string name="try_clear">Fjern</string>
+    <string name="try_copy">Kopier ren lenke</string>
+    <string name="try_copied">Kopiert</string>
+    <string name="try_nothing">Ingenting å lime inn</string>
+    <string name="try_no_link">Fant ingen lenke</string>
+    <string name="try_clean">Fant ingen sporingskoder</string>
 </resources>

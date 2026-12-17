@@ -185,4 +185,12 @@
     <string name="service_description">Pozná, když zkopírujete odkaz, a odstraní z něj sledovací značky. Kopírování pozná podle tlačítek Kopírovat, na která klepnete, a podle náhledu schránky. Bugged si nic z toho, co vidí, neukládá a nemá přístup k internetu.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Čistý odkaz</string>
+    <string name="try_hint">Vložte odkaz k vyzkoušení</string>
+    <string name="try_paste">Vložit</string>
+    <string name="try_clear">Vymazat</string>
+    <string name="try_copy">Zkopírovat čistý odkaz</string>
+    <string name="try_copied">Zkopírováno</string>
+    <string name="try_nothing">Není co vložit</string>
+    <string name="try_no_link">Nebyl nalezen žádný odkaz</string>
+    <string name="try_clean">Nebyly nalezeny žádné sledovací značky</string>
 </resources>

@@ -183,4 +183,12 @@
     <string name="service_description">ამჩნევს, როცა ბმულს აკოპირებთ, და მისგან თვალთვალის ტეგებს შლის. კოპირების შესამჩნევად აკვირდება იმ კოპირების ღილაკებს, რომლებსაც შეეხებით, და ბუფერის გადახედვის ფანჯარას. Bugged არაფერს ინახავს იმისგან, რასაც ხედავს, და ინტერნეტზე წვდომა არ აქვს.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">სუფთა ბმული</string>
+    <string name="try_hint">ჩასვით ბმული შესამოწმებლად</string>
+    <string name="try_paste">ჩასმა</string>
+    <string name="try_clear">წაშლა</string>
+    <string name="try_copy">სუფთა ბმულის კოპირება</string>
+    <string name="try_copied">დაკოპირდა</string>
+    <string name="try_nothing">ჩასასმელი არაფერია</string>
+    <string name="try_no_link">ბმული ვერ მოიძებნა</string>
+    <string name="try_clean">თვალთვალის ტეგები ვერ მოიძებნა</string>
 </resources>

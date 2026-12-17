@@ -183,4 +183,12 @@
     <string name="service_description">Erkennt, wenn du einen Link kopierst, und entfernt seine Tracker. Dazu achtet die App auf „Kopieren“-Schaltflächen, auf die du tippst, und auf die Vorschau der Zwischenablage. Bugged speichert nichts von dem, was es sieht, und hat keinen Internetzugriff.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Bereinigter Link</string>
+    <string name="try_hint">Füge einen Link zum Testen ein</string>
+    <string name="try_paste">Einfügen</string>
+    <string name="try_clear">Löschen</string>
+    <string name="try_copy">Bereinigten Link kopieren</string>
+    <string name="try_copied">Kopiert</string>
+    <string name="try_nothing">Nichts zum Einfügen</string>
+    <string name="try_no_link">Kein Link gefunden</string>
+    <string name="try_clean">Keine Tracker gefunden</string>
 </resources>

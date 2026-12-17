@@ -184,4 +184,12 @@
     <string name="service_description">Si accorge quando copi un link e ne rimuove i tracker. Per accorgersi di una copia, osserva i pulsanti Copia che tocchi e l’anteprima degli appunti. Bugged non conserva nulla di ciò che vede e non ha accesso a internet.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Link pulito</string>
+    <string name="try_hint">Incolla un link per provare</string>
+    <string name="try_paste">Incolla</string>
+    <string name="try_clear">Cancella</string>
+    <string name="try_copy">Copia link pulito</string>
+    <string name="try_copied">Copiato</string>
+    <string name="try_nothing">Niente da incollare</string>
+    <string name="try_no_link">Nessun link trovato</string>
+    <string name="try_clean">Nessun tracker trovato</string>
 </resources>

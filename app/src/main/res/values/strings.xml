@@ -217,4 +217,20 @@
     <string name="service_description">Notices when you copy a link and removes its tracking tags. To notice a copy, it looks for Copy buttons you tap and the clipboard preview. Bugged keeps nothing it sees and has no internet access.</string>
     <!-- Label Android may show for the cleaned clipboard content. Also the name of the app's entry in the share sheet, shown under the app name. -->
     <string name="clip_label">Clean link</string>
+    <!-- Hint in the field on the card where you paste a link to see what Bugged removes from it. The card shows on Home when both features are on. -->
+    <string name="try_hint">Paste a link to test</string>
+    <!-- Button on that card that pastes the copied text into the field. -->
+    <string name="try_paste">Paste</string>
+    <!-- Button on that card that removes the pasted link. -->
+    <string name="try_clear">Clear</string>
+    <!-- Screen reader label for tapping the pasted link, which copies it without the removed tracking tags. -->
+    <string name="try_copy">Copy clean link</string>
+    <!-- Shown on that card for a moment after the clean link was copied. -->
+    <string name="try_copied">Copied</string>
+    <!-- Shown in the field when Paste was tapped and the clipboard is empty. -->
+    <string name="try_nothing">Nothing to paste</string>
+    <!-- Shown under the pasted text when it holds no link. -->
+    <string name="try_no_link">No link found</string>
+    <!-- Shown under the pasted link when it has nothing to remove. -->
+    <string name="try_clean">No tracking tags found</string>
 </resources>
