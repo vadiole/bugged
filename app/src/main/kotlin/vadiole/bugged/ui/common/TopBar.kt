@@ -8,19 +8,25 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
 
 // https://m3.material.io/components/app-bars/specs
-class TopBar(context: Context, private val colors: Colors, title: Int, navigation: IconButton? = null, action: IconButton? = null, large: Boolean = false) :
+class TopBar(context: Context, private val colors: Colors, title: Int, navigation: IconButton? = null, action: IconButton? = null) :
     LinearLayout(context) {
     private val fill = ColorDrawable(colors.surface)
     private var lifted = false
     private val lift = Motion.effectsDefault.animator(0.01f) { fill.color = mixColor(colors.surface, colors.surfaceContainer, it) }
     private val heading = text(context, Type.titleLarge.emphasized(), colors.onSurface, title)
-    private var collapsed = !large
-    private val reveal = Motion.effectsDefault.animator(0.01f) { heading.alpha = it }
+    private val caption = text(context, Type.bodyMedium, colors.onSurfaceVariant)
 
     var title: CharSequence
         get() = heading.text
         set(value) {
             heading.text = value
+        }
+
+    var subtitle: CharSequence?
+        get() = caption.text
+        set(value) {
+            caption.text = value
+            caption.visibility = if (value.isNullOrEmpty()) GONE else VISIBLE
         }
 
     init {
@@ -33,35 +39,27 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
-        addView(heading, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation?.filled == false) 0 else dp(16), end = dp(16)))
+        caption.maxLines = 2
+        caption.ellipsize = TextUtils.TruncateAt.END
+        caption.visibility = GONE
+        val titles = LinearLayout(context).apply {
+            orientation = VERTICAL
+            addView(heading, linear())
+            addView(caption, linear())
+        }
+        addView(titles, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation?.filled == false) 0 else dp(16), end = dp(16), top = dp(8), bottom = dp(8)))
         if (action != null) addView(action, linear(WRAP_CONTENT, WRAP_CONTENT, end = dp(4)))
         onSystemBars { bars ->
             setPadding(bars.left, bars.top, bars.right, 0)
             minimumHeight = dp(HEIGHT) + bars.top
         }
         minimumHeight = dp(HEIGHT)
-        fade(false)
-    }
-
-    fun collapse(value: Boolean) {
-        if (collapsed == value) return
-        collapsed = value
-        fade(isLaidOut)
     }
 
     fun lift(value: Boolean) {
         if (lifted == value) return
         lifted = value
         tint(isLaidOut)
-    }
-
-    private fun fade(animate: Boolean) {
-        heading.importantForAccessibility = if (collapsed) IMPORTANT_FOR_ACCESSIBILITY_YES else IMPORTANT_FOR_ACCESSIBILITY_NO
-        val target = if (collapsed) 1f else 0f
-        if (animate) reveal.animateTo(target) else {
-            reveal.snapTo(target)
-            heading.alpha = target
-        }
     }
 
     private fun tint(animate: Boolean) {
@@ -75,7 +73,6 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         tint(false)
-        fade(false)
     }
 
     private companion object {
