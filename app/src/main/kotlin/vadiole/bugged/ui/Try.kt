@@ -306,6 +306,7 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
     private fun tapped() {
         link.performHapticFeedback(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
         context.copy(cleaned)
+        App.instance.cleaned(cleaned, cleaned)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(context, R.string.try_copied, Toast.LENGTH_SHORT).show()
         status.setText(R.string.try_copied)
         status.setCompoundDrawablesRelative(check, null, null, null)
