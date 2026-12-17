@@ -31,9 +31,9 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
 
     init {
         orientation = HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
+        gravity = Gravity.TOP
         background = fill
-        if (navigation != null) addView(navigation, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(if (navigation.filled) 20 else 4)))
+        if (navigation != null) addView(navigation, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(if (navigation.filled) 20 else 4), top = dp(BUTTON_TOP)))
         heading.apply {
             isAccessibilityHeading = true
             maxLines = 1
@@ -47,9 +47,9 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
             addView(heading, linear())
             addView(caption, linear())
         }
-        addView(titles, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation?.filled == false) 0 else dp(16), end = dp(16), top = dp(8), bottom = dp(8)))
+        addView(titles, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation?.filled == false) 0 else dp(16), end = dp(16), top = dp(TITLE_TOP), bottom = dp(8)))
         if (action != null) {
-            addView(action, linear(WRAP_CONTENT, WRAP_CONTENT, end = dp(4)))
+            addView(action, linear(WRAP_CONTENT, WRAP_CONTENT, end = dp(4), top = dp(BUTTON_TOP)))
             TouchArea(this).add(action, dp(12), dp(FILL), dp(4), dp(FILL))
         }
         onSystemBars { bars ->
@@ -80,6 +80,8 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
 
     private companion object {
         const val HEIGHT = 64
+        const val BUTTON_TOP = 8
+        const val TITLE_TOP = 18
         const val FILL = 200
     }
 }
