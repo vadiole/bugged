@@ -167,16 +167,11 @@
     <string name="fix_lock_arrow">En aplicaciones recientes, toca la flecha junto a Bugged y luego <b>Bloquear</b></string>
 
     <string name="about">Acerca de</string>
-    <string name="about_version">Versión de la app</string>
+    <string name="about_footer">Versión %1$s (%2$d) · Hecho por %3$s</string>
     <string name="about_rate">Valorar en Google Play</string>
-    <string name="about_feedback">Comentarios e ideas</string>
+    <string name="about_feedback">Enviar comentarios</string>
     <string name="about_feedback_note">Informa de un error o sugiere una función. Leo todos los correos.</string>
     <string name="about_feedback_subject">Comentarios e ideas</string>
-    <string name="about_author">Diseñado y desarrollado por @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Copiar información de la app y del dispositivo</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Copiado</string>
     <string name="privacy_policy">Política de privacidad</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

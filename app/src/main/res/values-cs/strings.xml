@@ -168,16 +168,11 @@
     <string name="fix_lock_arrow">V nedávných aplikacích klepněte na šipku vedle aplikace Bugged a pak na <b>Zamknout</b></string>
 
     <string name="about">O aplikaci</string>
-    <string name="about_version">Verze aplikace</string>
+    <string name="about_footer">Verze %1$s (%2$d) · Vytvořil %3$s</string>
     <string name="about_rate">Ohodnotit na Google Play</string>
-    <string name="about_feedback">Zpětná vazba a nápady</string>
+    <string name="about_feedback">Odeslat zpětnou vazbu</string>
     <string name="about_feedback_note">Nahlaste chybu nebo navrhněte novou funkci. Čtu každý e-mail.</string>
     <string name="about_feedback_subject">Zpětná vazba a nápady</string>
-    <string name="about_author">Navrhl a vytvořil @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Zkopírovat informace o aplikaci a zařízení</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Zkopírováno</string>
     <string name="privacy_policy">Zásady ochrany soukromí</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

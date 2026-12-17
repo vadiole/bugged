@@ -166,16 +166,11 @@
     <string name="fix_lock_arrow">Son uygulamalar ekranında Bugged’ın yanındaki oka, ardından <b>Kilitle</b> seçeneğine dokunun</string>
 
     <string name="about">Hakkında</string>
-    <string name="about_version">Uygulama sürümü</string>
+    <string name="about_footer">Sürüm %1$s (%2$d) · %3$s yaptı</string>
     <string name="about_rate">Google Play’de puan ver</string>
-    <string name="about_feedback">Geri bildirim ve fikirler</string>
+    <string name="about_feedback">Geri bildirim gönder</string>
     <string name="about_feedback_note">Hata bildirin veya yeni bir özellik önerin. Her e-postayı okuyorum.</string>
     <string name="about_feedback_subject">Geri bildirim ve fikirler</string>
-    <string name="about_author">Tasarım ve geliştirme: @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Uygulama ve cihaz bilgilerini kopyala</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopyalandı</string>
     <string name="privacy_policy">Gizlilik politikası</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

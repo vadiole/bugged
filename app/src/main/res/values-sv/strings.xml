@@ -166,16 +166,11 @@
     <string name="fix_lock_arrow">Tryck på pilen bredvid Bugged i senaste appar och sedan på <b>Lås</b></string>
 
     <string name="about">Om</string>
-    <string name="about_version">Appversion</string>
+    <string name="about_footer">Version %1$s (%2$d) · Gjord av %3$s</string>
     <string name="about_rate">Betygsätt på Google Play</string>
-    <string name="about_feedback">Feedback och idéer</string>
+    <string name="about_feedback">Skicka feedback</string>
     <string name="about_feedback_note">Rapportera en bugg eller föreslå en funktion. Jag läser varje mejl.</string>
     <string name="about_feedback_subject">Feedback och idéer</string>
-    <string name="about_author">Designad och utvecklad av @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Kopiera app- och enhetsinformation</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopierat</string>
     <string name="privacy_policy">Integritetspolicy</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

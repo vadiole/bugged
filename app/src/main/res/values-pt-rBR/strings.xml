@@ -135,13 +135,10 @@
     <string name="fix_lock_arrow">Em apps recentes, toque na seta ao lado do Bugged e depois em <b>Bloquear</b></string>
 
     <string name="about">Sobre</string>
-    <string name="about_version">Versão do app</string>
-    <string name="about_feedback">Feedback e ideias</string>
+    <string name="about_footer">Versão %1$s (%2$d) · Feito por %3$s</string>
+    <string name="about_feedback">Enviar feedback</string>
     <string name="about_feedback_note">Relate um bug ou sugira um recurso. Eu leio todos os e-mails.</string>
     <string name="about_feedback_subject">Feedback e ideias</string>
-    <string name="about_author">Projetado e desenvolvido por @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Copiar informações do app e do dispositivo</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
     <string name="service_description">Percebe quando você copia um link e remove os rastreadores dele. Para perceber uma cópia, procura os botões Copiar em que você toca e a prévia da área de transferência. O Bugged não guarda nada do que vê e não tem acesso à internet.</string>

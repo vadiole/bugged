@@ -168,16 +168,11 @@
     <string name="fix_lock_arrow">На екрані недавніх додатків натисніть стрілку поруч із Bugged, а потім <b>Заблокувати</b></string>
 
     <string name="about">Про додаток</string>
-    <string name="about_version">Версія додатка</string>
+    <string name="about_footer">Версія %1$s (%2$d) · Зробив %3$s</string>
     <string name="about_rate">Оцінити в Google Play</string>
-    <string name="about_feedback">Відгуки та ідеї</string>
+    <string name="about_feedback">Надіслати відгук</string>
     <string name="about_feedback_note">Повідомте про помилку або запропонуйте нову функцію. Я читаю кожен лист.</string>
     <string name="about_feedback_subject">Відгуки та ідеї</string>
-    <string name="about_author">Задизайнив і розробив @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Скопіювати дані про додаток і пристрій</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Скопійовано</string>
     <string name="privacy_policy">Політика конфіденційності</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

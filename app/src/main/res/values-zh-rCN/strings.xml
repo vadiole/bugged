@@ -165,16 +165,11 @@
     <string name="fix_lock_arrow">在最近任务中点按 Bugged 旁边的箭头，然后点按<b>锁定任务</b></string>
 
     <string name="about">关于</string>
-    <string name="about_version">应用版本</string>
+    <string name="about_footer">版本 %1$s (%2$d) · 由 %3$s 制作</string>
     <string name="about_rate">在 Google Play 上评分</string>
-    <string name="about_feedback">反馈与建议</string>
+    <string name="about_feedback">发送反馈</string>
     <string name="about_feedback_note">报告问题或提出功能建议。每封邮件我都会看。</string>
     <string name="about_feedback_subject">反馈与建议</string>
-    <string name="about_author">由 @vadiole 设计和开发</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">复制应用和设备信息</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">已复制</string>
     <string name="privacy_policy">隐私政策</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->

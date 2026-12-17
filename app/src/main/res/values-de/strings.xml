@@ -166,16 +166,11 @@
     <string name="fix_lock_arrow">Tippe in den zuletzt verwendeten Apps auf den Pfeil neben Bugged und dann auf <b>Sperren</b></string>
 
     <string name="about">Über die App</string>
-    <string name="about_version">App-Version</string>
+    <string name="about_footer">Version %1$s (%2$d) · Gemacht von %3$s</string>
     <string name="about_rate">Bei Google Play bewerten</string>
-    <string name="about_feedback">Feedback &amp; Ideen</string>
+    <string name="about_feedback">Feedback senden</string>
     <string name="about_feedback_note">Melde einen Fehler oder schlage eine Funktion vor. Ich lese jede E-Mail.</string>
     <string name="about_feedback_subject">Feedback und Ideen</string>
-    <string name="about_author">Gestaltet und entwickelt von @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">App- und Geräteinfos kopieren</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopiert</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
