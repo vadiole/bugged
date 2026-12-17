@@ -183,4 +183,12 @@
     <string name="service_description">Αντιλαμβάνεται πότε αντιγράφετε έναν σύνδεσμο και αφαιρεί τις ετικέτες παρακολούθησής του. Για να αντιληφθεί την αντιγραφή, εντοπίζει τα κουμπιά «Αντιγραφή» που πατάτε και την προεπισκόπηση του προχείρου. Το Bugged δεν κρατά τίποτα από όσα βλέπει και δεν έχει πρόσβαση στο διαδίκτυο.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Καθαρός σύνδεσμος</string>
+    <string name="try_hint">Επικολλήστε σύνδεσμο για δοκιμή</string>
+    <string name="try_paste">Επικόλληση</string>
+    <string name="try_clear">Διαγραφή</string>
+    <string name="try_copy">Αντιγραφή καθαρού συνδέσμου</string>
+    <string name="try_copied">Αντιγράφηκε</string>
+    <string name="try_nothing">Τίποτα για επικόλληση</string>
+    <string name="try_no_link">Δεν βρέθηκε σύνδεσμος</string>
+    <string name="try_clean">Δεν βρέθηκαν ετικέτες παρακολούθησης</string>
 </resources>

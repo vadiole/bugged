@@ -184,4 +184,12 @@
     <string name="service_description">Détecte quand vous copiez un lien et en supprime les traceurs. Pour détecter une copie, le service repère les boutons « Copier » que vous touchez et l’aperçu du presse-papiers. Bugged ne conserve rien de ce qu’il voit et n’a pas accès à Internet.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Lien nettoyé</string>
+    <string name="try_hint">Collez un lien pour tester</string>
+    <string name="try_paste">Coller</string>
+    <string name="try_clear">Effacer</string>
+    <string name="try_copy">Copier le lien nettoyé</string>
+    <string name="try_copied">Copié</string>
+    <string name="try_nothing">Rien à coller</string>
+    <string name="try_no_link">Aucun lien trouvé</string>
+    <string name="try_clean">Aucun traceur trouvé</string>
 </resources>

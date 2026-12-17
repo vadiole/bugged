@@ -61,6 +61,14 @@ class App : Application() {
 
     var shown = false
 
+    @Volatile
+    var lastDirty: String? = null
+        private set
+
+    @Volatile
+    var lastClean: String? = null
+        private set
+
     private var lastCleaned = 0
     private var lastCleanedAt = 0L
 
@@ -115,8 +123,14 @@ class App : Application() {
         description.extras?.let { clip.description.extras = it }
         if (clipboard.primaryClipDescription?.timestamp != stamp) return null
         clipboard.setPrimaryClip(clip)
+        cleaned(text, cleaned)
         count(cleaned, result.links)
         return cleaned
+    }
+
+    fun cleaned(dirty: String, clean: String) {
+        lastDirty = dirty
+        lastClean = clean
     }
 
     fun writeClipboard(text: String) {

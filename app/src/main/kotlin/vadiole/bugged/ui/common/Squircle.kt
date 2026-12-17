@@ -14,6 +14,10 @@ internal fun Path.addSquircle(rect: RectF, top: Float, bottom: Float, smoothing:
     addSquircle(rect.left, rect.top, rect.right, rect.bottom, top, top, bottom, bottom, smoothing)
 }
 
+internal fun Path.addSquircle(rect: RectF, topLeft: Float, topRight: Float, bottomRight: Float, bottomLeft: Float) {
+    addSquircle(rect.left, rect.top, rect.right, rect.bottom, topLeft, topRight, bottomRight, bottomLeft, 0.6f)
+}
+
 private fun Path.addSquircle(
     left: Float, top: Float, right: Float, bottom: Float,
     topLeft: Float, topRight: Float, bottomRight: Float, bottomLeft: Float,

@@ -186,4 +186,12 @@
     <string name="service_description">Замечает, когда вы копируете ссылку, и удаляет из неё метки отслеживания. Чтобы заметить копирование, смотрит на нажатые кнопки «Копировать» и на предпросмотр буфера обмена. Bugged ничего не сохраняет из увиденного и не имеет доступа к интернету.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Очищенная ссылка</string>
+    <string name="try_hint">Вставьте ссылку для проверки</string>
+    <string name="try_paste">Вставить</string>
+    <string name="try_clear">Стереть</string>
+    <string name="try_copy">Скопировать очищенную ссылку</string>
+    <string name="try_copied">Скопировано</string>
+    <string name="try_nothing">Нечего вставить</string>
+    <string name="try_no_link">Ссылка не найдена</string>
+    <string name="try_clean">Метки отслеживания не найдены</string>
 </resources>

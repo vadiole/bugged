@@ -183,4 +183,12 @@
     <string name="service_description">Registrerer, når du kopierer et link, og fjerner dets sporingskoder. For at registrere det holder den øje med Kopiér-knapper, du trykker på, og forhåndsvisningen af udklipsholderen. Bugged gemmer intet af det, den ser, og har ingen internetadgang.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Renset link</string>
+    <string name="try_hint">Indsæt et link for at teste</string>
+    <string name="try_paste">Indsæt</string>
+    <string name="try_clear">Ryd</string>
+    <string name="try_copy">Kopiér renset link</string>
+    <string name="try_copied">Kopieret</string>
+    <string name="try_nothing">Intet at indsætte</string>
+    <string name="try_no_link">Intet link fundet</string>
+    <string name="try_clean">Ingen sporingskoder fundet</string>
 </resources>

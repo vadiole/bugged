@@ -186,4 +186,12 @@
     <string name="service_description">Zazna, ko kopirate povezavo, in odstrani njene sledilnike. Da zazna kopiranje, išče gumbe Kopiraj, ki jih tapnete, in predogled odložišča. Bugged ne shrani ničesar, kar vidi, in nima dostopa do interneta.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Očiščena povezava</string>
+    <string name="try_hint">Prilepite povezavo za preizkus</string>
+    <string name="try_paste">Prilepi</string>
+    <string name="try_clear">Izbriši</string>
+    <string name="try_copy">Kopiraj očiščeno povezavo</string>
+    <string name="try_copied">Kopirano</string>
+    <string name="try_nothing">Ni česa prilepiti</string>
+    <string name="try_no_link">Ni najdene povezave</string>
+    <string name="try_clean">Ni najdenih sledilnikov</string>
 </resources>

@@ -183,4 +183,12 @@
     <string name="service_description">Bir bağlantı kopyaladığınızı fark eder ve izleyicilerini kaldırır. Kopyalamayı fark etmek için dokunduğunuz Kopyala düğmelerine ve pano önizlemesine bakar. Bugged gördüğü hiçbir şeyi saklamaz ve internet erişimi yoktur.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Temiz bağlantı</string>
+    <string name="try_hint">Test için bağlantı yapıştırın</string>
+    <string name="try_paste">Yapıştır</string>
+    <string name="try_clear">Sil</string>
+    <string name="try_copy">Temiz bağlantıyı kopyala</string>
+    <string name="try_copied">Kopyalandı</string>
+    <string name="try_nothing">Yapıştırılacak bir şey yok</string>
+    <string name="try_no_link">Bağlantı bulunamadı</string>
+    <string name="try_clean">İzleyici bulunamadı</string>
 </resources>

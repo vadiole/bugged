@@ -184,4 +184,12 @@
     <string name="service_description">Detecta cuando copias un enlace y le quita los rastreadores. Para detectar una copia, se fija en los botones Copiar que tocas y en la vista previa del portapapeles. Bugged no guarda nada de lo que ve y no tiene acceso a internet.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Enlace limpio</string>
+    <string name="try_hint">Pega un enlace para probar</string>
+    <string name="try_paste">Pegar</string>
+    <string name="try_clear">Borrar</string>
+    <string name="try_copy">Copiar enlace limpio</string>
+    <string name="try_copied">Copiado</string>
+    <string name="try_nothing">Nada que pegar</string>
+    <string name="try_no_link">No se ha encontrado ningún enlace</string>
+    <string name="try_clean">No se han encontrado rastreadores</string>
 </resources>

@@ -185,4 +185,12 @@
     <string name="service_description">Помічає, коли ви копіюєте посилання, і видаляє з нього мітки відстеження. Щоб помітити копіювання, сервіс орієнтується на кнопки «Копіювати», які ви натискаєте, і на попередній перегляд буфера обміну. Bugged нічого не зберігає з того, що бачить, і не має доступу до інтернету.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Очищене посилання</string>
+    <string name="try_hint">Вставте посилання для перевірки</string>
+    <string name="try_paste">Вставити</string>
+    <string name="try_clear">Стерти</string>
+    <string name="try_copy">Скопіювати очищене посилання</string>
+    <string name="try_copied">Скопійовано</string>
+    <string name="try_nothing">Немає чого вставити</string>
+    <string name="try_no_link">Посилання не знайдено</string>
+    <string name="try_clean">Мітки відстеження не знайдено</string>
 </resources>

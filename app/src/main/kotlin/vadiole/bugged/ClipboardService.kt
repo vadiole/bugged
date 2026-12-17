@@ -207,6 +207,7 @@ class ClipboardService : AccessibilityService() {
 
     private fun wrote(cleaned: String, signal: String, source: String?) {
         dirty = source
+        if (source != null) App.instance.cleaned(source, cleaned)
         preview = cleaned.substring(0, minOf(cleaned.length, PREVIEW_LIMIT))
         wroteAt = SystemClock.uptimeMillis()
         App.instance.setup.caught(signal)

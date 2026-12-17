@@ -183,4 +183,12 @@
     <string name="service_description">Märker när du kopierar en länk och tar bort spårarna. För att märka en kopiering letar appen efter Kopiera-knappar som du trycker på och förhandsvisningen av urklipp. Bugged sparar inget av det den ser och har ingen internetåtkomst.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Rensad länk</string>
+    <string name="try_hint">Klistra in en länk för att testa</string>
+    <string name="try_paste">Klistra in</string>
+    <string name="try_clear">Radera</string>
+    <string name="try_copy">Kopiera rensad länk</string>
+    <string name="try_copied">Kopierat</string>
+    <string name="try_nothing">Inget att klistra in</string>
+    <string name="try_no_link">Ingen länk hittades</string>
+    <string name="try_clean">Inga spårare hittades</string>
 </resources>

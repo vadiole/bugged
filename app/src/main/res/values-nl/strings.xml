@@ -183,4 +183,12 @@
     <string name="service_description">Merkt op wanneer je een link kopieert en verwijdert de trackers eruit. Om een kopie op te merken, let de service op kopieerknoppen waarop je tikt en op het klembordvoorbeeld. Bugged bewaart niets van wat het ziet en heeft geen internettoegang.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Opgeschoonde link</string>
+    <string name="try_hint">Plak een link om te testen</string>
+    <string name="try_paste">Plakken</string>
+    <string name="try_clear">Wissen</string>
+    <string name="try_copy">Opgeschoonde link kopiëren</string>
+    <string name="try_copied">Gekopieerd</string>
+    <string name="try_nothing">Niets om te plakken</string>
+    <string name="try_no_link">Geen link gevonden</string>
+    <string name="try_clean">Geen trackers gevonden</string>
 </resources>
