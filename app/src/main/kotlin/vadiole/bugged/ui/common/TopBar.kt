@@ -48,7 +48,10 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
             addView(caption, linear())
         }
         addView(titles, linear(0, WRAP_CONTENT, weight = 1f, start = if (navigation?.filled == false) 0 else dp(16), end = dp(16), top = dp(8), bottom = dp(8)))
-        if (action != null) addView(action, linear(WRAP_CONTENT, WRAP_CONTENT, end = dp(4)))
+        if (action != null) {
+            addView(action, linear(WRAP_CONTENT, WRAP_CONTENT, end = dp(4)))
+            TouchArea(this).add(action, dp(12), dp(FILL), dp(4), dp(FILL))
+        }
         onSystemBars { bars ->
             setPadding(bars.left, bars.top, bars.right, 0)
             minimumHeight = dp(HEIGHT) + bars.top
@@ -77,5 +80,6 @@ class TopBar(context: Context, private val colors: Colors, title: Int, navigatio
 
     private companion object {
         const val HEIGHT = 64
+        const val FILL = 200
     }
 }

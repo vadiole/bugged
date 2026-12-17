@@ -33,6 +33,7 @@ import vadiole.bugged.ui.common.Grow
 import vadiole.bugged.ui.common.LinkText
 import vadiole.bugged.ui.common.Motion
 import vadiole.bugged.ui.common.RoundDrawable
+import vadiole.bugged.ui.common.TouchArea
 import vadiole.bugged.ui.common.Type
 import vadiole.bugged.ui.common.copy
 import vadiole.bugged.ui.common.dp
@@ -125,6 +126,10 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
             addView(trailing, linear(WRAP_CONTENT, WRAP_CONTENT, start = dp(8)))
         }
         addView(row, linear())
+        val area = TouchArea(this)
+        area.add(paste, dp(20), dp(16), dp(20), dp(16))
+        area.add(clear, dp(20), dp(16), dp(20), dp(16))
+        area.add(field, 0, dp(20), 0, dp(16))
         status(message)
         buttons(0f)
     }
