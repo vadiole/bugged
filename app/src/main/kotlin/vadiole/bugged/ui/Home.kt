@@ -41,8 +41,6 @@ import java.text.NumberFormat
 
 class HomeScreen(context: Context, private val host: Host) : Screen(context, host.colors, R.string.app_name) {
     private val colors = host.colors
-    private val headline = text(context, Type.displaySmall.emphasized(), colors.onSurface).apply { isAccessibilityHeading = true }
-    private val status = text(context, Type.titleMedium, colors.onSurfaceVariant)
     private val bar: TopBar
     private val column = Column(context)
     private val cards = Row(context)
@@ -77,11 +75,10 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         reveal.background = InsetDrawable(trial.shape, 0, dp(GAP), 0, 0)
         val about = IconButton(context, colors, R.drawable.ic_info, R.string.about)
         about.setOnClickListener { host.go(Route.About) }
-        bar = TopBar(context, colors, R.string.app_name, action = about, large = true)
+        bar = TopBar(context, colors, R.string.app_name, action = about)
         open.onChange = { browserMenu(it, host, mixColor(host.colors.primaryContainer, host.colors.surface, ROW_ALPHA / 255f)) { refresh() } }
         scroll.setOnScrollChangeListener { _, _, y, _, _ ->
             bar.lift(y > 0)
-            bar.collapse(y >= headline.bottom)
         }
         val root = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         root.addView(bar, linear())
@@ -96,14 +93,12 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         cards.removeAllViews()
         trial.corners(inner, inner, outer, outer)
         column.limit = if (short) Column.WIDE_WIDTH else Column.MAX_WIDTH
-        column.addView(headline, linear(start = dp(16), end = dp(16)))
-        column.addView(status, linear(start = dp(16), end = dp(16)))
         if (short) {
             cards.addView(copy, linear(0, WRAP_CONTENT, weight = 1f))
             cards.addView(open, linear(0, WRAP_CONTENT, weight = 1f, start = dp(GAP)))
-            column.addView(cards, linear(start = dp(16), end = dp(16), top = dp(24)))
+            column.addView(cards, linear(start = dp(16), end = dp(16), top = dp(8)))
         } else {
-            column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(24)))
+            column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(8)))
             column.addView(open, linear(start = dp(16), end = dp(16), top = dp(GAP)))
         }
         column.addView(reveal, linear(start = dp(16), end = dp(16), bottom = dp(16)))
@@ -141,14 +136,12 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         val cleaned = host.setup.cleaned
         if (cleaned > 0L && (enabled || opening)) {
             val quantity = cleaned.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-            headline.text = resources.getQuantityString(R.plurals.home_cleaned, quantity, NumberFormat.getIntegerInstance().format(cleaned))
-            status.setText(state)
-            status.visibility = if (copying || opening) View.VISIBLE else View.GONE
+            bar.title = resources.getQuantityString(R.plurals.home_cleaned, quantity, NumberFormat.getIntegerInstance().format(cleaned))
+            bar.subtitle = if (copying || opening) context.getString(state) else null
         } else {
-            headline.setText(state)
-            status.visibility = View.GONE
+            bar.title = context.getString(state)
+            bar.subtitle = null
         }
-        bar.title = headline.text
         reveal.open = enabled && opening
         copy.bind(enabled, enabled && !copying)
         when {
