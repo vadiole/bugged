@@ -72,7 +72,7 @@ class ClipboardService : AccessibilityService() {
             AccessibilityEvent.TYPE_WINDOWS_CHANGED -> onWindows()
             AccessibilityEvent.TYPE_VIEW_CLICKED -> onSheetCopy(event) || isCopyClick(event) && onCopyClick(event)
             AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED -> isCopyToast(event) && onCopyToast() || isPasteToast(event) && glance(Setup.PASTE, LATE)
-            AccessibilityEvent.TYPE_VIEW_FOCUSED -> !previewSeen && event.source?.isEditable == true && glance(Setup.FIELD, 0)
+            AccessibilityEvent.TYPE_VIEW_FOCUSED -> !previewSeen && event.packageName != packageName && event.source?.isEditable == true && glance(Setup.FIELD, 0)
             else -> false
         }
         if (BuildConfig.DEBUG) {

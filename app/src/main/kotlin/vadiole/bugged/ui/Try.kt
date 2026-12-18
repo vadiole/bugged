@@ -163,8 +163,7 @@ class TryCard(context: Context, private val colors: Colors) : LinearLayout(conte
     fun show(pasted: String) {
         val input = pasted.substring(0, pasted.length.coerceAtMost(LIMIT))
         val app = App.instance
-        val dirty = app.lastDirty?.trim()
-        val shown = if (dirty != null && input == app.lastClean?.trim() && dirty != input) dirty else input
+        val shown = app.original(input) ?: input
         cleaned = app.cleaner.cleanText(shown)
         val text = SpannableStringBuilder()
         var head = 0
