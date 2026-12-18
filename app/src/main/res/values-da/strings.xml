@@ -166,16 +166,10 @@
     <string name="fix_lock_arrow">Tryk på pilen ved siden af Bugged i seneste apps, og tryk derefter på <b>Lås</b></string>
 
     <string name="about">Om</string>
-    <string name="about_version">Appversion</string>
+    <string name="about_footer">Version %1$s (%2$d) · Lavet af %3$s</string>
     <string name="about_rate">Bedøm på Google Play</string>
-    <string name="about_feedback">Feedback og idéer</string>
-    <string name="about_feedback_note">Rapportér en fejl, eller foreslå en funktion. Jeg læser hver eneste e-mail.</string>
+    <string name="about_feedback">Send feedback</string>
     <string name="about_feedback_subject">Feedback og idéer</string>
-    <string name="about_author">Designet og udviklet af @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Kopiér app- og enhedsoplysninger</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopieret</string>
     <string name="privacy_policy">Privatlivspolitik</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -183,4 +177,12 @@
     <string name="service_description">Registrerer, når du kopierer et link, og fjerner dets sporingskoder. For at registrere det holder den øje med Kopiér-knapper, du trykker på, og forhåndsvisningen af udklipsholderen. Bugged gemmer intet af det, den ser, og har ingen internetadgang.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Renset link</string>
+    <string name="try_hint">Indsæt et link for at teste</string>
+    <string name="try_paste">Indsæt</string>
+    <string name="try_clear">Ryd</string>
+    <string name="try_copy">Kopiér renset link</string>
+    <string name="try_copied">Kopieret</string>
+    <string name="try_nothing">Intet at indsætte</string>
+    <string name="try_no_link">Intet link fundet</string>
+    <string name="try_clean">Ingen sporingskoder fundet</string>
 </resources>

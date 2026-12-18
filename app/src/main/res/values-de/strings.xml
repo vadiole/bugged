@@ -166,16 +166,10 @@
     <string name="fix_lock_arrow">Tippe in den zuletzt verwendeten Apps auf den Pfeil neben Bugged und dann auf <b>Sperren</b></string>
 
     <string name="about">Über die App</string>
-    <string name="about_version">App-Version</string>
+    <string name="about_footer">Version %1$s (%2$d) · Gemacht von %3$s</string>
     <string name="about_rate">Bei Google Play bewerten</string>
-    <string name="about_feedback">Feedback &amp; Ideen</string>
-    <string name="about_feedback_note">Melde einen Fehler oder schlage eine Funktion vor. Ich lese jede E-Mail.</string>
+    <string name="about_feedback">Feedback senden</string>
     <string name="about_feedback_subject">Feedback und Ideen</string>
-    <string name="about_author">Gestaltet und entwickelt von @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">App- und Geräteinfos kopieren</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopiert</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -183,4 +177,12 @@
     <string name="service_description">Erkennt, wenn du einen Link kopierst, und entfernt seine Tracker. Dazu achtet die App auf „Kopieren“-Schaltflächen, auf die du tippst, und auf die Vorschau der Zwischenablage. Bugged speichert nichts von dem, was es sieht, und hat keinen Internetzugriff.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Bereinigter Link</string>
+    <string name="try_hint">Füge einen Link zum Testen ein</string>
+    <string name="try_paste">Einfügen</string>
+    <string name="try_clear">Löschen</string>
+    <string name="try_copy">Bereinigten Link kopieren</string>
+    <string name="try_copied">Kopiert</string>
+    <string name="try_nothing">Nichts zum Einfügen</string>
+    <string name="try_no_link">Kein Link gefunden</string>
+    <string name="try_clean">Keine Tracker gefunden</string>
 </resources>

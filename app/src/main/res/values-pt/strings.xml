@@ -167,16 +167,10 @@
     <string name="fix_lock_arrow">Nas apps recentes, toque na seta junto ao Bugged e depois em <b>Bloquear</b></string>
 
     <string name="about">Acerca de</string>
-    <string name="about_version">Versão da app</string>
+    <string name="about_footer">Versão %1$s (%2$d) · Feito por %3$s</string>
     <string name="about_rate">Avaliar no Google Play</string>
-    <string name="about_feedback">Comentários e ideias</string>
-    <string name="about_feedback_note">Comunique um erro ou sugira uma funcionalidade. Leio todos os emails.</string>
+    <string name="about_feedback">Enviar comentários</string>
     <string name="about_feedback_subject">Comentários e ideias</string>
-    <string name="about_author">Concebido e desenvolvido por @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Copiar informações da app e do dispositivo</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Copiado</string>
     <string name="privacy_policy">Política de privacidade</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -184,4 +178,12 @@
     <string name="service_description">Deteta quando copia um link e remove os rastreadores. Para detetar uma cópia, procura os botões Copiar em que toca e a pré-visualização da área de transferência. O Bugged não guarda nada do que vê e não tem acesso à Internet.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Link limpo</string>
+    <string name="try_hint">Cole um link para testar</string>
+    <string name="try_paste">Colar</string>
+    <string name="try_clear">Apagar</string>
+    <string name="try_copy">Copiar link limpo</string>
+    <string name="try_copied">Copiado</string>
+    <string name="try_nothing">Nada para colar</string>
+    <string name="try_no_link">Nenhum link encontrado</string>
+    <string name="try_clean">Nenhum rastreador encontrado</string>
 </resources>

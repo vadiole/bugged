@@ -166,16 +166,10 @@
     <string name="fix_lock_arrow">Son uygulamalar ekranında Bugged’ın yanındaki oka, ardından <b>Kilitle</b> seçeneğine dokunun</string>
 
     <string name="about">Hakkında</string>
-    <string name="about_version">Uygulama sürümü</string>
+    <string name="about_footer">Sürüm %1$s (%2$d) · %3$s yaptı</string>
     <string name="about_rate">Google Play’de puan ver</string>
-    <string name="about_feedback">Geri bildirim ve fikirler</string>
-    <string name="about_feedback_note">Hata bildirin veya yeni bir özellik önerin. Her e-postayı okuyorum.</string>
+    <string name="about_feedback">Geri bildirim gönder</string>
     <string name="about_feedback_subject">Geri bildirim ve fikirler</string>
-    <string name="about_author">Tasarım ve geliştirme: @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Uygulama ve cihaz bilgilerini kopyala</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopyalandı</string>
     <string name="privacy_policy">Gizlilik politikası</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -183,4 +177,12 @@
     <string name="service_description">Bir bağlantı kopyaladığınızı fark eder ve izleyicilerini kaldırır. Kopyalamayı fark etmek için dokunduğunuz Kopyala düğmelerine ve pano önizlemesine bakar. Bugged gördüğü hiçbir şeyi saklamaz ve internet erişimi yoktur.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Temiz bağlantı</string>
+    <string name="try_hint">Test için bağlantı yapıştırın</string>
+    <string name="try_paste">Yapıştır</string>
+    <string name="try_clear">Sil</string>
+    <string name="try_copy">Temiz bağlantıyı kopyala</string>
+    <string name="try_copied">Kopyalandı</string>
+    <string name="try_nothing">Yapıştırılacak bir şey yok</string>
+    <string name="try_no_link">Bağlantı bulunamadı</string>
+    <string name="try_clean">İzleyici bulunamadı</string>
 </resources>

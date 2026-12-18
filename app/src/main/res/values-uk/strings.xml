@@ -168,16 +168,10 @@
     <string name="fix_lock_arrow">На екрані недавніх додатків натисніть стрілку поруч із Bugged, а потім <b>Заблокувати</b></string>
 
     <string name="about">Про додаток</string>
-    <string name="about_version">Версія додатка</string>
+    <string name="about_footer">Версія %1$s (%2$d) · Зробив %3$s</string>
     <string name="about_rate">Оцінити в Google Play</string>
-    <string name="about_feedback">Відгуки та ідеї</string>
-    <string name="about_feedback_note">Повідомте про помилку або запропонуйте нову функцію. Я читаю кожен лист.</string>
+    <string name="about_feedback">Надіслати відгук</string>
     <string name="about_feedback_subject">Відгуки та ідеї</string>
-    <string name="about_author">Задизайнив і розробив @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Скопіювати дані про додаток і пристрій</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Скопійовано</string>
     <string name="privacy_policy">Політика конфіденційності</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -185,4 +179,12 @@
     <string name="service_description">Помічає, коли ви копіюєте посилання, і видаляє з нього мітки відстеження. Щоб помітити копіювання, сервіс орієнтується на кнопки «Копіювати», які ви натискаєте, і на попередній перегляд буфера обміну. Bugged нічого не зберігає з того, що бачить, і не має доступу до інтернету.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Очищене посилання</string>
+    <string name="try_hint">Вставте посилання для перевірки</string>
+    <string name="try_paste">Вставити</string>
+    <string name="try_clear">Стерти</string>
+    <string name="try_copy">Скопіювати очищене посилання</string>
+    <string name="try_copied">Скопійовано</string>
+    <string name="try_nothing">Немає чого вставити</string>
+    <string name="try_no_link">Посилання не знайдено</string>
+    <string name="try_clean">Мітки відстеження не знайдено</string>
 </resources>

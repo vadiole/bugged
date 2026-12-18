@@ -166,16 +166,10 @@
     <string name="fix_lock_arrow">ბოლოდროინდელ აპებში შეეხეთ ისარს Bugged-ის გვერდით და აირჩიეთ <b>Lock</b></string>
 
     <string name="about">აპის შესახებ</string>
-    <string name="about_version">აპის ვერსია</string>
+    <string name="about_footer">ვერსია %1$s (%2$d) · შექმნა %3$s</string>
     <string name="about_rate">შეაფასეთ Google Play-ზე</string>
-    <string name="about_feedback">უკუკავშირი და იდეები</string>
-    <string name="about_feedback_note">შემატყობინეთ ხარვეზის შესახებ ან შემომთავაზეთ ახალი ფუნქცია. ყველა წერილს ვკითხულობ.</string>
+    <string name="about_feedback">უკუკავშირის გაგზავნა</string>
     <string name="about_feedback_subject">უკუკავშირი და იდეები</string>
-    <string name="about_author">დიზაინი და შემუშავება: @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">აპისა და მოწყობილობის ინფორმაციის კოპირება</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">დაკოპირდა</string>
     <string name="privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -183,4 +177,12 @@
     <string name="service_description">ამჩნევს, როცა ბმულს აკოპირებთ, და მისგან თვალთვალის ტეგებს შლის. კოპირების შესამჩნევად აკვირდება იმ კოპირების ღილაკებს, რომლებსაც შეეხებით, და ბუფერის გადახედვის ფანჯარას. Bugged არაფერს ინახავს იმისგან, რასაც ხედავს, და ინტერნეტზე წვდომა არ აქვს.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">სუფთა ბმული</string>
+    <string name="try_hint">ჩასვით ბმული შესამოწმებლად</string>
+    <string name="try_paste">ჩასმა</string>
+    <string name="try_clear">წაშლა</string>
+    <string name="try_copy">სუფთა ბმულის კოპირება</string>
+    <string name="try_copied">დაკოპირდა</string>
+    <string name="try_nothing">ჩასასმელი არაფერია</string>
+    <string name="try_no_link">ბმული ვერ მოიძებნა</string>
+    <string name="try_clean">თვალთვალის ტეგები ვერ მოიძებნა</string>
 </resources>

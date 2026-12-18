@@ -166,16 +166,10 @@
     <string name="fix_lock_arrow">Στις πρόσφατες εφαρμογές, πατήστε το βέλος δίπλα στο Bugged και μετά <b>Κλείδωμα</b></string>
 
     <string name="about">Σχετικά</string>
-    <string name="about_version">Έκδοση εφαρμογής</string>
+    <string name="about_footer">Έκδοση %1$s (%2$d) · Από τον %3$s</string>
     <string name="about_rate">Βαθμολογήστε στο Google Play</string>
-    <string name="about_feedback">Σχόλια και ιδέες</string>
-    <string name="about_feedback_note">Αναφέρετε ένα σφάλμα ή προτείνετε μια λειτουργία. Διαβάζω κάθε email.</string>
+    <string name="about_feedback">Αποστολή σχολίων</string>
     <string name="about_feedback_subject">Σχόλια και ιδέες</string>
-    <string name="about_author">Σχεδίαση και ανάπτυξη: @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Αντιγραφή πληροφοριών εφαρμογής και συσκευής</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Αντιγράφηκε</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -183,4 +177,12 @@
     <string name="service_description">Αντιλαμβάνεται πότε αντιγράφετε έναν σύνδεσμο και αφαιρεί τις ετικέτες παρακολούθησής του. Για να αντιληφθεί την αντιγραφή, εντοπίζει τα κουμπιά «Αντιγραφή» που πατάτε και την προεπισκόπηση του προχείρου. Το Bugged δεν κρατά τίποτα από όσα βλέπει και δεν έχει πρόσβαση στο διαδίκτυο.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Καθαρός σύνδεσμος</string>
+    <string name="try_hint">Επικολλήστε σύνδεσμο για δοκιμή</string>
+    <string name="try_paste">Επικόλληση</string>
+    <string name="try_clear">Διαγραφή</string>
+    <string name="try_copy">Αντιγραφή καθαρού συνδέσμου</string>
+    <string name="try_copied">Αντιγράφηκε</string>
+    <string name="try_nothing">Τίποτα για επικόλληση</string>
+    <string name="try_no_link">Δεν βρέθηκε σύνδεσμος</string>
+    <string name="try_clean">Δεν βρέθηκαν ετικέτες παρακολούθησης</string>
 </resources>

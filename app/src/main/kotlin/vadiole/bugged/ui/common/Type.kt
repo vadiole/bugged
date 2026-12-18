@@ -91,8 +91,11 @@ fun Context.withBold(resource: Int, argument: String): CharSequence {
     return result
 }
 
-fun TextView.setTextWithLink(resource: Int, link: String, bold: String, color: Int, onClick: () -> Unit) {
-    val result = SpannableStringBuilder(context.getString(resource))
+fun TextView.setTextWithLink(resource: Int, link: String, bold: String, color: Int, onClick: () -> Unit) =
+    setTextWithLink(context.getString(resource), link, bold, color, onClick)
+
+fun TextView.setTextWithLink(source: String, link: String, bold: String, color: Int, onClick: () -> Unit) {
+    val result = SpannableStringBuilder(source)
     var at = TextUtils.indexOf(result, "%1\$s")
     if (at >= 0) {
         result.replace(at, at + 4, link)

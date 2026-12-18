@@ -167,16 +167,10 @@
     <string name="fix_lock_arrow">Dans les applis récentes, touchez la flèche à côté de Bugged, puis <b>Verrouiller</b></string>
 
     <string name="about">À propos</string>
-    <string name="about_version">Version de l’application</string>
+    <string name="about_footer">Version %1$s (%2$d) · Créé par %3$s</string>
     <string name="about_rate">Noter sur Google Play</string>
-    <string name="about_feedback">Commentaires et idées</string>
-    <string name="about_feedback_note">Signalez un problème ou proposez une fonctionnalité. Je lis tous les e-mails.</string>
+    <string name="about_feedback">Envoyer des commentaires</string>
     <string name="about_feedback_subject">Commentaires et idées</string>
-    <string name="about_author">Conçu et développé par @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Copier les informations sur l’application et l’appareil</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Copié</string>
     <string name="privacy_policy">Politique de confidentialité</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -184,4 +178,12 @@
     <string name="service_description">Détecte quand vous copiez un lien et en supprime les traceurs. Pour détecter une copie, le service repère les boutons « Copier » que vous touchez et l’aperçu du presse-papiers. Bugged ne conserve rien de ce qu’il voit et n’a pas accès à Internet.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Lien nettoyé</string>
+    <string name="try_hint">Collez un lien pour tester</string>
+    <string name="try_paste">Coller</string>
+    <string name="try_clear">Effacer</string>
+    <string name="try_copy">Copier le lien nettoyé</string>
+    <string name="try_copied">Copié</string>
+    <string name="try_nothing">Rien à coller</string>
+    <string name="try_no_link">Aucun lien trouvé</string>
+    <string name="try_clean">Aucun traceur trouvé</string>
 </resources>

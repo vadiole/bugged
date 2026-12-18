@@ -165,16 +165,10 @@
     <string name="fix_lock_arrow">最近使ったアプリで Bugged の横にある矢印をタップし、「<b>Lock</b>」をタップします</string>
 
     <string name="about">このアプリについて</string>
-    <string name="about_version">アプリのバージョン</string>
+    <string name="about_footer">バージョン %1$s (%2$d) · 制作 %3$s</string>
     <string name="about_rate">Google Play で評価</string>
-    <string name="about_feedback">フィードバック・アイデア</string>
-    <string name="about_feedback_note">不具合の報告や機能の提案をお寄せください。メールはすべて読んでいます。</string>
+    <string name="about_feedback">フィードバックを送信</string>
     <string name="about_feedback_subject">フィードバック・アイデア</string>
-    <string name="about_author">デザイン・開発：@vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">アプリと端末の情報をコピー</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">コピーしました</string>
     <string name="privacy_policy">プライバシーポリシー</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -182,4 +176,12 @@
     <string name="service_description">リンクのコピーを検出して、追跡タグを取り除きます。コピーを検出するために、タップした「コピー」ボタンとクリップボードのプレビューを確認します。Bugged は確認した内容を一切保存せず、インターネットにもアクセスしません。</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">きれいなリンク</string>
+    <string name="try_hint">リンクを貼り付けてテスト</string>
+    <string name="try_paste">貼り付け</string>
+    <string name="try_clear">クリア</string>
+    <string name="try_copy">きれいなリンクをコピー</string>
+    <string name="try_copied">コピーしました</string>
+    <string name="try_nothing">貼り付けるものがありません</string>
+    <string name="try_no_link">リンクが見つかりません</string>
+    <string name="try_clean">追跡タグは見つかりません</string>
 </resources>

@@ -61,6 +61,11 @@ class App : Application() {
 
     var shown = false
 
+    private class Copy(val dirty: String, val clean: String, val at: Long)
+
+    @Volatile
+    private var copy: Copy? = null
+
     private var lastCleaned = 0
     private var lastCleanedAt = 0L
 
@@ -115,8 +120,22 @@ class App : Application() {
         description.extras?.let { clip.description.extras = it }
         if (clipboard.primaryClipDescription?.timestamp != stamp) return null
         clipboard.setPrimaryClip(clip)
+        cleaned(text, cleaned)
         count(cleaned, result.links)
         return cleaned
+    }
+
+    fun cleaned(dirty: String, clean: String) {
+        copy = Copy(dirty, clean, SystemClock.elapsedRealtime())
+    }
+
+    fun original(clean: String): String? {
+        val last = copy ?: return null
+        if (SystemClock.elapsedRealtime() - last.at > KEEP_ORIGINAL) {
+            copy = null
+            return null
+        }
+        return if (last.clean.trim() == clean) last.dirty.trim() else null
     }
 
     fun writeClipboard(text: String) {
@@ -152,6 +171,7 @@ class App : Application() {
 
     companion object {
         private const val SAME_COPY = 5000L
+        private const val KEEP_ORIGINAL = 10 * 60 * 1000L
         private const val SETTLE = 2000L
 
         lateinit var instance: App

@@ -169,16 +169,10 @@
     <string name="fix_lock_arrow">Na zaslonu z nedavnimi aplikacijami tapnite puščico zraven aplikacije Bugged, nato <b>Zakleni</b></string>
 
     <string name="about">O aplikaciji</string>
-    <string name="about_version">Različica aplikacije</string>
+    <string name="about_footer">Različica %1$s (%2$d) · Izdelal %3$s</string>
     <string name="about_rate">Ocenite v Trgovini Google Play</string>
-    <string name="about_feedback">Povratne informacije in ideje</string>
-    <string name="about_feedback_note">Prijavite napako ali predlagajte funkcijo. Preberem vsako e-poštno sporočilo.</string>
+    <string name="about_feedback">Pošlji povratne informacije</string>
     <string name="about_feedback_subject">Povratne informacije in ideje</string>
-    <string name="about_author">Oblikoval in razvil @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Kopiraj podatke o aplikaciji in napravi</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Kopirano</string>
     <string name="privacy_policy">Pravilnik o zasebnosti</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -186,4 +180,12 @@
     <string name="service_description">Zazna, ko kopirate povezavo, in odstrani njene sledilnike. Da zazna kopiranje, išče gumbe Kopiraj, ki jih tapnete, in predogled odložišča. Bugged ne shrani ničesar, kar vidi, in nima dostopa do interneta.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Očiščena povezava</string>
+    <string name="try_hint">Prilepite povezavo za preizkus</string>
+    <string name="try_paste">Prilepi</string>
+    <string name="try_clear">Izbriši</string>
+    <string name="try_copy">Kopiraj očiščeno povezavo</string>
+    <string name="try_copied">Kopirano</string>
+    <string name="try_nothing">Ni česa prilepiti</string>
+    <string name="try_no_link">Ni najdene povezave</string>
+    <string name="try_clean">Ni najdenih sledilnikov</string>
 </resources>

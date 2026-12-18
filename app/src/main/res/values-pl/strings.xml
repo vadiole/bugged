@@ -168,16 +168,10 @@
     <string name="fix_lock_arrow">Na ekranie ostatnich aplikacji dotknij strzałki obok Bugged, a potem <b>Lock</b></string>
 
     <string name="about">O aplikacji</string>
-    <string name="about_version">Wersja aplikacji</string>
+    <string name="about_footer">Wersja %1$s (%2$d) · Stworzył %3$s</string>
     <string name="about_rate">Oceń w Google Play</string>
-    <string name="about_feedback">Opinie i pomysły</string>
-    <string name="about_feedback_note">Zgłoś błąd lub zaproponuj nową funkcję. Czytam każdą wiadomość.</string>
+    <string name="about_feedback">Wyślij opinię</string>
     <string name="about_feedback_subject">Opinie i pomysły</string>
-    <string name="about_author">Zaprojektował i stworzył @vadiole</string>
-    <!-- Accessibility action on the version row. -->
-    <string name="about_copy">Kopiuj informacje o aplikacji i urządzeniu</string>
-    <!-- Short message after the app and device info was copied. -->
-    <string name="about_copied">Skopiowano</string>
     <string name="privacy_policy">Polityka prywatności</string>
 
     <!-- Shown by Android in Accessibility settings, under the app name. -->
@@ -185,4 +179,12 @@
     <string name="service_description">Wykrywa skopiowanie linku i usuwa z niego znaczniki śledzące. Aby to wykryć, sprawdza przyciski „Kopiuj”, których dotykasz, i podgląd schowka. Bugged nie zachowuje niczego, co widzi, i nie ma dostępu do internetu.</string>
     <!-- Label Android may show for the cleaned clipboard content. -->
     <string name="clip_label">Oczyszczony link</string>
+    <string name="try_hint">Wklej link, aby przetestować</string>
+    <string name="try_paste">Wklej</string>
+    <string name="try_clear">Usuń</string>
+    <string name="try_copy">Kopiuj oczyszczony link</string>
+    <string name="try_copied">Skopiowano</string>
+    <string name="try_nothing">Nic do wklejenia</string>
+    <string name="try_no_link">Nie znaleziono linku</string>
+    <string name="try_clean">Nie znaleziono znaczników śledzących</string>
 </resources>

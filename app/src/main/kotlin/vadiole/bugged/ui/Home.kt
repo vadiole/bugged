@@ -2,6 +2,7 @@ package vadiole.bugged.ui
 
 import android.content.Context
 import android.graphics.Color
+import android.graphics.drawable.InsetDrawable
 import android.os.Build
 import android.view.Gravity
 import android.view.View
@@ -14,6 +15,7 @@ import vadiole.bugged.ui.common.ActionButton
 import vadiole.bugged.ui.common.Badge
 import vadiole.bugged.ui.common.Colors
 import vadiole.bugged.ui.common.Column
+import vadiole.bugged.ui.common.Grow
 import vadiole.bugged.ui.common.Host
 import vadiole.bugged.ui.common.IconButton
 import vadiole.bugged.ui.common.Motion
@@ -25,6 +27,7 @@ import vadiole.bugged.ui.common.Screen
 import vadiole.bugged.ui.common.Scroller
 import vadiole.bugged.ui.common.Split
 import vadiole.bugged.ui.common.TopBar
+import vadiole.bugged.ui.common.TouchArea
 import vadiole.bugged.ui.common.Type
 import vadiole.bugged.ui.common.actionRow
 import vadiole.bugged.ui.common.browserMenu
@@ -39,12 +42,16 @@ import java.text.NumberFormat
 
 class HomeScreen(context: Context, private val host: Host) : Screen(context, host.colors, R.string.app_name) {
     private val colors = host.colors
-    private val headline = text(context, Type.displaySmall.emphasized(), colors.onSurface).apply { isAccessibilityHeading = true }
-    private val status = text(context, Type.titleMedium, colors.onSurfaceVariant)
     private val bar: TopBar
     private val column = Column(context)
     private val cards = Row(context)
     private val scroll = Scroller(context, column)
+    private val trial = TryCard(context, host.colors)
+    private val reveal = Grow(context, trial, dp(GAP), follow = false)
+    private var wide = false
+    private var joined = 0f
+    private val outer = dp(28f)
+    private val inner = dp(6f)
     private val copy = FeatureCard(
         context,
         colors,
@@ -65,13 +72,14 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
     )
 
     init {
+        reveal.onProgress = { shape(it) }
+        reveal.background = InsetDrawable(trial.shape, 0, dp(GAP), 0, 0)
         val about = IconButton(context, colors, R.drawable.ic_info, R.string.about)
         about.setOnClickListener { host.go(Route.About) }
-        bar = TopBar(context, colors, R.string.app_name, action = about, large = true)
+        bar = TopBar(context, colors, R.string.app_name, action = about)
         open.onChange = { browserMenu(it, host, mixColor(host.colors.primaryContainer, host.colors.surface, ROW_ALPHA / 255f)) { refresh() } }
         scroll.setOnScrollChangeListener { _, _, y, _, _ ->
             bar.lift(y > 0)
-            bar.collapse(y >= headline.bottom)
         }
         val root = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         root.addView(bar, linear())
@@ -81,19 +89,39 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
     }
 
     override fun arrange(short: Boolean) {
+        wide = short
         column.removeAllViews()
         cards.removeAllViews()
+        trial.corners(inner, inner, outer, outer)
         column.limit = if (short) Column.WIDE_WIDTH else Column.MAX_WIDTH
-        column.addView(headline, linear(start = dp(16), end = dp(16)))
-        column.addView(status, linear(start = dp(16), end = dp(16)))
         if (short) {
             cards.addView(copy, linear(0, WRAP_CONTENT, weight = 1f))
-            cards.addView(open, linear(0, WRAP_CONTENT, weight = 1f, start = dp(8)))
-            column.addView(cards, linear(start = dp(16), end = dp(16), top = dp(24), bottom = dp(16)))
+            cards.addView(open, linear(0, WRAP_CONTENT, weight = 1f, start = dp(GAP)))
+            column.addView(cards, linear(start = dp(16), end = dp(16), top = dp(8)))
         } else {
-            column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(24)))
-            column.addView(open, linear(start = dp(16), end = dp(16), top = dp(8), bottom = dp(16)))
+            column.addView(copy, linear(start = dp(16), end = dp(16), top = dp(8)))
+            column.addView(open, linear(start = dp(16), end = dp(16), top = dp(GAP)))
         }
+        column.addView(reveal, linear(start = dp(16), end = dp(16), bottom = dp(16)))
+        refresh()
+        shape(joined)
+    }
+
+    private fun shape(progress: Float) {
+        joined = progress
+        val bottom = lerp(outer, inner, progress)
+        if (wide) {
+            val rtl = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            val first = if (rtl) open else copy
+            val second = if (rtl) copy else open
+            first.corners(outer, inner, inner, bottom)
+            second.corners(inner, outer, bottom, inner)
+        } else {
+            copy.corners(outer, outer, inner, inner)
+            open.corners(inner, inner, bottom, bottom)
+        }
+        trial.alpha = (progress / REVEAL).coerceIn(0f, 1f)
+        reveal.visibility = if (progress > 0f || reveal.open) View.VISIBLE else View.INVISIBLE
     }
 
     override fun refresh() {
@@ -109,14 +137,13 @@ class HomeScreen(context: Context, private val host: Host) : Screen(context, hos
         val cleaned = host.setup.cleaned
         if (cleaned > 0L && (enabled || opening)) {
             val quantity = cleaned.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-            headline.text = resources.getQuantityString(R.plurals.home_cleaned, quantity, NumberFormat.getIntegerInstance().format(cleaned))
-            status.setText(state)
-            status.visibility = if (copying || opening) View.VISIBLE else View.GONE
+            bar.title = resources.getQuantityString(R.plurals.home_cleaned, quantity, NumberFormat.getIntegerInstance().format(cleaned))
+            bar.subtitle = if (copying || opening) context.getString(state) else null
         } else {
-            headline.setText(state)
-            status.visibility = View.GONE
+            bar.title = context.getString(state)
+            bar.subtitle = null
         }
-        bar.title = headline.text
+        reveal.open = enabled && opening
         copy.bind(enabled, enabled && !copying)
         when {
             host.watchdog.stopped -> copy.alert(R.string.copy_stopped, R.string.fix) { host.go(Route.Fix) }
@@ -212,7 +239,12 @@ class FeatureCard(
         }
         addView(View(context), linear(height = 0, weight = 1f))
         addView(Split(context, state, buttons, dp(8)), linear(top = dp(12)))
+        val area = TouchArea(this)
+        area.add(on, dp(20), dp(16), dp(20), dp(16))
+        area.add(off, dp(20), dp(16), dp(20), dp(16))
     }
+
+    fun corners(topLeft: Float, topRight: Float, bottomRight: Float, bottomLeft: Float) = shape.corners(topLeft, topRight, bottomRight, bottomLeft)
 
     fun alert(label: Int, action: Int, quiet: Boolean = false, onClick: () -> Unit) {
         alertClick = onClick
@@ -282,3 +314,5 @@ class FeatureCard(
 }
 
 private const val ROW_ALPHA = 140
+private const val GAP = 6
+private const val REVEAL = 0.6f
